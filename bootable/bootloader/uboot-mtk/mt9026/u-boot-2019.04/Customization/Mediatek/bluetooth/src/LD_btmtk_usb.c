@@ -32,7 +32,7 @@
 #define FIDX 0x5A	/* Unify WoBLE APCF Filtering Index */
 #define FIDX_79x1 0x1E	/* Unify WoBLE APCF Filtering Index-79x1 */
 #define FIDX_7663 0x0A	/* Unify WoBLE APCF Filtering Index-7663 */
-#define abc123_FIDX 0x0A	/* Unify WoBLE APCF Filtering Index */
+#define BUZZARD_FIDX 0x0A	/* Unify WoBLE APCF Filtering Index */
 #define FIDX_OFFSET_RADIO_OFF 19	/* Unify WoBLE APCF Filtering Index offset in radio_off cmd*/
 #define FIDX_OFFSET_APCF 5	/* Unify WoBLE APCF Filtering Index offset in apcf related cmd*/
 
@@ -562,10 +562,10 @@ static void btmtk_usb_cap_init(struct LD_btmtk_usb_data *data)
 			usb_debug("woble setting file name is %s\n", WOBLE_SETTING_FILE_NAME);
 		}
 	} else {
-		btmtk_usb_io_read32_7xxx(data, abc123_CHIP_ID, &data->chip_id);
+		btmtk_usb_io_read32_7xxx(data, BUZZARD_CHIP_ID, &data->chip_id);
 		if (is_mt7961(data) || is_mt7902(data) || is_mt6639(data)) {
-			btmtk_usb_io_read32_7xxx(data, abc123_FLAVOR, &data->flavor);
-			btmtk_usb_io_read32_7xxx(data, abc123_FW_VERSION, &data->fw_version);
+			btmtk_usb_io_read32_7xxx(data, BUZZARD_FLAVOR, &data->flavor);
+			btmtk_usb_io_read32_7xxx(data, BUZZARD_FW_VERSION, &data->fw_version);
 		} else {
 			usb_debug("Unknown Mediatek device(%04X)\n", data->chip_id);
 			return;
@@ -1147,8 +1147,8 @@ static int btmtk_usb_set_apcf(struct LD_btmtk_usb_data *data, BOOL bin_file)
 						0xFF, 0xFF,};
 
 	if (is_mt7902(data) || is_mt6639(data)) {
-		manufacture_data[FIDX_OFFSET_APCF] = abc123_FIDX;
-		filter_cmd[FIDX_OFFSET_APCF] = abc123_FIDX;
+		manufacture_data[FIDX_OFFSET_APCF] = BUZZARD_FIDX;
+		filter_cmd[FIDX_OFFSET_APCF] = BUZZARD_FIDX;
 	}
 
 	if (is_mt7961(data)) {
@@ -1781,7 +1781,7 @@ static int btmtk_send_wmt_download_cmd(struct LD_btmtk_usb_data *data,
 static int btmtk_load_fw_patch_using_wmt_cmd(struct LD_btmtk_usb_data *data,
 		u8 *image, u8 *event, int event_len, u32 patch_len, int offset, int patch_flag)
 {
-/* Using Bulk EP will cause abc123 no response
+/* Using Bulk EP will cause Buzzard no response
  * Need check later
  */
 #define DL_PATCH_BY_BULK_EP 0
@@ -1954,22 +1954,22 @@ static int btmtk_send_fw_rom_patch_79xx(struct LD_btmtk_usb_data *data, int patc
 						event, sizeof(event) - 1, sectionMap, 0, dma_flag, patch_flag);
 				usb_debug("%s: patch_status %d\n", __func__, patch_status);
 
-				if (patch_status > abc123_PATCH_READY || patch_status == PATCH_ERR) {
+				if (patch_status > BUZZARD_PATCH_READY || patch_status == PATCH_ERR) {
 					usb_debug("%s: patch_status error\n", __func__);
 					ret = -1;
 					goto err;
-				} else if (patch_status == abc123_PATCH_READY) {
+				} else if (patch_status == BUZZARD_PATCH_READY) {
 					usb_debug("%s: no need to load rom patch section%d\n", __func__, loop_count);
 					goto next_section;
-				} else if (patch_status == abc123_PATCH_IS_DOWNLOAD_BY_OTHER) {
+				} else if (patch_status == BUZZARD_PATCH_IS_DOWNLOAD_BY_OTHER) {
 					MTK_MDELAY(100);
 					retry--;
-				} else if (patch_status == abc123_PATCH_NEED_DOWNLOAD) {
+				} else if (patch_status == BUZZARD_PATCH_NEED_DOWNLOAD) {
 					break;  /* Download ROM patch directly */
 				}
 			} while (retry > 0);
 
-			if (patch_status == abc123_PATCH_IS_DOWNLOAD_BY_OTHER) {
+			if (patch_status == BUZZARD_PATCH_IS_DOWNLOAD_BY_OTHER) {
 				usb_debug("%s: Hold by another fun more than 2 seconds\n", __func__);
 				ret = -1;
 				goto err;
@@ -2052,7 +2052,7 @@ static int LD_parsing_fw_rom_patch(struct LD_btmtk_usb_data *data, int patch_fla
 			/*
 			* loop_count = 0: BGF patch
 			*              1: BT ILM
-			* only BT ILM support DL DMA for abc123
+			* only BT ILM support DL DMA for Buzzard
 			*/
 			bin_index = (sectionMap->bin_info_spec.u4DLModeCrcType >> 16) & 0xFF;
 			bin_type = sectionMap->bin_info_spec.u4SecType;
@@ -2133,7 +2133,7 @@ int LD_load_fw_by_bin_info(struct LD_btmtk_usb_data *data,
 	/*
 	* loop_count = 0: BGF patch
 	*              1: BT ILM
-	* only BT ILM support DL DMA for abc123
+	* only BT ILM support DL DMA for Buzzard
 	*/
 	usb_debug("%s: section_count = %d, section bin_type = 0x%08x, bin_index = %d\n",
 	__func__, loop_count, temp_type, temp_index);
@@ -2143,22 +2143,22 @@ int LD_load_fw_by_bin_info(struct LD_btmtk_usb_data *data,
 			patch_status = btmtk_send_wmt_download_cmd(data, pos, 0,
 				event, sizeof(event) - 1, sectionMap, 0, dma_flag, BT_DOWNLOAD);
 			usb_debug("%s: patch_status %d\n", __func__, patch_status);
-			if (patch_status > abc123_PATCH_READY || patch_status == PATCH_ERR) {
+			if (patch_status > BUZZARD_PATCH_READY || patch_status == PATCH_ERR) {
 				usb_debug("%s: patch_status error\n", __func__);
 				ret = -1;
 				goto err;
-			} else if (patch_status == abc123_PATCH_READY) {
+			} else if (patch_status == BUZZARD_PATCH_READY) {
 				usb_debug("%s: no need to load rom patch section%d\n", __func__, loop_count);
 				goto err;
-			} else if (patch_status == abc123_PATCH_IS_DOWNLOAD_BY_OTHER) {
+			} else if (patch_status == BUZZARD_PATCH_IS_DOWNLOAD_BY_OTHER) {
 				MTK_MDELAY(100);
 				retry--;
-			} else if (patch_status == abc123_PATCH_NEED_DOWNLOAD) {
+			} else if (patch_status == BUZZARD_PATCH_NEED_DOWNLOAD) {
 				break;
 				/* Download ROM patch directly */
 			}
 		} while (retry > 0);
-		if (patch_status == abc123_PATCH_IS_DOWNLOAD_BY_OTHER) {
+		if (patch_status == BUZZARD_PATCH_IS_DOWNLOAD_BY_OTHER) {
 			usb_debug("%s: Hold by another fun more than 2 seconds\n", __func__);
 			ret = -1;
 			goto err;
@@ -2273,23 +2273,23 @@ int btmtk_load_wifi_patch_connac3(struct LD_btmtk_usb_data *data, int  patch_fla
 		if (data->recv_evt_len >= sizeof(wifi_patch_query_evt))
 			patch_status = data->io_buf[PATCH_STATUS];
 		usb_debug("%s: patch_status %d\n", __func__, patch_status);
-		if (patch_status > abc123_PATCH_READY || patch_status == PATCH_ERR) {
+		if (patch_status > BUZZARD_PATCH_READY || patch_status == PATCH_ERR) {
 			usb_debug("%s: patch_status error\n", __func__);
 			err = 0;
 			return err;
-		} else if (patch_status == abc123_PATCH_READY) {
+		} else if (patch_status == BUZZARD_PATCH_READY) {
 			usb_debug("%s: no need to load rom patch section\n", __func__);
 			err = 0;
 			return err;
-		} else if (patch_status == abc123_PATCH_IS_DOWNLOAD_BY_OTHER) {
+		} else if (patch_status == BUZZARD_PATCH_IS_DOWNLOAD_BY_OTHER) {
 			MTK_MDELAY(100);
 			retry--;
-		} else if (patch_status == abc123_PATCH_NEED_DOWNLOAD) {
+		} else if (patch_status == BUZZARD_PATCH_NEED_DOWNLOAD) {
 			break;	/* Download ROM patch directly */
 		}
 	} while (retry > 0);
 
-	if (patch_status == abc123_PATCH_IS_DOWNLOAD_BY_OTHER) {
+	if (patch_status == BUZZARD_PATCH_IS_DOWNLOAD_BY_OTHER) {
 		usb_debug("%s: Hold by another fun more than 2 seconds\n", __func__);
 		err = 0;
 		return err;
@@ -2768,7 +2768,7 @@ static int btmtk_usb_set_unify_woble(struct LD_btmtk_usb_data *data)
 	u8 event[] = { 0xE6, 0x02, 0x08, 0x00 };
 
 	if (is_mt7902(data) || is_mt6639(data)) {
-		cmd[FIDX_OFFSET_RADIO_OFF] = abc123_FIDX;
+		cmd[FIDX_OFFSET_RADIO_OFF] = BUZZARD_FIDX;
 	}
 
 	if (is_mt7961(data)) {

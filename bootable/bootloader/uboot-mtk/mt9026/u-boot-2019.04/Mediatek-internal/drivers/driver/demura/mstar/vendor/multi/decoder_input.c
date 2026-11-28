@@ -21,7 +21,7 @@
 #include <demura_common.h>
 #include <demuraDll.h>
 
-#include <apiPNL.h>
+//#include <apiPNL.h>
 #include <MDrvDemura.h>
 #include <halDemura.h>
 #include <convert_entry.h>
@@ -2458,6 +2458,11 @@ static MS_BOOL Gen_Sf_Signature_NOVA(CHOT_Demura_Header *phdr)
 MS_BOOL If_Need_Decode_NOVA(MS_U32 flash_offset)
 {
     UBOOT_TRACE("IN\n");
+    if (flash_offset == XCOT_NOVA_Shift)      // XCOT format
+    {
+        flash_offset = 0x0;
+    }
+
 #if defined(CONFIG_DEMURA_VENDOR_BACKLIGHT)
     char *sig_str;
     if (E_MS_UTIL_BIN_FILE_BACKLIGHT == get_demura_file())
@@ -2484,6 +2489,8 @@ MS_BOOL If_Need_Decode_NOVA(MS_U32 flash_offset)
         MS_U32 lut_checksum_bd;
         MS_U32 sample_crc32, cal_crc32;
         MS_U8  buf[SAMPLE_DAT_LEN];
+
+        UBOOT_DEBUG("offset : 0x%x\n", flash_offset);
 
         lut_checksum_sf = get_lut_checksum_chot(flash_offset);
 
@@ -3074,6 +3081,13 @@ MS_BOOL Decode_To_Mstar_Format_NOVA(void *pDataInfo, BinOutputInfo *pbin_info, E
 {
     MS_BOOL bRet = FALSE;
     CHOT_Demura_Header header;
+    MS_U8 crc_param = FALSE;
+
+    if (flash_offset == XCOT_NOVA_Shift)      // XCOT format
+    {
+        crc_param = TRUE;
+        flash_offset = 0x0;
+    }
 
     // Parse header information
     memset(&header, 0, sizeof(header));
@@ -3083,7 +3097,7 @@ MS_BOOL Decode_To_Mstar_Format_NOVA(void *pDataInfo, BinOutputInfo *pbin_info, E
         return FALSE;
     }
 
-    if (parse_vendor_header_chot(&header) != TRUE)
+    if (parse_vendor_header_chot(&header, crc_param) != TRUE)
     {
         printf("parse_vendor_header Error\n");
         return FALSE;
@@ -4662,26 +4676,17 @@ MS_BOOL AUO_Decode_To_Mstar_Format(AUO_Demura_Header *phdr, void *pDataInfo, Bin
 
     //---------------------- DMC LUT Mapping to Mstar LUT end ----------------------//
 
-    UBOOT_DEBUG("get_demura_act = %d\n", get_demura_act());
-    if ((get_demura_act() == E_MS_UTIL_BIN_ACT_LAST)
-        || (get_demura_act() == E_MS_UTIL_BIN_ACT_NO_DLG))
-    {
-        // Free AUO DMC Buffer
-        dfree(phdr->hdr_buffer);
-        phdr->hdr_buffer = NULL;
-        phdr->hdr_offset = 0;
-        phdr->hdr_length = 0;
+    // Free AUO DMC Buffer
+    dfree(phdr->hdr_buffer);
+    phdr->hdr_buffer = NULL;
+    phdr->hdr_offset = 0;
+    phdr->hdr_length = 0;
 
-        dfree(phdr->lut_buffer);
-        phdr->lut_buffer = NULL;
-        phdr->lut_offset = 0;
-        phdr->lut_length = 0;
-        UBOOT_DEBUG("free hdr_buffer\n");
-    }
-    else
-    {
-        UBOOT_DEBUG("wait next demura convert, keep hdr_buffer\n");
-    }
+    dfree(phdr->lut_buffer);
+    phdr->lut_buffer = NULL;
+    phdr->lut_offset = 0;
+    phdr->lut_length = 0;
+    UBOOT_DEBUG("free hdr_buffer\n");
 
     return bRet;
 }
@@ -4693,32 +4698,28 @@ MS_BOOL Decode_To_Mstar_Format_AUO(void *pDataInfo, BinOutputInfo *pbin_info)
     static AUO_Demura_Header header;
 
     UBOOT_DEBUG("IN\n");
-    if ((get_demura_act() == E_MS_UTIL_BIN_ACT_FIRST)
-        || (get_demura_act() == E_MS_UTIL_BIN_ACT_NO_DLG)
-        || !header.hdr_buffer)
-    {
-        // Parse header information
-        memset(&header, 0, sizeof(header));
-        if (load_vendor_header(&header) != TRUE)
-        {
-            UBOOT_ERROR("load_vendor_header Error\n");
-            return FALSE;
-        }
-        UBOOT_TRACE("&header = 0x%p\n", &header);
-        if (parse_vendor_header(&header) != TRUE)
-        {
-            UBOOT_ERROR("parse_vendor_header Error\n");
-            return FALSE;
-        }
-        dump_vendor_header(&header);
 
-        if (load_vendor_lut(&header) != TRUE)
-        {
-            UBOOT_ERROR("load_vendor_lut Error\n");
-            dfree(header.hdr_buffer);
-            header.hdr_buffer = NULL;
-            return FALSE;
-        }
+    // Parse header information
+    memset(&header, 0, sizeof(header));
+    if (load_vendor_header(&header) != TRUE)
+    {
+        UBOOT_ERROR("load_vendor_header Error\n");
+        return FALSE;
+    }
+    UBOOT_TRACE("&header = 0x%p\n", &header);
+    if (parse_vendor_header(&header) != TRUE)
+    {
+        UBOOT_ERROR("parse_vendor_header Error\n");
+        return FALSE;
+    }
+    dump_vendor_header(&header);
+
+    if (load_vendor_lut(&header) != TRUE)
+    {
+        UBOOT_ERROR("load_vendor_lut Error\n");
+        dfree(header.hdr_buffer);
+        header.hdr_buffer = NULL;
+        return FALSE;
     }
 
     if (!header.hdr_buffer)

@@ -9,6 +9,7 @@
 #include <debug_impl.h>
 #include <overlay_setting.h>
 #include <dtbo_cfg_sel.h>
+#include <iniutility.h>
 #ifdef CONFIG_MULTIPLE_DTB_SELECTION
 #include <environment.h>
 #include <romtblo_impl.h>
@@ -39,6 +40,7 @@ extern smp_spin_lock_t fs_spin_lock;
 #include <string.h>
 
 #include <asm/gpio.h>
+#include <upgrade_utility.h>
 
 #ifdef CONFIG_VBYONE_CUSTOMIZED
 #include <idme.h>
@@ -64,9 +66,11 @@ int usb_file_exist(const char *file_name)
 	{
 		UBOOT_ERROR("File not found.\n");
 		iCheckedValue = 0;
+		run_command("usb stop", 0);
 		return 0;
 	}
 	iCheckedValue = 1;
+	run_command("usb stop", 0);
 	return 1;
 }
 
@@ -273,6 +277,16 @@ typedef int (*dtbo_callback)(char*,int);
 static dtbo_callback dtbo_callbacks[DTBO_CALLBACK_MAX_NUM] = {0};
 static char dtbo_callback_section_name[DTBO_CALLBACK_MAX_NUM][DTBO_CALLBACK_NAME_MAX_LEN] = {{0}};
 static unsigned int cur_dtbo_callback_number = 0;
+
+#define PL_MODE_TYPE_2 2
+#define GPIO_NAME_MAX_LEN 4
+
+#ifdef CONFIG_SUPPORT_PL_MODE
+#define PL_MODE_GPIO_CTRL_STRING "PLMode_GPIO"
+static unsigned int panel_auto_overlay_time = 0;
+static unsigned int PLMode = 0;
+static struct panel_plmode_info pl_info;
+#endif
 
 static const char *_get_default_dtbo_cfg(const char *default_path)
 {
@@ -1168,6 +1182,316 @@ static int thermal_auto_detection_callback(char* detected_name, int size)
 	return 0;
 }
 
+#ifdef CONFIG_SUPPORT_PL_MODE
+int _mtk_cust_gpio_set_input(unsigned int gpio)
+{
+    int ret = 0;
+    char name[GPIO_NAME_MAX_LEN] = {0,};
+    if (snprintf(name, GPIO_NAME_MAX_LEN, "%d", gpio) < 0)
+    {
+        UBOOT_DEBUG("snprintf error! continue\n");
+    }
+    UBOOT_TRACE("%s, %d, gpio=%d, name=%s\n", __FUNCTION__, __LINE__, gpio, name);
+
+    ret += gpio_lookup_name(name, NULL, NULL, &gpio);
+    if (ret)
+    {
+        UBOOT_DEBUG("GPIO: '%s' not found\n", name);
+    }
+
+    ret += gpio_request(gpio, PL_MODE_GPIO_CTRL_STRING);
+    if (ret && ret != -EBUSY)
+    {
+        UBOOT_DEBUG("gpio: requesting pin %u failed\n", gpio);
+        return -1;
+    }
+    ret += gpio_direction_input(gpio);
+    return ret;
+}
+
+int _mtk_cust_gpio_set_output_high_low(unsigned int gpio, bool high)
+{
+    int ret = 0;
+    char name[GPIO_NAME_MAX_LEN] = {0,};
+    if (snprintf(name, GPIO_NAME_MAX_LEN, "%d", gpio) < 0)
+    {
+        UBOOT_DEBUG("snprintf error! continue\n");
+    }
+    UBOOT_TRACE("%s, %d, gpio=%d, name=%s\n", __FUNCTION__, __LINE__, gpio, name);
+
+    ret += gpio_lookup_name(name, NULL, NULL, &gpio);
+    if (ret)
+    {
+        UBOOT_DEBUG("GPIO: '%s' not found\n", name);
+    }
+
+    ret += gpio_request(gpio, PL_MODE_GPIO_CTRL_STRING);
+    if (ret && ret != -EBUSY)
+    {
+        UBOOT_DEBUG("gpio: requesting pin %u failed\n", gpio);
+        gpio_free(gpio);
+        return -1;
+    }
+    ret += gpio_direction_output(gpio, high);
+    return ret;
+}
+
+int _mtk_cust_gpio_check_vbyone(unsigned int gpio)
+{
+    int VByOne_flag = 0;
+    _mtk_cust_gpio_set_input(gpio);
+    UBOOT_INFO("[%s]get PLMode gpio(%d) value = %d\n", __FUNCTION__, gpio, gpio_get_value(gpio));
+    if (gpio_get_value(gpio) == pl_info.pl_mode_gpio_status)
+    {
+        VByOne_flag = 1;
+    }
+    else
+    {
+        VByOne_flag = 0;
+    }
+
+    return VByOne_flag;
+}
+
+/* PL mode pinctrl */
+void _mtk_cust_pl_mode_pinctrl(void)
+{
+    if (PLMode && pl_info.pl_mode_ctrl_gpio_en)
+    {
+        UBOOT_DEBUG("PLmode Pinctrl start, GPIO(%d) set %d\n",
+            pl_info.pl_mode_ctrl_gpio_num,
+            pl_info.pl_mode_ctrl_gpio_high_low);
+
+        if (pl_info.pl_mode_ctrl_gpio_high_low)
+        {
+            if (_mtk_cust_gpio_set_output_high_low(pl_info.pl_mode_ctrl_gpio_num, 1) != 0)
+            {
+                UBOOT_ERROR("Fail to set GPIO_%d H\n", pl_info.pl_mode_ctrl_gpio_num);
+            }
+            else
+            {
+                UBOOT_DEBUG("Success to set GPIO_%d H\n", pl_info.pl_mode_ctrl_gpio_num);
+            }
+        }
+        else
+        {
+            if (_mtk_cust_gpio_set_output_high_low(pl_info.pl_mode_ctrl_gpio_num, 0) != 0)
+            {
+                UBOOT_ERROR("Fail to set GPIO_%d L\n", pl_info.pl_mode_ctrl_gpio_num);
+            }
+            else
+            {
+                UBOOT_DEBUG("Success to set GPIO_%d L\n", pl_info.pl_mode_ctrl_gpio_num);
+            }
+        }
+    }
+    else
+    {
+        UBOOT_DEBUG("No gpio ctrl required, PLMode = %d, pl_mode_ctrl_gpio_en = %d", PLMode, pl_info.pl_mode_ctrl_gpio_en);
+    }
+}
+
+#ifdef CONFIG_PNL_O2_PL_MODE
+void _mtk_cust_pl_mode_o2_checkfile(void)
+{
+    int device, partition;
+    char buffer[CMD_BUF] = "\0";
+    int snprintf_len;
+    char *file_buff = (char *) UPGRADE_CHECK_BIN_BUFFER_ADDR;
+    int file_buff_val = UPGRADE_CHECK_BIN_BUFFER_ADDR;
+    UBOOT_TRACE("IN\n");
+
+    panel_auto_overlay_time++;
+    UBOOT_DEBUG("[Production line] panel auto overlay time = %d\n", panel_auto_overlay_time);
+
+    if (panel_auto_overlay_time == PL_MODE_TYPE_2)
+    {
+        if (PLMode == 1)
+        {
+            UBOOT_DEBUG("[Production line] second time panel auto overlay\n");
+            env_set("PanelOverlayPLMODE", "0x1");
+            env_save();
+        }
+        else
+        {
+            UBOOT_DEBUG("[Production line] use normal panel dtso\n");
+        }
+        return;
+    }
+
+    switch (pl_info.pl_mode_type)
+    {
+        case 1:
+            if (_mtk_cust_gpio_check_vbyone(pl_info.pl_mode_gpio_num))
+            {
+                PLMode = 1;
+                UBOOT_DEBUG("[Production line] gpio check VByOne is True\n");
+                env_set("PanelOverlayPLMODE", "0x1");
+                env_save();
+            }
+            else
+            {
+                UBOOT_DEBUG("[Production line] check VByOne is false\n");
+            }
+        break;
+        case PL_MODE_TYPE_2:
+            if (check_usb_file_partition("usb", &device, &partition, pl_info.pl_mode_file_name) == 0)
+            {
+                snprintf_len = snprintf(buffer, CMD_BUF, "fatload usb %d:%d 0x%x %s 0", device, partition, file_buff_val, pl_info.pl_mode_file_name);
+
+                if (snprintf_len >= CMD_BUF)
+                {
+                    UBOOT_DEBUG("The array size is too small(%d), snprintf fail '%s'\n", CMD_BUF, buffer);
+                }
+                else
+                {
+                    UBOOT_DEBUG("cmd: %s \n", buffer);
+                    if (run_command(buffer, 0) == 0)
+                    {
+                        if (strstr(file_buff, pl_info.pl_mode_document_content) != NULL)
+                        {
+                            PLMode = 1;
+                            UBOOT_DEBUG("[Production line] usb check VByOne is True\n");
+                            env_set("PanelOverlayPLMODE", "0x1");
+                            env_save();
+                        }
+                    }
+                    else
+                    {
+                        UBOOT_ERROR("[Production line] usb check file(%s):content(%s) failed\n", pl_info.pl_mode_file_name, pl_info.pl_mode_document_content);
+                    }
+                }
+            }
+        break;
+        default:
+            UBOOT_DEBUG("[Production line] keep default mode\n");
+    }
+
+    /* PLMode Ctrl */
+    _mtk_cust_pl_mode_pinctrl();
+}
+#else
+/*
+ * return 0: overlay panel.dtso
+ * return 1: keep default
+ */
+static int panel_cust_auto_detection_callback(char* detected_name, int size)
+{
+    int device, partition;
+    char buffer[CMD_BUF] = "\0";
+    int snprintf_len;
+    char *file_buff = (char *) UPGRADE_CHECK_BIN_BUFFER_ADDR;
+    int file_buff_val = UPGRADE_CHECK_BIN_BUFFER_ADDR;
+    UBOOT_TRACE("IN\n");
+    int ret = 1;
+
+    char *bootargs_key = "PLMode";
+    const char pl_boot0[] = "PLMode=0";
+    const char pl_boot1[] = "PLMode=1";
+
+    panel_auto_overlay_time++;
+    UBOOT_DEBUG("panel auto overlay time = %d\n", panel_auto_overlay_time);
+
+    if (panel_auto_overlay_time == PL_MODE_TYPE_2)
+    {
+        if (PLMode == 1)
+        {
+            UBOOT_DEBUG("second time panel auto overlay,select panel = %s\n", pl_info.pl_mode_panel);
+            env_set("PanelOverlayPLMODE", "0x1");
+            env_save();
+#ifndef CONFIG_PNL_O2_PL_MODE
+            strncpy(detected_name, pl_info.pl_mode_panel, size-1);
+            UBOOT_DEBUG("[Production line] panel dtso overlay in O1\n");
+            ret = 0;
+#else
+            UBOOT_DEBUG("[Production line] panel dtso overlay in O2, keep default panel in O1\n");
+            ret = 1;
+#endif
+        }
+        else
+        {
+            UBOOT_DEBUG("second time panel auto overlay, use normal panel dtso\n");
+            ret = 1;
+        }
+        return ret;
+    }
+
+    switch (pl_info.pl_mode_type)
+    {
+        case 1:
+            if (_mtk_cust_gpio_check_vbyone(pl_info.pl_mode_gpio_num))
+            {
+                strncpy(detected_name, pl_info.pl_mode_panel, size-1);
+                UBOOT_DEBUG("gpio check VByOne is True\n");
+                UBOOT_DEBUG("select panel = %s\n", pl_info.pl_mode_panel);
+                ret = 0;
+            }
+            else
+            {
+                UBOOT_DEBUG("check VByOne is false\n");
+            }
+        break;
+        case PL_MODE_TYPE_2:
+            if (check_usb_file_partition("usb", &device, &partition, pl_info.pl_mode_file_name) == 0)
+            {
+                snprintf_len = snprintf(buffer, CMD_BUF, "fatload usb %d:%d 0x%x %s 0", device, partition, file_buff_val, pl_info.pl_mode_file_name);
+
+                if (snprintf_len >= CMD_BUF)
+                {
+                    UBOOT_DEBUG("The array size is too small(%d), snprintf fail '%s'\n", CMD_BUF, buffer);
+                }
+                else
+                {
+                    UBOOT_DEBUG("cmd: %s \n", buffer);
+                    if (run_command(buffer, 0) == 0)
+                    {
+                        if (strstr(file_buff, pl_info.pl_mode_document_content) != NULL)
+                        {
+                            strncpy(detected_name, pl_info.pl_mode_panel, size-1);
+                            UBOOT_DEBUG("pl_info.pl_mode_panel = %s\n", pl_info.pl_mode_panel);
+                            UBOOT_DEBUG("usb check VByOne is True\n");
+                            UBOOT_DEBUG("select panel = %s\n", pl_info.pl_mode_panel);
+                            ret = 0;
+                        }
+                    }
+                    else
+                    {
+                        UBOOT_ERROR("usb check file(%s):content(%s) failed\n", pl_info.pl_mode_file_name, pl_info.pl_mode_document_content);
+                    }
+                }
+            }
+        break;
+        default:
+            UBOOT_DEBUG("keep default mode\n");
+    }
+
+    if (ret)
+    {
+        add_bootargs(bootargs_key, (char *)pl_boot0, 1);
+        PLMode = 0;
+    }
+    else
+    {
+        add_bootargs(bootargs_key, (char *)pl_boot1, 1);
+        PLMode = 1;
+        env_set("PanelOverlayPLMODE", "0x1");
+        env_save();
+    }
+
+    /* PLMode Ctrl */
+    _mtk_cust_pl_mode_pinctrl();
+
+#ifdef CONFIG_PNL_O2_PL_MODE
+    UBOOT_DEBUG("[Production line] panel dtso overlay in O2, keep default panel in O1\n");
+    ret = 1;
+#endif
+
+    UBOOT_TRACE("OK\n");
+    return ret; /* 0:overlay, 1: keep default */
+}
+#endif /* CONFIG_PNL_O2_PL_MODE */
+#endif /* CONFIG_SUPPORT_PL_MODE */
+
 static int dtbo_register_auto_detection_callback(char* section_name, dtbo_callback cb)
 {
 	if (cur_dtbo_callback_number >= DTBO_CALLBACK_MAX_NUM){
@@ -1216,6 +1540,36 @@ static int dtbo_init_auto_detection_callbacks(void)
 
 	if (dtbo_register_auto_detection_callback("thermal", thermal_auto_detection_callback))
 		UBOOT_INFO("Warning: thermal register failed\n");
+
+#ifdef CONFIG_SUPPORT_PL_MODE
+    if (get_PLmode_info(&pl_info) < 0)
+    {
+        UBOOT_DEBUG("[PLMode]read PLmode info fail\n");
+    }
+    else if (pl_info.pl_mode_type != 0)
+    {
+        if (pl_info.pl_mode_type == PL_MODE_TYPE_2)
+        {
+            UBOOT_DEBUG("[PLMode]judging by usb content, run usb cmd frist\n");
+            run_command("usb start", 0);
+        }
+
+#ifdef CONFIG_PNL_O2_PL_MODE
+        _mtk_cust_pl_mode_o2_checkfile();
+#else
+        if (dtbo_register_auto_detection_callback("panel", panel_cust_auto_detection_callback))
+        {
+            UBOOT_DEBUG("[PLMode]Warning: panel register failed\n");
+        }
+#endif
+
+        if (pl_info.pl_mode_type == PL_MODE_TYPE_2)
+        {
+            UBOOT_DEBUG("stop usb, run usb cmd stop second\n");
+            run_command("usb stop", 0);
+        }
+    }
+#endif /* CONFIG_SUPPORT_PL_MODE */
 
 	return 0;
 }

@@ -6,8 +6,8 @@
 #include <common.h>
 #include <MsTypes.h>
 #include <fs.h>
-#include <apiPNL.h>
-#include <MsOS.h>
+//#include <apiPNL.h>
+//#include <MsOS.h>
 #include <debug_impl.h>
 #include <linux/delay.h>
 #include "demura_config.h"

@@ -10,7 +10,7 @@
 #else
 #include <linux/slab.h>
 #endif
-#include "utopia_dapi.h"
+//#include "utopia_dapi.h"
 #include "utopia.h"
 #include "_apigfx_type.h"
 #include "apiGFX.h"
@@ -19,11 +19,11 @@
 #include "halGE.h"
 #include "drvGE_private.h"
 #include "apiGFX_private.h"
-#include "MsOS.h"
+//#include "MsOS.h"
 
 #define DO_DIV(x,y) ((x)/=(y))
 #define DO_REMAIN(x,y) ((x)%(y))
-#include "ULog.h"
+//#include "ULog.h"
 
 //==========================================================
 //Macro and Define
@@ -3573,7 +3573,7 @@ MS_S32 Ioctl_GFX_Font(void* pInstance, void* pArgs)
 
 MS_S32 Ioctl_GFX_PowerState(void* pInstance, void* pArgs)
 {
-    EN_POWER_MODE           eCmd;
+    EN_GFX_POWER_MODE           eCmd;
     GFX_POWERSTATE_ARGS*    pGFXPowerStateArg       =NULL;
     GFX_Result              u32Ret                  =GFX_FAIL;
     void*                   pModule                =NULL;
@@ -3585,7 +3585,7 @@ MS_S32 Ioctl_GFX_PowerState(void* pInstance, void* pArgs)
 
     switch(eCmd)
     {
-        case E_POWER_SUSPEND:
+        case E_GFX_POWER_SUSPEND:
             GE_Get_Resource(g_apiGFXLocal.g_pGEContext,FALSE);
             MDrv_GE_WaitIdle(g_apiGFXLocal.g_pGEContext);
             MDrv_GE_SetPowerState(g_apiGFXLocal.g_pGEContext ,pGFXPowerStateArg->eGFX_PowerStateType, pModule);
@@ -3595,12 +3595,12 @@ MS_S32 Ioctl_GFX_PowerState(void* pInstance, void* pArgs)
             u32Ret = GFX_SUCCESS;
             break;
 
-        case E_POWER_RESUME:
+        case E_GFX_POWER_RESUME:
 #if defined(CONFIG_SUPPORT_MULTI_GATE)
             MDrv_GE_SetGClk(g_apiGFXLocal.g_pGEContext, TRUE);
 #endif
             MDrv_GE_SetClock(g_apiGFXLocal.g_pGEContext, TRUE);
-            UtopiaInstanceGetModule(pInstance, &pModule);
+            //UtopiaInstanceGetModule(pInstance, &pModule);
             // HW Init
             MDrv_GE_SetPowerState(g_apiGFXLocal.g_pGEContext ,pGFXPowerStateArg->eGFX_PowerStateType, pModule);
             // Default setting : To avoid GE issues commands too frequently when VC in enabled
@@ -3890,15 +3890,15 @@ MS_U32 GFXStr(MS_U32 u32PowerState, void* pModule)
 
     switch(u32PowerState)
     {
-        case E_POWER_SUSPEND:
+        case E_GFX_POWER_SUSPEND:
             GFX_INFO("[%s][%d] Kernel STR Suspend Start!!!!!\n",__FUNCTION__,__LINE__);
-            MDrv_GE_STR_SetPowerState((EN_POWER_MODE)u32PowerState, pModule);
+            MDrv_GE_STR_SetPowerState((EN_GFX_POWER_MODE)u32PowerState, pModule);
             GFX_INFO("[%s][%d] Kernel STR Suspend End!!!!!\n",__FUNCTION__,__LINE__);
             u32Return=UTOPIA_STATUS_SUCCESS;
             break;
-        case E_POWER_RESUME:
+        case E_GFX_POWER_RESUME:
             GFX_INFO("[%s][%d] Kernel STR Resume Start!!!!!\n",__FUNCTION__,__LINE__);
-            MDrv_GE_STR_SetPowerState((EN_POWER_MODE)u32PowerState, pModule);
+            MDrv_GE_STR_SetPowerState((EN_GFX_POWER_MODE)u32PowerState, pModule);
             GFX_INFO("[%s][%d] Kernel STR Resume End!!!!!\n",__FUNCTION__,__LINE__);
             u32Return=UTOPIA_STATUS_SUCCESS;
             break;
@@ -3955,6 +3955,7 @@ MS_U32 GFXMdbIoctl(MS_U32 u32Cmd, const void* const pArgs)
 }
 #endif
 
+#ifndef CONFIG_GFX_UTOPIA10
 void GFXRegisterToUtopia(FUtopiaOpen ModuleType)
 {
     // 1. deal with module
@@ -4089,6 +4090,6 @@ MS_U32 GFXClose(void* pInstance)
     UtopiaInstanceDelete(pInstance);
     return TRUE;
 }
-
+#endif
 
 

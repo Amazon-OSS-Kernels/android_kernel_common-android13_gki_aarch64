@@ -7,7 +7,8 @@
 #define _DRV_GE_H_
 
 //#include "MsTypes.h"
-#include "MsDevice.h"
+//#include "MsDevice.h"
+#include "apiGFX.h"
 #if defined(MSOS_TYPE_LINUX_KERNEL)
 #include "autoconf.h"
 #endif
@@ -79,6 +80,7 @@ GFX_INTERFACE void*   g_pGFXResource[E_GE_POOL_ID_NUM];
 #define GE_LOCK_SUPPORT             1UL
 #endif
 
+#if 0
 #define GE_DRV_VERSION                  /* Character String for DRV/API version             */  \
     MSIF_TAG,                           /* 'MSIF'                                           */  \
     MSIF_CLASS,                         /* '00'                                             */  \
@@ -91,6 +93,7 @@ GFX_INTERFACE void*   g_pGFXResource[E_GE_POOL_ID_NUM];
     {'0','2'},                          /* 00 ~ 99                                          */  \
     {'0','0','5','5','2','5','0','9'},  /* CL#                                              */  \
     MSIF_OS
+#endif
 
 #define ByteSwap16(x) (((x) & 0x00ffUL) << 8 | ((x) & 0xff00UL) >> 8)
 #define ByteSwap32(x) \
@@ -1129,8 +1132,8 @@ GE_Result MDrv_GE_SetClock(GE_Context *pGECtx, MS_BOOL bEnable);
 GE_Result MDrv_GE_BitbltPerformance(GE_Context *pGECtx);
 GE_Result MDrv_GE_Chip_Proprity_Init(GE_Context *pGECtx, GE_CHIP_PROPERTY **pGeChipPro);
 MS_BOOL _GE_TextOutPatch(GE_Context *pGECtx);
-GE_Result MDrv_GE_SetPowerState(GE_Context *pGECtx, EN_POWER_MODE u16PowerState, void* pModule);
-GE_Result MDrv_GE_STR_SetPowerState(EN_POWER_MODE u16PowerState, void* pModule);
+GE_Result MDrv_GE_SetPowerState(GE_Context *pGECtx, EN_GFX_POWER_MODE u16PowerState, void* pModule);
+GE_Result MDrv_GE_STR_SetPowerState(EN_GFX_POWER_MODE u16PowerState, void* pModule);
 GE_Result MDrv_GE_SetTLBMode(GE_Context *pGECtx, GE_TLB_Mode tlb_type);
 GE_Result MDrv_GE_SetTLBSrcBaseAddr(GE_Context *pGECtx, MS_PHY phyaddr);
 GE_Result MDrv_GE_SetTLBDstBaseAddr(GE_Context *pGECtx, MS_PHY phyaddr);

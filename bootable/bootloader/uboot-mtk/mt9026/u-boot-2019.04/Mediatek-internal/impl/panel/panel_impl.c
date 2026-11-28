@@ -8,13 +8,10 @@
 #include <command.h>
 #include <malloc.h>
 #include <dm/uclass.h>
-#include <apiXC.h>
-#include <apiPNL.h>
 #include <mhal_panel.h>
 #include <panel_impl.h>
 #include <debug_impl.h>
 #include <Gamma12BIT_256.inc>
-#include <MsVersion.h>
 #include <MsCommon.h>
 #include <system_impl.h>
 #include <dts_parser.h>
@@ -79,75 +76,11 @@ static Demura_Panel_Vendor genDemuraVendorSelect;
 #endif /* #ifdef CONFIG_DEMURA_VENDOR_MULTI */
 #endif /* #ifdef CONFIG_ENABLE_DEMURA */
 
-static st_board_para boardpara;
-static unsigned char PanelLinkExtType=10;
 static MS_BOOL bPanelEnable=FALSE;
 static MS_BOOL bPanleReady=FALSE;
 static st_pwm_setting pwm_setting;
-static st_sys_misc_setting misc_setting;
-unsigned long lpanelVCCOnTimer = 0;
 CurrentPanelType eCurPanelType = PANEL_TYPE_FULLHD_CMO216_H1L01;
 static st_ldm_setting ldm_setting;
-
-
-static int _msAPI_Scaler_SetPanelVCC(bool bEnable)
-{
-    int ret;
-
-    int panel_gpio_pin = 0;
-    ret = parse_dt("/board",integer_dt_parser,(void*)&panel_gpio_pin,"backlight-gpio2");
-    if(ret < 0)
-    {
-        UBOOT_ERROR("Error: board information parse error in DTS\n");
-        return -1;
-    }
-
-    if(bEnable)
-    {
-        ret = gpio_request(panel_gpio_pin, "panel_init");
-        if (ret && ret != -EBUSY) {
-            UBOOT_ERROR("gpio: requesting pin %u failed\n", panel_gpio_pin);
-            return -1;
-        }
-        gpio_direction_output(panel_gpio_pin,1);
-    }
-    else
-    {
-        ret = gpio_request(panel_gpio_pin, "panel_init");
-        if (ret && ret != -EBUSY) {
-            UBOOT_ERROR("gpio: requesting pin %u failed\n", panel_gpio_pin);
-            return -1;
-        }
-        gpio_direction_output(panel_gpio_pin,0);
-    }
-    return 0;
-}
-
-static void MApi_PNL_En(bool bPanelOn, unsigned short u16PanelTiming)
-{
-    if(bPanelOn)
-    {
-        /* enable/disable VCC */
-        g_IPanel.Enable(bPanelOn);
-    }
-    else
-    {
-        g_IPanel.Enable(bPanelOn);
-        /* enable/disable VCC */
-        if(u16PanelTiming != 0)
-            MsOS_DelayTask(u16PanelTiming);
-        else
-            MsOS_DelayTask(5);
-
-        _msAPI_Scaler_SetPanelVCC(bPanelOn);
-    }
-}
-
-static void MApi_PNL_On(unsigned short u16PanelOnTiming)
-{
-    _msAPI_Scaler_SetPanelVCC(TRUE);
-    lpanelVCCOnTimer = get_timer(0);
-}
 
 bool MApi_check_is_trunk_flow(void)
 {
@@ -209,74 +142,6 @@ enum en_boot_backlight_control_sel _mtk_render_backlght_ctrl_sel(void)
 	}
 
 	return eblctrlsel;
-}
-
-#ifndef CONFIG_MTK_PANEL
-static int MApi_PNL_SetInverter(bool bEnable)
-{
-    int ret;
-
-    int panel_gpio_pin;
-    ret = parse_dt("/board",integer_dt_parser,(void*)&panel_gpio_pin,"backlight-gpio1");
-    if(ret < 0)
-    {
-        UBOOT_ERROR("Error: backlight gpio information parse error in DTS\n");
-        return -1;
-    }
-
-    if(bEnable)
-    {
-        ret = gpio_request(panel_gpio_pin, "panel_init");
-        if (ret && ret != -EBUSY) {
-            UBOOT_ERROR("gpio: requesting pin %u failed\n", panel_gpio_pin);
-            return -1;
-        }
-        gpio_direction_output(panel_gpio_pin,1);
-    }
-    else
-    {
-        ret = gpio_request(panel_gpio_pin, "panel_init");
-        if (ret && ret != -EBUSY) {
-            UBOOT_ERROR("gpio: requesting pin %u failed\n", panel_gpio_pin);
-            return -1;
-        }
-        gpio_direction_output(panel_gpio_pin,0);
-    }
-    return 0;
-}
-
-static void MApi_PNL_SetBackLight(bool bEnable)
-{
-    if ( bEnable )
-    {
-        MApi_PNL_SetInverter(ENABLE);
-    }
-    else
-    {
-        MApi_PNL_SetInverter(DISABLE);
-    }
-}
-#endif
-
-static void setLinkExtType(APIPNL_LINK_EXT_TYPE linkExtType)
-{
-    PanelLinkExtType=linkExtType;
-}
-
-APIPNL_LINK_EXT_TYPE getLinkExtType(void)
-{
-    return PanelLinkExtType;
-}
-
-static void SetDivison(unsigned short u16GPIOINDEX,unsigned char u8GPIOVALUE)
-{
-    int ret;
-    UBOOT_DEBUG("GPIO:%d Set:%d\n",u16GPIOINDEX,u8GPIOVALUE);
-    ret = gpio_request(u16GPIOINDEX, "panel_init");
-    if (ret && ret != -EBUSY) {
-        UBOOT_ERROR("gpio: requesting pin %u failed\n", u16GPIOINDEX);
-    }
-    gpio_direction_output(u16GPIOINDEX, u8GPIOVALUE);
 }
 
 static void SetPWM(unsigned int Period,unsigned int Duty,unsigned short PwmDiv,
@@ -359,6 +224,7 @@ static void SetPWM(unsigned int Period,unsigned int Duty,unsigned short PwmDiv,
 
 static int PWM_init(bool onoff)
 {
+
     unsigned int u32PWMDuty[PWM_MAX_CH] = {0};
     unsigned int u32PWMPeriod[PWM_MAX_CH] = {0};
     unsigned short u32PWMDIV[PWM_MAX_CH] = {0};
@@ -464,196 +330,6 @@ static int PWM_init(bool onoff)
     return 0;
 }
 
-static APIPNL_LINK_EXT_TYPE mtk_get_panel_linkext_type(void)
-{
-    APIPNL_LINK_EXT_TYPE eType = LINK_EPI34_8P;
-    int ret;
-    st_sys_misc_setting misc_setting;
-    memset(&misc_setting, 0, sizeof(st_sys_misc_setting));
-    ret = parse_dt("/video_out",misc_dt_parser,(void*)&misc_setting,NULL);
-    if(ret < 0)
-    {
-        UBOOT_ERROR("Error: misc information parse error in DTS\n");
-        return -1;
-    }
-
-    if((APIPNL_LINK_EXT_TYPE)misc_setting.m_u16Panel_ext_type!=0)
-        eType = (APIPNL_LINK_EXT_TYPE)misc_setting.m_u16Panel_ext_type;
-    return eType;
-}
-
-static void MsDrv_SetChannelOrder(unsigned char chOrderType,pnl_VB1ChannelOrder * channelOrder_data)
-{
-    unsigned short u16OutputOrder0_3=0;
-    unsigned short u16OutputOrder4_7=0;
-    unsigned short u16OutputOrder8_11=0;
-    unsigned short u16OutputOrder12_13=0;
-    UBOOT_TRACE("IN\n");
-    if(chOrderType==VB1_CH_ORDER_16V)
-    {
-        u16OutputOrder0_3=(channelOrder_data->u8Vb116vOrder[0]<<8)+(channelOrder_data->u8Vb116vOrder[1]);
-        u16OutputOrder4_7=(channelOrder_data->u8Vb116vOrder[2]<<8)+(channelOrder_data->u8Vb116vOrder[3]);
-        u16OutputOrder8_11=(channelOrder_data->u8Vb116vOrder[4]<<8)+(channelOrder_data->u8Vb116vOrder[5]);
-        u16OutputOrder12_13=(channelOrder_data->u8Vb116vOrder[6]<<8)+(channelOrder_data->u8Vb116vOrder[7]);
-    }
-    else if(chOrderType==VB1_CH_ORDER_8V)
-    {
-        u16OutputOrder0_3=(channelOrder_data->u8Vb18vOrder[0]<<8)+(channelOrder_data->u8Vb18vOrder[1]);
-        u16OutputOrder4_7=(channelOrder_data->u8Vb18vOrder[2]<<8)+(channelOrder_data->u8Vb18vOrder[3]);
-        u16OutputOrder8_11=(channelOrder_data->u8Vb18vOrder[4]<<8)+(channelOrder_data->u8Vb18vOrder[5]);
-        u16OutputOrder12_13=(channelOrder_data->u8Vb18vOrder[6]<<8)+(channelOrder_data->u8Vb18vOrder[7]);
-    }
-     else if(chOrderType==VB1_CH_ORDER_4V)
-    {
-        u16OutputOrder0_3=(channelOrder_data->u8Vb14vOrder[0]<<8)+(channelOrder_data->u8Vb14vOrder[1]);
-        u16OutputOrder4_7=(channelOrder_data->u8Vb14vOrder[2]<<8)+(channelOrder_data->u8Vb14vOrder[3]);
-        u16OutputOrder8_11=(channelOrder_data->u8Vb14vOrder[4]<<8)+(channelOrder_data->u8Vb14vOrder[5]);
-        u16OutputOrder12_13=(channelOrder_data->u8Vb14vOrder[6]<<8)+(channelOrder_data->u8Vb14vOrder[7]);
-    }
-      else if(chOrderType==VB1_CH_ORDER_2V)
-    {
-        u16OutputOrder0_3=(channelOrder_data->u8Vb12vOrder[0]<<8)+(channelOrder_data->u8Vb12vOrder[1]);
-        u16OutputOrder4_7=(channelOrder_data->u8Vb12vOrder[2]<<8)+(channelOrder_data->u8Vb12vOrder[3]);
-        u16OutputOrder8_11=(channelOrder_data->u8Vb12vOrder[4]<<8)+(channelOrder_data->u8Vb12vOrder[5]);
-        u16OutputOrder12_13=(channelOrder_data->u8Vb12vOrder[6]<<8)+(channelOrder_data->u8Vb12vOrder[7]);
-    }
-      else if(chOrderType==VB1_CH_ORDER_1V)
-    {
-        u16OutputOrder0_3=(channelOrder_data->u8Vb11vOrder[0]<<8)+(channelOrder_data->u8Vb11vOrder[1]);
-        u16OutputOrder4_7=(channelOrder_data->u8Vb11vOrder[2]<<8)+(channelOrder_data->u8Vb11vOrder[3]);
-        u16OutputOrder8_11=(channelOrder_data->u8Vb11vOrder[4]<<8)+(channelOrder_data->u8Vb11vOrder[5]);
-        u16OutputOrder12_13=(channelOrder_data->u8Vb11vOrder[6]<<8)+(channelOrder_data->u8Vb11vOrder[7]);
-    }
-    if((u16OutputOrder0_3+u16OutputOrder4_7+u16OutputOrder8_11+u16OutputOrder12_13)!=0)
-    {
-        MApi_PNL_MOD_OutputChannelOrder(APIPNL_OUTPUT_CHANNEL_ORDER_USER,u16OutputOrder0_3,u16OutputOrder4_7,u16OutputOrder8_11,u16OutputOrder12_13);
-    }
-    else
-    {
-        UBOOT_INFO("MOD Output Channel Order not set!!!!\n");
-    }
-    UBOOT_TRACE("OK\n");
-}
-
-static bool MsDrv_PNL_Init(PanelType* panel_data)
-{
-    bool ret=TRUE;
-    char* s=NULL;
-    unsigned short u16PanelDCLK=0;
-    UBOOT_TRACE("IN\n");
-
-    UNUSED(s);
-    UNUSED(u16PanelDCLK);
-    MApi_PNL_PreInit(E_PNL_NO_OUTPUT);
-    MApi_PNL_SkipTimingChange(FALSE);
-
-    if (panel_data->m_ePanelLinkType == LINK_TTL)
-    {
-        UBOOT_DEBUG("Panle Link Type=LINK_TTL \n");
-        MApi_PNL_MOD_OutputConfig_User(PANEL_LINK_TTL_CFG0_7, PANEL_LINK_TTL_CFG8_15, PANEL_LINK_TTL_CFG16_21);
-    }
-    else if(panel_data->m_ePanelLinkType == LINK_LVDS)
-    {
-        MApi_PNL_MOD_OutputConfig_User(PANEL_LINK_LVDS_CFG0_7, PANEL_LINK_LVDS_CFG8_15, PANEL_LINK_LVDS_CFG16_21);
-        UBOOT_DEBUG("Panle Link Type=LINK_LVDS \n");
-    }
-    else if(panel_data->m_ePanelLinkType == LINK_EXT)
-    {
-        UBOOT_DEBUG("Panle Link Type=LINK_EXT \n");
-        UBOOT_DEBUG("Link Ext Type=%u \n", getLinkExtType());
-        MApi_PNL_SetLPLLTypeExt(getLinkExtType());
-        MApi_PNL_ForceSetPanelDCLK(misc_setting.m_u16PanelDCLK,TRUE);
-
-        pnl_VB1ChannelOrder  channelOrder_data;
-        memset(&channelOrder_data, 0, sizeof(pnl_VB1ChannelOrder));
-        if((LINK_VBY1_10BIT_8LANE==getLinkExtType())||(LINK_VBY1_8BIT_8LANE==getLinkExtType()))
-        {
-            MsDrv_SetChannelOrder(VB1_CH_ORDER_8V,&channelOrder_data);
-            MApi_PNL_MOD_OutputConfig_User(PANEL_LINK_EXT_8LANE_CFG0_7, PANEL_LINK_EXT_8LANE_CFG8_15, PANEL_LINK_EXT_8LANE_CFG16_21);
-            UBOOT_DEBUG("VB1 Link Type=LINK_VBY1_10/8BIT_8LANE, u16PanelDCLK = %u\n", u16PanelDCLK);
-        }
-        else  if((LINK_VBY1_8BIT_16LANE==getLinkExtType())||(LINK_VBY1_10BIT_16LANE==getLinkExtType()))
-        {
-            MsDrv_SetChannelOrder(VB1_CH_ORDER_16V,&channelOrder_data);
-            MApi_PNL_MOD_OutputConfig_User(PANEL_LINK_EXT_16LANE_CFG0_7, PANEL_LINK_EXT_16LANE_CFG8_15, PANEL_LINK_EXT_16LANE_CFG16_21);
-            UBOOT_DEBUG("VB1 Link Type=LINK_VBY1_10/8BIT_16LANE, u16PanelDCLK = %u\n", u16PanelDCLK);
-        }
-        else if((LINK_VBY1_10BIT_4LANE==getLinkExtType())||(LINK_VBY1_8BIT_4LANE==getLinkExtType()))
-        {
-            MsDrv_SetChannelOrder(VB1_CH_ORDER_4V,&channelOrder_data);
-            MApi_PNL_MOD_OutputConfig_User(PANEL_LINK_EXT_4LANE_CFG0_7, PANEL_LINK_EXT_4LANE_CFG8_15, PANEL_LINK_EXT_4LANE_CFG16_21);
-            UBOOT_DEBUG("VB1 Link Type=LINK_VBY1_10/8BIT_4LANE, u16PanelDCLK = %u\n", u16PanelDCLK);
-        }
-        else if((LINK_VBY1_10BIT_2LANE==getLinkExtType())||(LINK_VBY1_8BIT_2LANE==getLinkExtType()))
-        {
-            MsDrv_SetChannelOrder(VB1_CH_ORDER_2V,&channelOrder_data);
-            MApi_PNL_MOD_OutputConfig_User(PANEL_LINK_EXT_2LANE_CFG0_7, PANEL_LINK_EXT_2LANE_CFG8_15, PANEL_LINK_EXT_2LANE_CFG16_21);
-            UBOOT_DEBUG("VB1 Link Type=LINK_VBY1_10/8BIT_2LANE, u16PanelDCLK = %u\n", u16PanelDCLK);
-        }
-        else if((LINK_VBY1_10BIT_1LANE==getLinkExtType())||(LINK_VBY1_8BIT_1LANE==getLinkExtType()))
-        {
-            MsDrv_SetChannelOrder(VB1_CH_ORDER_1V,&channelOrder_data);
-            MApi_PNL_MOD_OutputConfig_User(PANEL_LINK_EXT_1LANE_CFG0_7, PANEL_LINK_EXT_1LANE_CFG8_15, PANEL_LINK_EXT_1LANE_CFG16_21);
-            UBOOT_DEBUG("VB1 Link Type=LINK_VBY1_10/8BIT_1LANE, u16PanelDCLK = %u\n", u16PanelDCLK);
-        }
-        else
-        {
-            UBOOT_ERROR("VB1 Link Type NA !!!!\n");
-        }
-    }
-    else if(panel_data->m_ePanelLinkType == LINK_DAC_P)
-    {
-        MApi_PNL_ForceSetPanelDCLK(misc_setting.m_u16PanelDCLK,TRUE);
-    }
-    if (misc_setting.m_u8PixelShiftEnable)
-    {
-        UBOOT_DEBUG("Enable PixelShift\n");
-        MApi_PNL_Init_MISC(E_APIPNL_MISC_PIXELSHIFT_ENABLE);
-    }
-
-    //if (FALSE == pm_check_back_ground_active())
-    {
-        MApi_PNL_On(panel_data->m_wPanelOnTiming1);//Power on TCON and Delay Timming1
-    }
-
-    //load board para
-    UBOOT_DEBUG("GPIO1_PAD_NAME %s\n",boardpara.m_sGPIO1_PAD_NAME);
-    UBOOT_DEBUG("GPIO2_PAD_NAME %s\n",boardpara.m_sGPIO2_PAD_NAME);
-    if ((strlen(boardpara.m_sGPIO1_PAD_NAME) != 0) && (strlen(boardpara.m_sGPIO2_PAD_NAME) != 0))
-    {
-        UBOOT_DEBUG("\n%s:SetDivison \n", __FUNCTION__);
-        SetDivison(boardpara.m_u16GPIO1_INDEX,boardpara.m_u8GPIO1_VALUE);
-        SetDivison(boardpara.m_u16GPIO2_INDEX,boardpara.m_u8GPIO2_VALUE);
-    }
-    else
-    {
-        UBOOT_DEBUG("\n%s:Bypass SetDivison \n", __FUNCTION__);
-    }
-
-    MApi_PNL_Init(panel_data);
-    g_IPanel.Dump();
-    g_IPanel.SetGammaTbl(E_APIPNL_GAMMA_12BIT, tAllGammaTab, GAMMA_MAPPING_MODE);
-
-    //Need to Init XC first.
-    if(TRUE != MApi_XC_Init(NULL,0))
-    {
-        UBOOT_ERROR("%s %d XC Init Fail\n",__FUNCTION__,__LINE__);
-    }
-
-    ret=MApi_PNL_PreInit(E_PNL_CLK_DATA);
-
-    //if(FALSE == pm_check_back_ground_active())
-    {
-        MApi_PNL_En(TRUE, panel_data->m_wPanelOnTiming2);//Delay Timming2
-    }
-    lPanelOnTiming=panel_data->m_wPanelOnTiming2;
-    lPanleTimer=get_timer(0);
-
-    UBOOT_TRACE("OK\n");
-
-    return ret;
-}
-
 unsigned int mtk_get_current_panel_width(void)
 {
     return panelpara.m_wPanelWidth;
@@ -718,7 +394,6 @@ void mtk_panel_backlight_on(void)
     #define ONRFDONE_TO_UNMUTE_DELAY_TIME 150
     unsigned long lpanelDelayTime=0;
     unsigned long ltotalTime=get_timer(0);
-    unsigned long ltotalTime2=0;
     unsigned long lcurtime=get_timer(0);
     unsigned long lonrf_done_time=0;
     unsigned long ldifftime_from_vcc_on=0;
@@ -755,7 +430,6 @@ void mtk_panel_backlight_on(void)
         UBOOT_DEBUG("\n---%s:%d Set MsDrv_PNL_BackLigth_On No Delay \n", __FUNCTION__, __LINE__);
     }
 
-    ltotalTime=get_timer(0);
     if((MApi_check_is_trunk_flow() == false) &&
         (MApi_check_is_oled() == false) &&
         (MApi_check_is_internal_module() == true))
@@ -773,12 +447,10 @@ void mtk_panel_backlight_on(void)
     {
         PWM_init(1);
     }
-    ltotalTime2=get_timer(0);
-    if (pwm_setting.m_PwmToBlDelay>(ltotalTime2-ltotalTime)) {
-        lpanelDelayTime = pwm_setting.m_PwmToBlDelay - (ltotalTime2-ltotalTime);
+
+    if (pwm_setting.m_PwmToBlDelay) {
         UBOOT_DEBUG("Delay 0x%x ms between PWM_EN BL_EN \n",pwm_setting.m_PwmToBlDelay);
-        UBOOT_DEBUG("Delay %lu ms between PWM_EN BL_EN (real) \n",lpanelDelayTime);
-        mdelay(lpanelDelayTime);
+        mdelay(pwm_setting.m_PwmToBlDelay);
     } else {
         UBOOT_DEBUG("NO PWM to BL Delay .... \n");
     }
@@ -846,77 +518,6 @@ void mtk_panel_backlight_on(void)
     mtk_pnl_cust_settings_after_backlight(&multi_cust_ic);
 #endif
     UBOOT_TRACE("OK\n");
-}
-
-int mtk_panel_init(void)
-{
-    unsigned short u16Panel_SwingLevel;
-    int ret;
-    UBOOT_TRACE("IN\n");
-
-    memset(&panelpara, 0, sizeof(panelpara));
-    memset(&boardpara, 0, sizeof(boardpara));
-    memset(&misc_setting, 0, sizeof(misc_setting));
-
-    //load panel para
-    ret = parse_dt("/video_out/panel_info",panel_dt_parser,(void*)&panelpara,NULL);
-
-    if(ret < 0)
-    {
-        UBOOT_ERROR("Error: panel information parse error in DTS\n");
-        return -1;
-    }
-    panelpara.m_ePanelLinkType = LINK_EXT;
-
-    //load board para
-    ret = parse_dt("/video_out",board_dt_parser,(void*)&boardpara,NULL);
-    if(ret < 0)
-    {
-        UBOOT_ERROR("Error: board information parse error in DTS\n");
-        return -1;
-    }
-
-    //panel setting by each board
-    panelpara.m_bPanelPDP10BIT = boardpara.m_bPANEL_PDP_10BIT;
-    panelpara.m_bPanelSwapLVDS_POL = boardpara.m_bPANEL_SWAP_LVDS_POL;
-    panelpara.m_bPanelSwapLVDS_CH = boardpara.m_bPANEL_SWAP_LVDS_CH;
-    panelpara.m_bPanelSwapPort ^= boardpara.m_bPANEL_CONNECTOR_SWAP_PORT;
-    panelpara.m_u16LVDSTxSwapValue = boardpara.m_u32LVDS_PN_SWAP;
-
-    ret = parse_dt("/video_out",misc_dt_parser,(void*)&misc_setting,NULL);
-    if(ret < 0)
-    {
-        UBOOT_ERROR("Error: misc information parse error in DTS\n");
-        return -1;
-    }
-
-    if(panelpara.m_ePanelLinkType >= LINK_EXT )
-    {
-        UBOOT_DEBUG(">> SW setting: m_ePanelLinkExtType = %d <<<\n",panelpara.m_ePanelLinkType);
-        UBOOT_DEBUG(">> mtk_get_panel_linkext_type = %d <<<\n",mtk_get_panel_linkext_type());
-        UBOOT_DEBUG(">> u16PanelDCLK = %u <<<\n",misc_setting.m_u16PanelDCLK);
-        setLinkExtType(mtk_get_panel_linkext_type());
-    }
-
-    MApi_BD_LVDS_Output_Type(4);
-    UBOOT_DEBUG("MApi_BD_LVDS_Output_Type =0x%x\n",4);
-    if(MsDrv_PNL_Init(&panelpara)==FALSE)
-    {
-        bPanleReady=FALSE;
-        return -1;
-    }
-
-    u16Panel_SwingLevel = 0xFA;
-    if(MApi_PNL_Control_Out_Swing(u16Panel_SwingLevel)!=TRUE)
-    {
-        bPanleReady=FALSE;
-        return -1;
-    }
-
-    bPanleReady=TRUE;
-
-    UBOOT_TRACE("OK\n");
-    return 0;
 }
 
 int mtk_panel_check_DLG_supported_version(int version)

@@ -6,12 +6,12 @@
 #include <common.h>
 #include <MsCommon.h>
 #include <debug_impl.h>
-#include <apiPNL.h>
+//#include <apiPNL.h>
 #include <linux/string.h>
 #include <ms_utils.h>
 #include <MDrvDemura.h>
 #include <halDemura.h>
-#include <drvMMIO.h>
+//#include <drvMMIO.h>
 #include <halRegOp.h>
 #include <crc_libs.h>
 #include "apiDemura.h"
@@ -30,6 +30,7 @@
 
 MS_BOOL MDrv_DEMURA_SetIOMapBase(void)
 {
+#ifndef CONFIG_DEMURA_MT5896
     MS_VIRT  NonPM_Addr = 0;
     MS_PHY  NonPM_Size = 0;
 
@@ -38,7 +39,6 @@ MS_BOOL MDrv_DEMURA_SetIOMapBase(void)
         return FALSE;
     }
     UBOOT_DEBUG("Get IOMAP ID:%u Base:%lx!\n", MS_MODULE_BDMA, (ulong)NonPM_Addr);
-#ifndef CONFIG_DEMURA_MT5896
     HAL_DEMURA_SetIOMapBase(NonPM_Addr);
 #endif
     return TRUE;

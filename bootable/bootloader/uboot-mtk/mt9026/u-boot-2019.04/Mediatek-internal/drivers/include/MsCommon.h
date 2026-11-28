@@ -52,9 +52,9 @@
 
 #include "MsOS.h"                                                       // Plan to be obsoleted in next generation.
 #include "MsTypes.h"
-#include "MsIRQ.h"
+//#include "MsIRQ.h"
 //#include "MsVersion.h"
-#include "MsDevice.h"
+//#include "MsDevice.h"
 
 #ifdef CONFIG_ENABLE_MENUCONFIG
     #include "autoconf.h"

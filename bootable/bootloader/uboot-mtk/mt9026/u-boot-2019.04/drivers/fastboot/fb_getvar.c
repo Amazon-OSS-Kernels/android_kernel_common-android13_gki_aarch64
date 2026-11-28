@@ -598,10 +598,10 @@ static void getvar_product_variant(char *var_parameter, char *response)
 			sprintf(ammo_var, "abc123-lp");
 		else if (!(strcmp(board_name, "abc123")))
 			sprintf(ammo_var, "abc123-ca");
-		else if (!(strcmp(board_name, "abc123eu")))
-			sprintf(ammo_var, "abc123eu-gm");
-		else if (!(strcmp(board_name, "abc123")))
-			sprintf(ammo_var, "abc123-gm");
+		else if (!(strcmp(board_name, "groveeu")))
+			sprintf(ammo_var, "groveeu-gm");
+		else if (!(strcmp(board_name, "grove")))
+			sprintf(ammo_var, "grove-gm");
 		else {
 			product_variant_is_valid = 0;
 			debug("Invalid board name(%s) to produce product-variant\n", board_name);

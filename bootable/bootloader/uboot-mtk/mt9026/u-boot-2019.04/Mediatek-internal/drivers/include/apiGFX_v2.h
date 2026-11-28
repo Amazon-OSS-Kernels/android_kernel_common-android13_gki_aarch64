@@ -711,7 +711,7 @@ typedef struct
 typedef struct DLL_PACKED
 {
     EN_GFX_POWERSTATE_VER       eVerType;
-    EN_POWER_MODE               eGFX_PowerStateType;
+    EN_GFX_POWER_MODE           eGFX_PowerStateType;
     void*                       pGFX_PowerState;
     MS_U32                      u32Size;
 }GFX_POWERSTATE_ARGS;

@@ -18,6 +18,7 @@
 #include "coda/OD_1ST_BKA336_V004.h"
 #include "coda/OD_2ND_BKA337_V004.h"
 #include "coda/OD_3RD_BKA338_V004.h"
+#include "coda/OD_DNR_BKA339.h"
 #include "coda/SCTCON_BKA4F7_V004.h"
 #include "coda/SCTCON_MISC_BKA3E0_V005.h"
 #include "mtk_pnl_utility.h"
@@ -281,7 +282,7 @@ void _overdriver_vac_hscaling_setting(struct udevice *dev)
                                         REG_0020_PAFRC_BKA324_V004_REG_VAC_POLARITY_LUT0_0020);
         bool bRBSwap = FALSE;
         // set mode
-        W2BYTEMSK(REG_01B0_OD_3RD_BKA338_V004, 1, REG_01B0_OD_3RD_BKA338_V004_REG_VAC_SCALING_EN_01B0);
+        W2BYTEMSK(REG_01B0_OD_3RD_BKA338_V004, 0, REG_01B0_OD_3RD_BKA338_V004_REG_VAC_SCALING_EN_01B0);
         if ((u16VacPol == EVA_POLARITY_LUT0_MODE_3) ||
             ((u16VacPol == EVA_POLARITY_LUT0_MODE_2) && (bRBSwap == TRUE)))
         {
@@ -989,6 +990,62 @@ void _overdriver_set_od_mode(u8 u8OdModeType)
 	}
 }
 
+void _overdriver_set_od_dnr(uint32_t pnl_lib_version, bool bEnable)
+{
+	bool bIsVacScalingEn = false;
+
+	// always disable vac scaling
+	bIsVacScalingEn = 0;//R2BYTEMSK(REG_01B0_OD_3RD_BKA338_V004,
+		//REG_01B0_OD_3RD_BKA338_V004_REG_VAC_SCALING_EN_01B0);
+
+	if (pnl_lib_version == VERSION6)
+	{
+		if (bEnable)
+		{
+			if (!bIsVacScalingEn)
+			{
+				W2BYTEMSK(
+						REG_0068_OD_DNR_BKA339,
+						1,
+						REG_0068_OD_DNR_BKA339_REG_NEED_READ_F2_0068);
+				W2BYTEMSK(
+						REG_0068_OD_DNR_BKA339,
+						1,
+						REG_0068_OD_DNR_BKA339_REG_YCBCR_422_F2_0068);
+				W2BYTEMSK(
+						REG_0084_OD_DNR_BKA339,
+						1,
+						REG_0084_OD_DNR_BKA339_REG_F2_DNR_CORE_EN_0084);
+				//W2BYTEMSK(
+				//		REG_0080_OD_1ST_BKA336_V004,
+				//		bEnable,
+				//		REG_0080_OD_1ST_BKA336_V004_REG_OD_NR_EN_0080);
+			} else {
+				TCON_ERROR("VAC scaling is %d, do not enable DNR\n", bIsVacScalingEn);
+				//W2BYTEMSK(
+				//		REG_0080_OD_1ST_BKA336_V004,
+				//		0,
+				//		REG_0080_OD_1ST_BKA336_V004_REG_OD_NR_EN_0080);
+				W2BYTEMSK(
+						REG_0084_OD_DNR_BKA339,
+						0,
+						REG_0084_OD_DNR_BKA339_REG_F2_DNR_CORE_EN_0084);
+			}
+		}
+		else
+		{
+			W2BYTEMSK(
+					REG_0080_OD_1ST_BKA336_V004,
+					0,
+					REG_0080_OD_1ST_BKA336_V004_REG_OD_NR_EN_0080);
+			W2BYTEMSK(
+					REG_0084_OD_DNR_BKA339,
+					0,
+					REG_0084_OD_DNR_BKA339_REG_F2_DNR_CORE_EN_0084);
+		}
+	}
+}
+
 void _set_od_enable(struct udevice *dev, bool bEnable)
 {
 #if SUPPORT_OVERDRIVE
@@ -1043,6 +1100,7 @@ void _set_od_enable(struct udevice *dev, bool bEnable)
 #if OVERDRIVE_ENABLE_VAC_HSCALING
         _overdriver_vac_hscaling_setting(dev);
 #endif
+		_overdriver_set_od_dnr(priv->pnl_lib_version, bEnable);
 		_overdriver_set_od_mode(u8OdModeType);
         // rd suggest enable od at last
     if (bEnable)
@@ -1916,7 +1974,7 @@ bool mtk_tcon_od_setting(struct udevice *dev)
                 {
                     _mtk_tcon_od_reg_setting(dev, stInfo.pu8Table);
                 }
-			_set_od_enable(dev, priv->tcon_info.bvrr_od_en ? FALSE : TRUE);
+				_set_od_enable(dev, priv->tcon_info.bvrr_od_en ? FALSE : TRUE);
             }
             else
             {

@@ -98,4 +98,22 @@ int get_console_info(const char *partition, const char *file, struct console_inf
 int get_panel_dlg_info(const char *partition, const char *file, struct panel_dlg_info *info);
 int get_panel_pwm_duty_info(const char *partition, const char *file, struct panel_pwm_duty_info *info);
 
+
+#ifndef STRING_BUFFER_SIZE
+#define STRING_BUFFER_SIZE  256
+#endif
+
+struct panel_plmode_info {
+    int pl_mode_type;           /* 0:none 1:gpio 2:usb */
+    int pl_mode_gpio_num;
+    int pl_mode_gpio_status;
+    char pl_mode_file_name[INI_INFO_SIZE];
+    char pl_mode_document_content[INI_INFO_SIZE];
+    char pl_mode_panel[INI_INFO_SIZE];
+    int pl_mode_ctrl_gpio_en;
+    int pl_mode_ctrl_gpio_num;
+    int pl_mode_ctrl_gpio_high_low;
+};
+int get_PLmode_info(struct panel_plmode_info *pl_info);
+
 #endif // #ifndef _INIUTILITY_H

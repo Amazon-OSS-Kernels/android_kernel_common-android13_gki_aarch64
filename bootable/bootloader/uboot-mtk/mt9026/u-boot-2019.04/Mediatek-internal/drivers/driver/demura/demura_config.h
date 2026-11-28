@@ -70,6 +70,7 @@
     #define NOVA_Shift                      0x00
     #define H_K_C_NOVA_Shift                  0x1000
     #define H_K_C_NOVA_Shift_120HZ            0x2000
+    #define XCOT_NOVA_Shift                 0xFFFFFFFF
 #endif
 
 #define CONFIG_DEMURA_WITHOUT_MMC_PART    0

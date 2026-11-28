@@ -17,7 +17,7 @@
 #include <demura_common.h>
 #include <demuraDll.h>
 
-#include <apiPNL.h>
+//#include <apiPNL.h>
 #include <MDrvDemura.h>
 #include <halDemura.h>
 #include "string.h"

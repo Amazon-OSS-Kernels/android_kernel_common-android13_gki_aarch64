@@ -739,6 +739,10 @@ void cust_pmic_dt_parser(struct fdt_content *fdt_data, void *out, const char *fi
     {
         cust_ic_setting->pmic_info.gpio_post_dly = fdt32_to_cpu(fdt_data->attribute[0]);
     }
+    if(strstr(fdt_data->field,"pmic_end_delay") != NULL)
+    {
+        cust_ic_setting->pmic_info.end_dly = fdt32_to_cpu(fdt_data->attribute[0]);
+    }
     if(strstr(fdt_data->field,"pmic_auto_from_flash") != NULL)
     {
         cust_ic_setting->pmic_info.auto_update_from_flash = fdt32_to_cpu(fdt_data->attribute[0]);

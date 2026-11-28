@@ -12,7 +12,7 @@
 #include "MsCommon.h"
 #include "MsTypes.h"
 #include "osalGE.h"
-#include "drvMMIO.h"
+//#include "drvMMIO.h"
 #ifdef MSOS_TYPE_NOS
 
 extern void mhal_dcache_flush(MS_U32 u32Base, MS_U32 u32Size);

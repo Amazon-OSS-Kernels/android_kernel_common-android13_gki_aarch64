@@ -39,12 +39,17 @@
 #define CUST_IC_PRINT_LEN           (16)
 
 #define H_K_C_FORMAT_TYPE_LEN       3
-#define H_K_C_FORMAT_TYPE2_LEN       31
-#define H_K_C_FORMAT_TYPE3_LEN       31
+#define H_K_C_FORMAT_TYPE2_LEN      31
+#define H_K_C_FORMAT_TYPE3_LEN      31
 #define COST_FORMAT_TYPE1_LEN       42  //use CS602
+//ifdef VENDOR_EDIT
+//jingyao.zhang 2025/12/10 add for pmic data conversion
+#define TCL_FORMAT_TYPE1_LEN        74  //use TC901
+//endif /* VENDOR_EDIT */
 #define COST_FORMAT_TYPE2_LEN       48
 #define COST_FORMAT_TYPE3_LEN       48
-#define CHOT_FORMAT_TYPE_LEN       25
+#define CHOT_FORMAT_TYPE_LEN        25
+#define CHOT_FORMAT_TYPE2_LEN       29
 
 #define COST_GAMMA_DATA_ADDR1       0xFF000
 #define COST_GAMMA_DATA_ADDR2       0xFE000
@@ -76,6 +81,12 @@
 #define USIT_GAMMA_DATA_SIZE              (14)
 #define USIT_GAMMA_TOTAL_SIZE             (16)
 
+#define IML_PGAMMA_VCOM1_SET             0x25
+#define CSOT_P37M_43_DEF_CFCOM_VOL             146
+#define CSOT_P37M_55_DEF_CFCOM_VOL             166
+#define CSOT_P37M_65_DEF_CFCOM_VOL             170
+#define CSOT_P37M_75_DEF_CFCOM_VOL             160
+
 #define CS602_GLD0_ADDR                    (0x0A) /* [4:0] */
 #define CS602_GAMMA_ADDR_START             (0x10)
 #define CS602_GAMMA_ADDR_END               (0x24)
@@ -84,10 +95,43 @@
 #define CS602_VCOM2_ADDR_START             (0x26)
 #define CS602_VCOM2_ADDR_END               (0x27)
 
+#define CS602C_GLD0_ADDR                   (0x0B) /* [4:0] */
+#define CS602C_GAMMA_ADDR_START            (0x11)
+#define CS602C_GAMMA_ADDR_END              (0x1F)
+#define CS602C_VCOM1_ADDR_START            (0x25)
+#define CS602C_VCOM1_ADDR_END              (0x26)
+#define CS602C_VCOM2_ADDR_START            (0x26)
+#define CS602C_VCOM2_ADDR_END              (0x26)
+
+#define CS602C_GAMMA_ADDR_11               (CS602C_GAMMA_ADDR_START)
+#define CS602C_GAMMA_ADDR_12               (CS602C_GAMMA_ADDR_START+1)
+#define CS602C_GAMMA_ADDR_13               (CS602C_GAMMA_ADDR_START+2)
+#define CS602C_GAMMA_ADDR_14               (CS602C_GAMMA_ADDR_START+3)
+#define CS602C_GAMMA_ADDR_15               (CS602C_GAMMA_ADDR_START+4)
+#define CS602C_GAMMA_ADDR_16               (CS602C_GAMMA_ADDR_START+5)
+#define CS602C_GAMMA_ADDR_17               (CS602C_GAMMA_ADDR_START+6)
+#define CS602C_GAMMA_ADDR_18               (CS602C_GAMMA_ADDR_START+7)
+#define CS602C_GAMMA_ADDR_19               (CS602C_GAMMA_ADDR_START+8)
+#define CS602C_GAMMA_ADDR_1A               (CS602C_GAMMA_ADDR_START+9)
+#define CS602C_GAMMA_ADDR_1B               (CS602C_GAMMA_ADDR_START+10)
+#define CS602C_GAMMA_ADDR_1C               (CS602C_GAMMA_ADDR_START+11)
+#define CS602C_GAMMA_ADDR_1D               (CS602C_GAMMA_ADDR_START+12)
+#define CS602C_GAMMA_ADDR_1E               (CS602C_GAMMA_ADDR_START+13)
+#define CS602C_GAMMA_ADDR_1F               (CS602C_GAMMA_ADDR_START+14)
+
 #define CHOT_GAMMA_ADDR_START             (0x00)
 #define CHOT_GAMMA_ADDR_END               (0x14)
 #define CHOT_VCOM1_ADDR_START             (0x15)
 #define CHOT_VCOM1_ADDR_END               (0x16)
+
+#define CHOT_TYPE2_GAMMA_ADDR_START       (0x05)
+#define CHOT_TYPE2_GAMMA_ADDR_END         (0x19)
+#define CHOT_TYPE2_VCOM_ADDR_START        (0x00)
+#define CHOT_TYPE2_VCOM_ADDR_END          (0x04)
+#define CHOT_TYPE2_VCOM_MAX_ADDR          (0x00)
+#define CHOT_TYPE2_VCOM_MIN_ADDR          (0x01)
+#define CHOT_TYPE2_VCOM1_ADDR             (0x02)
+#define CHOT_TYPE2_AVDD_ADDR              (0x1C)
 
 #define HKC_GAMMA_ADDR_START             (0x03)
 #define HKC_GAMMA_ADDR_END               (0x1E)
@@ -95,8 +139,8 @@
 #define HKC_VCOM_MAX    7500 //7.80V
 #define HKC_VCOM_MIN    5000 //5.00V
 
-#define HKC_TYPE3_REG_GAMMA_START			(0x13)
-#define HKC_TYPE3_REG_GAMMA_END				(0x27)
+#define HKC_TYPE3_REG_GAMMA_START           (0x13)
+#define HKC_TYPE3_REG_GAMMA_END             (0x27)
 
 // Defined by the register map in the TC901 data sheet. These are the
 // GAMMA and VCOM locations in the PMIC. These are used for the overrides
@@ -108,6 +152,189 @@
 #define TC901_VCOM2_REG    0x11 //[6:0]
 #define TC901_GAMMA_REGS   0x13 //from 0x13 to 0x27, 21 bytes for 14 GAMMAs
 #define TC901_GAMMA_SIZE   21
+
+// G2734B same register map as TC901
+#define G2734B_AVDD_REG     TC901_AVDD_REG //[5:0]
+#define G2734B_VCOM_MAX_REG TC901_VCOM_MAX_REG //[6:0]
+#define G2734B_VCOM_MIN_REG TC901_VCOM_MIN_REG //[6:0]
+#define G2734B_VCOM1_REG    TC901_VCOM1_REG //[6:0]
+#define G2734B_VCOM2_REG    TC901_VCOM2_REG //[6:0]
+#define G2734B_GAMMA_REGS   TC901_GAMMA_REGS //from 0x13 to 0x27, 21 bytes for 14 GAMMAs
+#define G2734B_GAMMA_SIZE   TC901_GAMMA_SIZE
+
+// G2734B regist map same as TC901 , it can reuse it directly
+// define the mapping data of G2734B GAMMA register map for transfer use
+// use case: CSOT only has 10 GAMMAs not include all GAMMA, need use these define
+#define G2734B_GAMMA_REGS_D0  (TC901_GAMMA_REGS)
+#define G2734B_GAMMA_REGS_D1  (TC901_GAMMA_REGS+1)
+#define G2734B_GAMMA_REGS_D2  (TC901_GAMMA_REGS+2)
+#define G2734B_GAMMA_REGS_D3  (TC901_GAMMA_REGS+3)
+#define G2734B_GAMMA_REGS_D4  (TC901_GAMMA_REGS+4)
+#define G2734B_GAMMA_REGS_D5  (TC901_GAMMA_REGS+5)
+#define G2734B_GAMMA_REGS_D6  (TC901_GAMMA_REGS+6)
+#define G2734B_GAMMA_REGS_D7  (TC901_GAMMA_REGS+7)
+#define G2734B_GAMMA_REGS_D8  (TC901_GAMMA_REGS+8)
+#define G2734B_GAMMA_REGS_D9  (TC901_GAMMA_REGS+9)
+#define G2734B_GAMMA_REGS_D10 (TC901_GAMMA_REGS+10)
+#define G2734B_GAMMA_REGS_D11 (TC901_GAMMA_REGS+11)
+#define G2734B_GAMMA_REGS_D12 (TC901_GAMMA_REGS+12)
+#define G2734B_GAMMA_REGS_D13 (TC901_GAMMA_REGS+13)
+#define G2734B_GAMMA_REGS_D14 (TC901_GAMMA_REGS+14)
+#define G2734B_GAMMA_REGS_D15 (TC901_GAMMA_REGS+15)
+#define G2734B_GAMMA_REGS_D16 (TC901_GAMMA_REGS+16)
+#define G2734B_GAMMA_REGS_D17 (TC901_GAMMA_REGS+17)
+#define G2734B_GAMMA_REGS_D18 (TC901_GAMMA_REGS+18)
+#define G2734B_GAMMA_REGS_D19 (TC901_GAMMA_REGS+19)
+#define G2734B_GAMMA_REGS_D20 (TC901_GAMMA_REGS+20)
+
+// Defined by the register map in the IML_1946 data sheet. These are the
+// GAMMA and VCOM locations in the PMIC. These are used for the overrides
+// of the auto pgamma that is stored in the panel memory's EERPOM.
+#define CSOT_PGAMMA_GLDO_SET        0x0A
+#define FLASH_PGAMMA_GLDO_SET       0x0B
+#define CSOT_PGAMMA_ADDR_START      0x10
+#define CSOT_PGAMMA_ADDR_END        0x24
+#define CSOT_CFVCOM_ADDR_START      0x25
+#define CSOT_VCOM1_ADDR_START       0x25
+#define CSOT_VCOM2_ADDR_START       0x26
+#define IML_PGAMMA_ADDR_START       0x10
+#define IML_PGAMMA_ADDR_END         0x24
+#define IML_PGAMMA_VCOM2_SET        0x26
+#define IML_PGAMMA_VCOM3_SET        0x2A
+#define IML_VCOM_STEP               200
+#define IML_VCOM_BASE               13000
+#define IML_VCOM_RES                1024
+#define IML_CSOT_VCOM_THRESHOLD     0x19
+#define IML_CSOT_GLDO_FLAHS         0x25
+#define IML_CSOT_VCOM_STEP          2
+#define IML_CSOT_VCOM_BASE          130
+#define IML_CSOT_VCOM_UPPER         180
+#define IML_flash_CSOT_VCOM_UPPER   166
+#define IML_flash_CSOT_VCOM_BASE    108
+// Panel flash address 0x11~0x1F for 10 Gammas mapping to GM1,3,4,5,7,8,10,11,12,14
+#define IML_CSOT_PGAMMA_ADDR_10      (CSOT_PGAMMA_ADDR_START)     //0x10 
+#define IML_CSOT_PGAMMA_ADDR_11      (CSOT_PGAMMA_ADDR_START+1)   //0x11  Gamma1[9:4]
+#define IML_CSOT_PGAMMA_ADDR_12      (CSOT_PGAMMA_ADDR_START+2)   //0x12  Gamma1[3:0]+Gamma3[9:8]
+#define IML_CSOT_PGAMMA_ADDR_13      (CSOT_PGAMMA_ADDR_START+3)   //0x13  Gamma3[7:0]
+#define IML_CSOT_PGAMMA_ADDR_14      (CSOT_PGAMMA_ADDR_START+4)   //0x14  Gamma4[9:4]
+#define IML_CSOT_PGAMMA_ADDR_15      (CSOT_PGAMMA_ADDR_START+5)   //0x15  Gamma4[3:0]+Gamma5[9:8]
+#define IML_CSOT_PGAMMA_ADDR_16      (CSOT_PGAMMA_ADDR_START+6)   //0x16  Gamma5[7:0]
+#define IML_CSOT_PGAMMA_ADDR_17      (CSOT_PGAMMA_ADDR_START+7)   //0x17  Gamma7[9:4]
+#define IML_CSOT_PGAMMA_ADDR_18      (CSOT_PGAMMA_ADDR_START+8)   //0x18  Gamma7[3:0]+Gamma8[9:8]
+#define IML_CSOT_PGAMMA_ADDR_19      (CSOT_PGAMMA_ADDR_START+9)   //0x19  Gamma8[7:0]
+#define IML_CSOT_PGAMMA_ADDR_1A      (CSOT_PGAMMA_ADDR_START+10)  //0x1A  Gamma10[9:4]
+#define IML_CSOT_PGAMMA_ADDR_1B      (CSOT_PGAMMA_ADDR_START+11)  //0x1B  Gamma10[3:0]+Gamma11[9:8]
+#define IML_CSOT_PGAMMA_ADDR_1C      (CSOT_PGAMMA_ADDR_START+12)  //0x1C  Gamma11[7:0]
+#define IML_CSOT_PGAMMA_ADDR_1D      (CSOT_PGAMMA_ADDR_START+13)  //0x1D  Gamma12[9:4]
+#define IML_CSOT_PGAMMA_ADDR_1E      (CSOT_PGAMMA_ADDR_START+14)  //0x1E  Gamma12[3:0]+Gamma14[9:8]
+#define IML_CSOT_PGAMMA_ADDR_1F      (CSOT_PGAMMA_ADDR_START+15)  //0x1E  Gamma14[7:0]
+//IML1946 flash address 0x10~0x24
+#define CSOT_PGAMMA_ADDR_START_10           (CSOT_PGAMMA_ADDR_START)          //0x10  [5:0]Gamma1 Data(9:4)
+#define CSOT_PGAMMA_ADDR_START_11           (CSOT_PGAMMA_ADDR_START+1)        //0x11  [7:4]Gamma1 Data(3:0)   + [1:0]Gamma2 Data(9:8) 
+#define CSOT_PGAMMA_ADDR_START_12           (CSOT_PGAMMA_ADDR_START+2)        //0x12  [7:0]Gamma2 Data(7:0)
+#define CSOT_PGAMMA_ADDR_START_13           (CSOT_PGAMMA_ADDR_START+3)        //0x13  [5:0]Gamma3 Data(9:4)
+#define CSOT_PGAMMA_ADDR_START_14           (CSOT_PGAMMA_ADDR_START+4)        //0x14  [7:4]Gamma3 Data(3:0)   + [1:0]Gamma4 Data(9:8)
+#define CSOT_PGAMMA_ADDR_START_15           (CSOT_PGAMMA_ADDR_START+5)        //0x15  [7:0]Gamma4 Data(7:0)
+#define CSOT_PGAMMA_ADDR_START_16           (CSOT_PGAMMA_ADDR_START+6)        //0x16  [5:0]Gamma5 Data(9:4) 
+#define CSOT_PGAMMA_ADDR_START_17           (CSOT_PGAMMA_ADDR_START+7)        //0x17  [7:4]Gamma5 Data(3:0)   + [1:0]Gamma6 Data(9:8) 
+#define CSOT_PGAMMA_ADDR_START_18           (CSOT_PGAMMA_ADDR_START+8)        //0x18  [7:0]Gamma6 Data(7:0)
+#define CSOT_PGAMMA_ADDR_START_19           (CSOT_PGAMMA_ADDR_START+9)        //0x19  [5:0]Gamma7 Data(9:4)
+#define CSOT_PGAMMA_ADDR_START_1A           (CSOT_PGAMMA_ADDR_START+10)       //0x1A  [7:4]Gamma7 Data(3:0)   + [1:0]Gamma8 Data(9:8)
+#define CSOT_PGAMMA_ADDR_START_1B           (CSOT_PGAMMA_ADDR_START+11)       //0x1B  [7:0]Gamma8 Data(7:0)
+#define CSOT_PGAMMA_ADDR_START_1C           (CSOT_PGAMMA_ADDR_START+12)       //0x1C  [5:0]Gamma9 Data(9:4)
+#define CSOT_PGAMMA_ADDR_START_1D           (CSOT_PGAMMA_ADDR_START+13)       //0x1D  [7:4]Gamma9 Data(3:0)   + [1:0]Gamma10 Data(9:8)
+#define CSOT_PGAMMA_ADDR_START_1E           (CSOT_PGAMMA_ADDR_START+14)       //0x1E  [7:0]Gamma10 Data(7:0) 
+#define CSOT_PGAMMA_ADDR_START_1F           (CSOT_PGAMMA_ADDR_START+15)       //0x1F  [5:0]Gamma11 Data(9:4) 
+#define CSOT_PGAMMA_ADDR_START_20           (CSOT_PGAMMA_ADDR_START+16)       //0x20  [7:4]Gamma11 Data(3:0)  + [1:0]Gamma12 Data(9:8) 
+#define CSOT_PGAMMA_ADDR_START_21           (CSOT_PGAMMA_ADDR_START+17)       //0x21  [7:0]Gamma12 Data(7:0) 
+#define CSOT_PGAMMA_ADDR_START_22           (CSOT_PGAMMA_ADDR_START+18)       //0x22  [5:0]Gamma13 Data(9:4)
+#define CSOT_PGAMMA_ADDR_START_23           (CSOT_PGAMMA_ADDR_START+19)       //0x23  [7:4]Gamma13 Data(3:0)  + [1:0]Gamma14 Data(9:8)
+#define CSOT_PGAMMA_ADDR_START_24           (CSOT_PGAMMA_ADDR_START+20)       //0x24  [7:0]Gamma14 Data(7:0) 
+
+
+// Defined by the register map in the SM4813 data sheet. These are the
+// GAMMA and VCOM locations in the PMIC. These are used for the overrides
+// of the auto pgamma that is stored in the panel memory's EERPOM.
+#define SM_CSOT_GLDO                166
+#define SM_CSOT_PGAMMA_ADDR_START   0x11
+#define SM_CSOT_PGAMMA_ADDR_END     0x1F
+#define SM_CSOT_CFVCOM_ADDR_START   0x25
+#define SM_CSOT_CFVCOM_ADDR_END     0x26
+#define SM_VCOM_BASE                135
+#define SM_VCOM_UPPER               198
+#define SM_VCOM_THRESHOLD           0X3F
+#define SM_VCOM_STEP                1
+#define SM_PGAMMA_GLDO_SET          0x09
+#define SM_PGAMMA_VCOM_MAX_SET      0x0E
+#define SM_PGAMMA_VCOM_MIN_SET      0x0F
+#define SM_PGAMMA_VCOM1_SET         0x10
+#define SM_PGAMMA_VCOM2_SET         0x11
+#define SM_PGAMMA_ADDR_START        0X13
+#define SM_PGAMMA_ADDR_END          0X27
+
+// Defined by the register map in the SM4809 data sheet. These are the
+// GAMMA and VCOM locations in the PMIC. These are used for the overrides
+// of the auto pgamma that is stored in the panel memory's EERPOM.
+#define SM4809_GLDO_ADDR            0x00
+#define SM4809_GLDO_BASE            135
+#define SM4809_GLDO_THRESHOLD       0x3F
+#define SM4809_GLDO_UPPER           198
+#define SM4809_VCOM_MIN_ADDR        0X0B
+#define SM4809_VCOM_MAX_ADDR        0X0A
+#define SM4809_VCOM1_ADDR           0X08
+#define SM4809_GAMMA_ADDR_START     0X0C
+#define SM4809_GAMMA_ADDR_END       0x27
+
+// Panel flash address 0x11~0x1F for 10 Gammas mapping to GM1,3,4,5,7,8,10,11,12,14
+#define SM_CSOT_PGAMMA_ADDR_11      (SM_CSOT_PGAMMA_ADDR_START)     //0x11  Gamma1[9:4]
+#define SM_CSOT_PGAMMA_ADDR_12      (SM_CSOT_PGAMMA_ADDR_START+1)   //0x12  Gamma1[3:0]+Gamma3[9:8]
+#define SM_CSOT_PGAMMA_ADDR_13      (SM_CSOT_PGAMMA_ADDR_START+2)   //0x13  Gamma3[7:0]
+#define SM_CSOT_PGAMMA_ADDR_14      (SM_CSOT_PGAMMA_ADDR_START+3)   //0x14  Gamma4[9:4]
+#define SM_CSOT_PGAMMA_ADDR_15      (SM_CSOT_PGAMMA_ADDR_START+4)   //0x15  Gamma4[3:0]+Gamma5[9:8]
+#define SM_CSOT_PGAMMA_ADDR_16      (SM_CSOT_PGAMMA_ADDR_START+5)   //0x16  Gamma5[7:0]
+#define SM_CSOT_PGAMMA_ADDR_17      (SM_CSOT_PGAMMA_ADDR_START+6)   //0x17  Gamma7[9:4]
+#define SM_CSOT_PGAMMA_ADDR_18      (SM_CSOT_PGAMMA_ADDR_START+7)   //0x18  Gamma7[3:0]+Gamma8[9:8]
+#define SM_CSOT_PGAMMA_ADDR_19      (SM_CSOT_PGAMMA_ADDR_START+8)   //0x19  Gamma8[7:0]
+#define SM_CSOT_PGAMMA_ADDR_1A      (SM_CSOT_PGAMMA_ADDR_START+9)   //0x1A  Gamma10[9:4]
+#define SM_CSOT_PGAMMA_ADDR_1B      (SM_CSOT_PGAMMA_ADDR_START+10)  //0x1B  Gamma10[3:0]+Gamma11[9:8]
+#define SM_CSOT_PGAMMA_ADDR_1C      (SM_CSOT_PGAMMA_ADDR_START+11)  //0x1C  Gamma11[7:0]
+#define SM_CSOT_PGAMMA_ADDR_1D      (SM_CSOT_PGAMMA_ADDR_START+12)  //0x1D  Gamma12[9:4]
+#define SM_CSOT_PGAMMA_ADDR_1E      (SM_CSOT_PGAMMA_ADDR_START+13)  //0x1E  Gamma12[3:0]+Gamma14[9:8]
+#define SM_CSOT_PGAMMA_ADDR_1F      (SM_CSOT_PGAMMA_ADDR_START+14)  //0x1F  Gamma14[7:0]
+// SM4813 gamma address 0x13~0x27
+#define SM_PGAMMA_ADDR_13           (SM_PGAMMA_ADDR_START)          //0x13  [5:0]Gamma1 Data(9:4)
+#define SM_PGAMMA_ADDR_14           (SM_PGAMMA_ADDR_START+1)        //0x14  [7:4]Gamma1 Data(3:0)   + [1:0]Gamma2 Data(9:8) 
+#define SM_PGAMMA_ADDR_15           (SM_PGAMMA_ADDR_START+2)        //0x15  [7:0]Gamma2 Data(7:0)
+#define SM_PGAMMA_ADDR_16           (SM_PGAMMA_ADDR_START+3)        //0x16  [5:0]Gamma3 Data(9:4)
+#define SM_PGAMMA_ADDR_17           (SM_PGAMMA_ADDR_START+4)        //0x17  [7:4]Gamma3 Data(3:0)   + [1:0]Gamma4 Data(9:8)
+#define SM_PGAMMA_ADDR_18           (SM_PGAMMA_ADDR_START+5)        //0x18  [7:0]Gamma4 Data(7:0)
+#define SM_PGAMMA_ADDR_19           (SM_PGAMMA_ADDR_START+6)        //0x19  [5:0]Gamma5 Data(9:4) 
+#define SM_PGAMMA_ADDR_1A           (SM_PGAMMA_ADDR_START+7)        //0x1A  [7:4]Gamma5 Data(3:0)   + [1:0]Gamma6 Data(9:8) 
+#define SM_PGAMMA_ADDR_1B           (SM_PGAMMA_ADDR_START+8)        //0x1B  [7:0]Gamma6 Data(7:0)
+#define SM_PGAMMA_ADDR_1C           (SM_PGAMMA_ADDR_START+9)        //0x1C  [5:0]Gamma7 Data(9:4)
+#define SM_PGAMMA_ADDR_1D           (SM_PGAMMA_ADDR_START+10)       //0x1D  [7:4]Gamma7 Data(3:0)   + [1:0]Gamma8 Data(9:8)
+#define SM_PGAMMA_ADDR_1E           (SM_PGAMMA_ADDR_START+11)       //0x1E  [7:0]Gamma8 Data(7:0)
+#define SM_PGAMMA_ADDR_1F           (SM_PGAMMA_ADDR_START+12)       //0x1F  [5:0]Gamma9 Data(9:4)
+#define SM_PGAMMA_ADDR_20           (SM_PGAMMA_ADDR_START+13)       //0x20  [7:4]Gamma9 Data(3:0)   + [1:0]Gamma10 Data(9:8)
+#define SM_PGAMMA_ADDR_21           (SM_PGAMMA_ADDR_START+14)       //0x21  [7:0]Gamma10 Data(7:0) 
+#define SM_PGAMMA_ADDR_22           (SM_PGAMMA_ADDR_START+15)       //0x22  [5:0]Gamma11 Data(9:4) 
+#define SM_PGAMMA_ADDR_23           (SM_PGAMMA_ADDR_START+16)       //0x23  [7:4]Gamma11 Data(3:0)  + [1:0]Gamma12 Data(9:8) 
+#define SM_PGAMMA_ADDR_24           (SM_PGAMMA_ADDR_START+17)       //0x24  [7:0]Gamma12 Data(7:0) 
+#define SM_PGAMMA_ADDR_25           (SM_PGAMMA_ADDR_START+18)       //0x25  [5:0]Gamma13 Data(9:4)
+#define SM_PGAMMA_ADDR_26           (SM_PGAMMA_ADDR_START+19)       //0x26  [7:4]Gamma13 Data(3:0)  + [1:0]Gamma14 Data(9:8)
+#define SM_PGAMMA_ADDR_27           (SM_PGAMMA_ADDR_START+20)       //0x27  [7:0]Gamma14 Data(7:0) 
+
+#define CS602A_GLDO_ADDR            0x0A
+#define CS602A_GLDO_THRESHOLD       0x19
+#define CS602A_GLDO_STEP            2
+#define CS602A_GLDO_BASE            130
+#define CS602A_GLDO_UPPER           180
+
+#define CS602C_GLDO_ADDR            0x0B
+#define CS602C_GLDO_THRESHOLD       0x25
+#define CS602C_GLDO_STEP            2
+#define CS602C_GLDO_BASE            108
+#define CS602C_GLDO_UPPER           182
 
 static unsigned char *pmic_bin_buf          = NULL;
 static unsigned char *pmic_sub_bin_buf      = NULL;
@@ -590,13 +817,162 @@ static bool _mtk_pnl_cust_set_auto_gamma_addr_length(EN_AUTOPGAMMA_TYPE etype,
         *gamma_address = HKC_GAMMA_DATA_ADDR;
         *auto_gamma_data_len = H_K_C_FORMAT_TYPE3_LEN;
     }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE8)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE9)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE10)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CHOT_TYPE2)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = CHOT_FORMAT_TYPE2_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE11)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE12)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE13)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE14)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE15)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE20)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE16
+            || etype == EN_AUTOPGAMMA_CSOT_TYPE17
+            || etype == EN_AUTOPGAMMA_CSOT_TYPE18
+            || etype == EN_AUTOPGAMMA_CSOT_TYPE19)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_TCL_TYPE1)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+
     else
     {
         UBOOT_DEBUG("Not support Auto-Pgamma [%d]\n",  etype);
         return false;
     }
-	return true;
+    return true;
 }
+
+//ifdef VENDOR_EDIT
+//jingyao.zhang 2025/12/10 add for pmic data conversion
+MS_BOOL Covert_CS602A_To_G2734B(MS_U8 *pu8CS602Input, MS_U8 *pu8G2743Bin,MS_U8 *pu8G2743Output)
+{
+    UBOOT_TRACE("IN\n");
+    MS_U8 u8Avdd_Code = 0,u8VcomMax_Code = 0,u8VcomMin_Code = 0;
+    MS_U32 u32Vref = 0,u32Vcom1 = 0,u32Temp1 = 0,u32AVDD = 0,u32Vcom_Max = 0,u32Vcom_Min = 0;
+    MS_U16 u16G2743_Lsb = 0;
+
+    MS_U16 u16CS602_Gamma[14] = {0};
+    MS_U16 u16G2743_Gamma[14] = {0};
+
+    int i = 0,j = 0;
+
+    u32Vref = 13000;
+    u32Vcom1 = (MS_U16)((((((pu8CS602Input[37] & 0x3F) << 4) | ((pu8CS602Input[38] >> 4) & 0x0F))+1)*u32Vref)/1024);
+    UBOOT_DEBUG("u32Vcom1 = %x\n",u32Vcom1);
+    for(i = 0,j = 0;i < 19;i++,j++) {
+        u32Temp1 = (MS_U16)((pu8CS602Input[i+16] & 0x3F) << 4 | ((pu8CS602Input[i+16+1] >> 4) & 0x0F));
+        u16CS602_Gamma[j] = ((u32Temp1+1)*u32Vref)/1024;
+        i = i + 2;
+        UBOOT_DEBUG("u32Temp1 = %x,u16CS602_Gamma[%d] = %d\n",u32Temp1,j,u16CS602_Gamma[j]);
+        j++;
+    }
+    for(i = 1,j = 1;i < 20;i++,j++) {
+        u32Temp1 = (MS_U16)((pu8CS602Input[i+16] & 0x03) << 8 | pu8CS602Input[i+16+1]);
+        u16CS602_Gamma[j] = ((u32Temp1+1)*u32Vref)/1024;
+        i = i +2;
+        UBOOT_DEBUG("u32Temp1 = %x,u16CS602_Gamma[%d] = %d\n",u32Temp1,j,u16CS602_Gamma[j]);
+        j++;
+    }
+
+    u8Avdd_Code =(MS_U16) (pu8G2743Bin[9] & 0x3F);
+    u8VcomMax_Code = (MS_U16)(pu8G2743Bin[0x0E] & 0x7F);
+    u8VcomMin_Code = (MS_U16)(pu8G2743Bin[0x0F] & 0x7F);
+    UBOOT_DEBUG("u8Avdd_Code = %d,u8VcomMax_Code = %d,u8VcomMin_Code = %d\n",u8Avdd_Code,u8VcomMax_Code,u8VcomMin_Code);
+
+    u32AVDD = 13500+(MS_U32)u8Avdd_Code*100;
+    u16G2743_Lsb = u32AVDD/1024;
+    u32Vcom_Max = (u8VcomMax_Code + 1)*u32AVDD/128;
+    u32Vcom_Min = u8VcomMin_Code*u32AVDD/128;
+    UBOOT_DEBUG("u32AVDD = %x,u32Temp1 = %x,u32Vcom_Max = %x,u32Vcom_Min=%x\n",u32AVDD,u32Temp1,u32Vcom_Max,u32Vcom_Min);
+    u32Temp1 = (u32Vcom1 - u32Vcom_Min)*127/(u32Vcom_Max - u32Vcom_Min);
+    UBOOT_DEBUG("u16G2743_Lsb = %d,New_G2743_BIN_Vcom = %x\n",u16G2743_Lsb,u32Temp1);
+    pu8G2743Output[0x10] = (MS_U8)(u32Temp1 & 0x7F);
+    u32Temp1 = (MS_U32)pu8G2743Output[0x10];
+    UBOOT_DEBUG("Change_G2743_BIN_Vcom = %x\n",u32Temp1);
+
+    for(i = 21,j = 1;i < 40;i++,j++) {
+        // u32Temp1 = (MS_U16)(pu8CS602Input[i] << 8 | pu8CS602Input[i+1]);
+        u16G2743_Gamma[j] = (MS_U16)u16CS602_Gamma[j]/u16G2743_Lsb;
+        UBOOT_DEBUG("u16G2743_Gamma[%d] = %d\n",j,u16G2743_Gamma[j]);
+        u32Temp1 = (MS_U16)(((pu8G2743Bin[i-1] & 0x03) << 8) | pu8G2743Bin[i]);
+        UBOOT_DEBUG("u16G2743_Bin_Gamma[%d] = %x\n",j,u32Temp1);
+
+        pu8G2743Output[i] = (MS_U8)(u16G2743_Gamma[j] & 0xFF);
+        u32Temp1 = (MS_U16)(((pu8G2743Output[i-1] & 0x03) << 8) | pu8G2743Output[i]);
+        UBOOT_DEBUG("u16G2743_Bin_Gamma[%d] = %x\n",j,u32Temp1);
+        i = i + 2;
+        UBOOT_DEBUG("u32Temp1 = %x,u16G2743_Gamma[%d] = %d\n",u32Temp1,j,u16G2743_Gamma[j]);
+        j++;
+    }
+
+    for(i = 19,j = 0;i < 38;i++,j++) {
+        //u32Temp1 = (MS_U16)(pu8CS602Input[i+16+12] << 4 | (pu8CS602Input[i+1] & 0x0F));
+        u16G2743_Gamma[j] = (MS_U16)u16CS602_Gamma[j]/u16G2743_Lsb;
+        UBOOT_DEBUG("u16G2743_Gamma[%d] = %d\n",j,u16G2743_Gamma[j]);
+        u32Temp1 = (MS_U16)((pu8G2743Bin[i] & 0x3F) << 4 | ((pu8G2743Bin[i+1] >> 4) & 0x0F));
+        UBOOT_DEBUG("u16G2743_Gamma[%d] = %x\n",j,u32Temp1);
+
+        pu8G2743Output[i] = (MS_U8)((u16G2743_Gamma[j] >> 4) & 0x3F);
+        pu8G2743Output[i+1] = (MS_U8)((((u16G2743_Gamma[j] & 0x0F) << 4) & 0xF0) | ((u16G2743_Gamma[j+1] >> 8) & 0x03));
+        u32Temp1 = (MS_U16)(((pu8G2743Output[i] & 0x3F) << 4) | ((pu8G2743Output[i+16+1] >> 4) & 0x0F));
+        UBOOT_DEBUG("u16G2743_Bin_Gamma[%d] = %x\n",j,u32Temp1);
+        i = i + 2;
+        UBOOT_DEBUG("u32Temp1 = %x,u16G2743_Gamma[%d] = %d\n",u32Temp1,j,u16G2743_Gamma[j]);
+        j++;
+    }
+
+    UBOOT_TRACE("OK\n");
+    return TRUE;
+}
+//endif /* VENDOR_EDIT */
+
 
 static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char *bin_buf, unsigned short size, unsigned char *r_data)
 {
@@ -607,6 +983,7 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
     MS_U16  crc_low_address     = 0;
     MS_U8   rd_buffer[AUTOPGAMMA_BUFFER_SIZE]    = {0};
     MS_U8   wr_buffer[AUTOPGAMMA_BUFFER_SIZE]    = {0};
+    MS_U8   merge_buffer[AUTOPGAMMA_BUFFER_SIZE] = {0};
     MS_U32  sample_crc16 = 0, cal_crc16 = 0;
     MS_U32  u32TempSum1 = 0, u32TempSum2 = 0;
     MS_U8   bRetE = 0;
@@ -614,8 +991,11 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
     MS_U8   u8CheckSum = 0;
     MS_U8   u8VcomCode = 0;
     MS_U16  u16VcomVolt = 0;
+    MS_U16  u16Index = 0;
+    MS_U32  u32ChecksumBin = 0, u32ChecksumReg = 0;
 
-    MS_U16 i = 0;
+    MS_U16 i = 0,x = 0,y = 0;
+
 
     // step 1: mapping and getting valid data from external storage
     if ((bin_buf == NULL) || (cust_ic == NULL) || (r_data == NULL))
@@ -649,6 +1029,24 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
         case EN_AUTOPGAMMA_CHOT_TYPE:
         case EN_AUTOPGAMMA_H_K_C_TYPE2:
         case EN_AUTOPGAMMA_H_K_C_TYPE3:
+        case EN_AUTOPGAMMA_CSOT_TYPE8:
+        case EN_AUTOPGAMMA_CSOT_TYPE9:
+        case EN_AUTOPGAMMA_CSOT_TYPE10:
+        case EN_AUTOPGAMMA_CHOT_TYPE2:
+        case EN_AUTOPGAMMA_CSOT_TYPE11:
+        case EN_AUTOPGAMMA_CSOT_TYPE12:
+        case EN_AUTOPGAMMA_CSOT_TYPE13:
+        case EN_AUTOPGAMMA_CSOT_TYPE14:
+        case EN_AUTOPGAMMA_CSOT_TYPE15:
+        case EN_AUTOPGAMMA_CSOT_TYPE16:
+        case EN_AUTOPGAMMA_CSOT_TYPE17:
+        case EN_AUTOPGAMMA_CSOT_TYPE18:
+        case EN_AUTOPGAMMA_CSOT_TYPE19:
+        case EN_AUTOPGAMMA_CSOT_TYPE20:
+        //ifdef VENDOR_EDIT
+        //jingyao.zhang 2025/12/10 add for pmic data conversion
+        case EN_AUTOPGAMMA_TCL_TYPE1:
+        //endif /* VENDOR_EDIT */
         {
             #if CONFIG_SPI_FLASH
             if (init_spi_flash() != TRUE)
@@ -718,6 +1116,24 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
         case EN_AUTOPGAMMA_CSOT_TYPE6:
         case EN_AUTOPGAMMA_CSOT_TYPE7:
         case EN_AUTOPGAMMA_CHOT_TYPE:
+        case EN_AUTOPGAMMA_CSOT_TYPE8:
+        case EN_AUTOPGAMMA_CSOT_TYPE9:
+        case EN_AUTOPGAMMA_CSOT_TYPE10:
+        case EN_AUTOPGAMMA_CSOT_TYPE11:
+        case EN_AUTOPGAMMA_CSOT_TYPE12:
+        case EN_AUTOPGAMMA_CSOT_TYPE13:
+        case EN_AUTOPGAMMA_CSOT_TYPE14:
+        case EN_AUTOPGAMMA_CSOT_TYPE15:
+        case EN_AUTOPGAMMA_CSOT_TYPE16:
+        case EN_AUTOPGAMMA_CSOT_TYPE17:
+        case EN_AUTOPGAMMA_CSOT_TYPE18:
+        case EN_AUTOPGAMMA_CSOT_TYPE19:
+        case EN_AUTOPGAMMA_CSOT_TYPE20:
+        //ifdef VENDOR_EDIT
+        //jingyao.zhang 2025/12/10 add for pmic data conversion
+        case EN_AUTOPGAMMA_TCL_TYPE1:
+        //endif /* VENDOR_EDIT */
+
         {
             crc_high_address = auto_gamma_data_len - 2;
             crc_low_address  = auto_gamma_data_len - 1;
@@ -728,6 +1144,45 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
             }
             sample_crc16 = (((MS_U16)rd_buffer[crc_high_address]) << 8) + rd_buffer[crc_low_address];
             cal_crc16 = CSOT_Cal_CRC16(rd_buffer, (auto_gamma_data_len - 2));
+            UBOOT_DEBUG("sample_crc16=0x%x   cal_crc16=0x%x \n",sample_crc16, cal_crc16);
+            if (sample_crc16 == cal_crc16)
+            {
+                UBOOT_DEBUG("Auto P-gamma CRC is correct!!! \n");
+                memcpy(wr_buffer, rd_buffer, auto_gamma_data_len);
+            }
+            else
+            {
+                UBOOT_ERROR("Auto P-gamma CRC is invalid!!! \n");
+                return -EINVAL;
+            }
+        }
+        break;
+        case EN_AUTOPGAMMA_CHOT_TYPE2:
+        {
+            //0xFE000~0xFE004: VCOM
+            //0xFE005~0xFE019: Gamma
+            //0xFE01A~0xFE01B: CRC
+            //0xFE01C: AVDD
+            //CRC are the calculate result of data 0xFE000~0xFE019 & 0xFE01C
+            MS_U16 avdd_address = auto_gamma_data_len - 1;
+            // use temp_buffer to store VCOM/Gamma/AVDD data for calculate CRC check use
+            MS_U8  temp_buffer[AUTOPGAMMA_BUFFER_SIZE] = {0};
+            MS_U16 auto_gamma_data_no_CRC_Data_len = (auto_gamma_data_len - 2); // (data length) - (CRC 2 bytes)
+            MS_U16 temp_buffer_last_addr = auto_gamma_data_no_CRC_Data_len - 1;
+            if ((avdd_address >= AUTOPGAMMA_BUFFER_SIZE) || ( temp_buffer_last_addr >= AUTOPGAMMA_BUFFER_SIZE))
+            {
+                UBOOT_ERROR("Auto Pgamma address is invalid!!! \n");
+                return -EINVAL;
+            }
+            memcpy(temp_buffer, rd_buffer, auto_gamma_data_no_CRC_Data_len);
+            // replace the data value of the last address to be AVDD (0xFE01C) data to do CRC calculate check
+            temp_buffer[temp_buffer_last_addr] = rd_buffer[avdd_address];
+            UBOOT_DEBUG("temp buffer avdd data=0x%x   temp buffer length=0x%x \n",temp_buffer[temp_buffer_last_addr], auto_gamma_data_no_CRC_Data_len);
+
+            crc_high_address = auto_gamma_data_len - 3;
+            crc_low_address  = auto_gamma_data_len - 2;
+            sample_crc16 = (((MS_U16)rd_buffer[crc_high_address]) << 8) + rd_buffer[crc_low_address];
+            cal_crc16 = CSOT_Cal_CRC16(temp_buffer, auto_gamma_data_no_CRC_Data_len);
             UBOOT_DEBUG("sample_crc16=0x%x   cal_crc16=0x%x \n",sample_crc16, cal_crc16);
             if (sample_crc16 == cal_crc16)
             {
@@ -857,17 +1312,17 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
         case EN_AUTOPGAMMA_CSOT_TYPE7:
         case EN_AUTOPGAMMA_CHOT_TYPE:
         {
-            unsigned int GLDO_Vx1000 = 0;
-            unsigned int AVDD_Vx1000 = 0;
+            unsigned long long GLDO_Vx100000 = 0;
+            unsigned long long AVDD_Vx100000 = 0;
             unsigned i;
             unsigned int gamma_n1;
             unsigned int gamma_n2;
 
             unsigned char vcom1 = 0;
-            unsigned int vcom_max_Vx1000 = 0;
-            unsigned int vcom_min_Vx1000 = 0;
+            unsigned long long vcom_max_Vx100000 = 0;
+            unsigned long long vcom_min_Vx100000 = 0;
             unsigned short eeprom_vcom1 = 0;
-            unsigned int vcom1_Vx1000 = 0;
+            unsigned long long vcom1_Vx100000 = 0;
 
             unsigned char gamma_start = 0;
             unsigned char gamma_size = 0;
@@ -876,18 +1331,18 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
             int ret = -1;
 
             // Transform GAMMA/VCOM value from spi EEPROM to TC901
-            // All voltage below are multiply by 1000 to avoid losing precise during division
+            // All voltage below are multiply by 100000 to avoid losing precise during division
 
             // EEPROM value for gamma/vcom voltage need to be calculate by gldo store on EEPROM
             // gldo voltage = 13.0V + (0.2 * gldo)
             if (etype == EN_AUTOPGAMMA_CSOT_TYPE7){
-                GLDO_Vx1000 = 13000 + ((wr_buffer[CS602_GLD0_ADDR] & 0x1F) * 200);
+                GLDO_Vx100000 = 1300000 + ((wr_buffer[CS602_GLD0_ADDR] & 0x1F) * 20000);
                 gamma_start = CS602_GAMMA_ADDR_START;
                 gamma_size = ((CS602_GAMMA_ADDR_END-CS602_GAMMA_ADDR_START)+1);
                 vcom_start = CS602_VCOM1_ADDR_START;
                 vcom_end = CS602_VCOM1_ADDR_END;
             }else if (etype == EN_AUTOPGAMMA_CHOT_TYPE){
-                GLDO_Vx1000 = 15000;
+                GLDO_Vx100000 = 1500000;
                 gamma_start = CHOT_GAMMA_ADDR_START;
                 gamma_size = ((CHOT_GAMMA_ADDR_END-CHOT_GAMMA_ADDR_START)+1);
                 vcom_start = CHOT_VCOM1_ADDR_START;
@@ -896,11 +1351,11 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
 
             // gamma/vcom voltage set to TC901 need to be calculate by avdd voltage on TC901
             // avdd voltage = 13.5V + (0.1 * avdd)
-            AVDD_Vx1000 = 13500 + ((bin_buf[TC901_AVDD_REG] & 0x3F) * 100);
+            AVDD_Vx100000 = 1350000 + ((bin_buf[TC901_AVDD_REG] & 0x3F) * 10000);
 
-            UBOOT_DEBUG("avdd=%d.%03dV(0x%x) gldo=%d.%03dV(0x%x)\n",
-            (AVDD_Vx1000 / 1000), (AVDD_Vx1000 % 1000), (bin_buf[TC901_AVDD_REG] & 0x3F),
-            (GLDO_Vx1000 / 1000), (GLDO_Vx1000 % 1000), (wr_buffer[CS602_GLD0_ADDR] & 0x1F));
+            UBOOT_DEBUG("avdd=%llu.%05lluV(0x%x) gldo=%llu.%05lluV(0x%x)\n",
+            (AVDD_Vx100000 / 100000), (AVDD_Vx100000 % 100000), (bin_buf[TC901_AVDD_REG] & 0x3F),
+            (GLDO_Vx100000 / 100000), (GLDO_Vx100000 % 100000), (wr_buffer[CS602_GLD0_ADDR] & 0x1F));
 
             for (i = 0; i < (gamma_size / 3); i++) {
                 // For every 3 bytes, contains 2 gamma value by below allocation
@@ -914,18 +1369,18 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
                 unsigned short eeprom_gamma_n2 = ((wr_buffer[(offset + 1)] & 0x03) << 8) + wr_buffer[(offset + 2)];
 
                 // gamma voltage = (eeprom_gamma + 1) * avdd_V / 1024
-                unsigned int gamma_n1_Vx1000 = ((eeprom_gamma_n1 + 1) * GLDO_Vx1000) / 1024;
-                unsigned int gamma_n2_Vx1000 = ((eeprom_gamma_n2 + 1) * GLDO_Vx1000) / 1024;
+                unsigned long long gamma_n1_Vx100000 = ((eeprom_gamma_n1 + 1) * GLDO_Vx100000) / 1024;
+                unsigned long long gamma_n2_Vx100000 = ((eeprom_gamma_n2 + 1) * GLDO_Vx100000) / 1024;
 
                 // res4_V = AVDD_V / 1024
                 // GAMMAn1 = GAMMA_n1_V / res4_V = (GAMMA_n1_V) * 1024 / AVDD_V
-                gamma_n1 = (gamma_n1_Vx1000 * 1024 / AVDD_Vx1000);
-                gamma_n2 = (gamma_n2_Vx1000 * 1024 / AVDD_Vx1000);
+                gamma_n1 = (unsigned int)(gamma_n1_Vx100000 * 1024 / AVDD_Vx100000);
+                gamma_n2 = (unsigned int)(gamma_n2_Vx100000 * 1024 / AVDD_Vx100000);
 
-                UBOOT_DEBUG("GAMMA%02d=%02d.%03dV(eeprom:0x%03x tc901:0x%03x)\n",
-                ((i * 2) + 1), (gamma_n1_Vx1000 / 1000), (gamma_n1_Vx1000 % 1000) , eeprom_gamma_n1, gamma_n1);
-                UBOOT_DEBUG("GAMMA%02d=%02d.%03dV(eeprom:0x%03x tc901:0x%03x)\n",
-                ((i * 2) + 2), (gamma_n2_Vx1000 / 1000), (gamma_n2_Vx1000 % 1000) , eeprom_gamma_n2, gamma_n2);
+                UBOOT_DEBUG("GAMMA%02d=%02llu.%05lluV(eeprom:0x%03x tc901:0x%03x)\n",
+                ((i * 2) + 1), (gamma_n1_Vx100000 / 100000), (gamma_n1_Vx100000 % 100000) , eeprom_gamma_n1, gamma_n1);
+                UBOOT_DEBUG("GAMMA%02d=%02llu.%05lluV(eeprom:0x%03x tc901:0x%03x)\n",
+                ((i * 2) + 2), (gamma_n2_Vx100000 / 100000), (gamma_n2_Vx100000 % 100000) , eeprom_gamma_n2, gamma_n2);
 
                 // remap 2 gamma setting back to 3 bytes
                 wr_buffer[offset]       = ((gamma_n1 & 0x3F0) >> 4);
@@ -939,31 +1394,396 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
             UBOOT_DEBUG("TC901 gamma data is : %s\n", (ret==0) ? "same": "different");
 
             // vcom_max voltage = VCOM_MAX * avdd_V / 128
-            vcom_max_Vx1000 = ((bin_buf[TC901_VCOM_MAX_REG] & 0x7F) + 1) * AVDD_Vx1000 / 128;
+            vcom_max_Vx100000 = ((bin_buf[TC901_VCOM_MAX_REG] & 0x7F) + 1) * AVDD_Vx100000 / 128;
             // vcom_min voltage = VCOM_MIN * avdd_V / 128
-            vcom_min_Vx1000 = (bin_buf[TC901_VCOM_MIN_REG] & 0x7F) * AVDD_Vx1000 / 128;
+            vcom_min_Vx100000 = (bin_buf[TC901_VCOM_MIN_REG] & 0x7F) * AVDD_Vx100000 / 128;
 
             // EEPROM   bits    data types    bits
             // vcom[0]  [5:0] | eeprom_vcom1  [9:4]
             // vcom[1]  [4:7] | eeprom_vcom1  [3:0]
             eeprom_vcom1 = ((wr_buffer[vcom_start] & 0x3F) << 4) + ((wr_buffer[vcom_end] & 0xF0) >> 4);
             // vcom voltage = (eeprom_vcom + 1) * avdd_V / 1024
-            vcom1_Vx1000 = ((eeprom_vcom1 + 1) * GLDO_Vx1000) / 1024;
+            vcom1_Vx100000 = ((eeprom_vcom1 + 1) * GLDO_Vx100000) / 1024;
 
             // res1_V = (vcom_max_V - vcom_min_V) / 127
-            // vcom1 = (vcom1_Vx1000 - vcom_min_V) / res1_V = (vcom1_Vx1000 - vcom_min_V) * 127 / (vcom_max_V - vcom_min_V)
-            vcom1 = (unsigned char)((vcom1_Vx1000 - vcom_min_Vx1000) * 127 / (vcom_max_Vx1000 - vcom_min_Vx1000));
+            // vcom1 = (vcom1_Vx100000 - vcom_min_V) / res1_V = (vcom1_Vx100000 - vcom_min_V) * 127 / (vcom_max_V - vcom_min_V)
+            vcom1 = (unsigned char)((vcom1_Vx100000 - vcom_min_Vx100000) * 127 / (vcom_max_Vx100000 - vcom_min_Vx100000));
 
-            UBOOT_DEBUG("vcom_max=%d.%03dV(0x%x) vcom_min=%d.%03dV(0x%x) vcom1=%d.%03dV(0x%x) eeprom_vcom1=0x%x\n",
-            (vcom_max_Vx1000 / 1000), (vcom_max_Vx1000 % 1000), (bin_buf[TC901_VCOM_MAX_REG] & 0x7F),
-            (vcom_min_Vx1000 / 1000), (vcom_min_Vx1000 % 1000), (bin_buf[TC901_VCOM_MIN_REG] & 0x7F),
-            (vcom1_Vx1000    / 1000), (vcom1_Vx1000    % 1000), vcom1, eeprom_vcom1);
+            UBOOT_DEBUG("vcom_max=%llu.%05lluV(0x%x) vcom_min=%llu.%05lluV(0x%x) vcom1=%llu.%05lluV(0x%x) eeprom_vcom1=0x%x\n",
+            (vcom_max_Vx100000 / 100000), (vcom_max_Vx100000 % 100000), (bin_buf[TC901_VCOM_MAX_REG] & 0x7F),
+            (vcom_min_Vx100000 / 100000), (vcom_min_Vx100000 % 100000), (bin_buf[TC901_VCOM_MIN_REG] & 0x7F),
+            (vcom1_Vx100000    / 100000), (vcom1_Vx100000    % 100000), vcom1, eeprom_vcom1);
 
             //compare TC901 i2c eeprom and SPI flash transfer format data
             bin_buf[TC901_VCOM1_REG] = vcom1;
             UBOOT_DEBUG("TC901 vcom data is : %s\n", (vcom1 == r_data[TC901_VCOM1_REG]) ? "same": "different");
         }
-    	break;
+        break;
+        case EN_AUTOPGAMMA_CSOT_TYPE10:
+        {
+            unsigned long long  GLDO_Vx100000 = 0;
+            unsigned long long  AVDD_Vx100000 = 0;
+            unsigned i;
+            unsigned int  gamma_n1;
+            unsigned int  gamma_n2;
+
+            unsigned char vcom1 = 0;
+            unsigned long long  vcom_max_Vx100000 = 0;
+            unsigned long long  vcom_min_Vx100000 = 0;
+            unsigned short eeprom_vcom1 = 0;
+            unsigned long long  vcom1_Vx100000 = 0;
+
+            unsigned char gamma_start = 0;
+            unsigned char gamma_size = 0;
+            unsigned char vcom_start = 0;
+            unsigned char vcom_end = 0;
+            int ret = -1;
+
+            // Transform GAMMA/VCOM value from spi EEPROM to TC901/G2734B
+            // All voltage below are multiply by 100000 to avoid losing precise during division
+
+            // EEPROM value for gamma/vcom voltage need to be calculate by gldo store on EEPROM
+            // gldo voltage = GLDO + (0.2 * gldo) // GLOD provided by Panel vender,
+            // EN_AUTOPGAMMA_CSOT_TYPE10 case: GLDO 17.0V
+            GLDO_Vx100000 = 1080000 + ((wr_buffer[CS602C_GLD0_ADDR] & 0x1F) * 20000);
+            gamma_start = CS602C_GAMMA_ADDR_START;
+            gamma_size = ((CS602C_GAMMA_ADDR_END-CS602C_GAMMA_ADDR_START)+1);
+            vcom_start = CS602C_VCOM1_ADDR_START;
+            vcom_end = CS602C_VCOM1_ADDR_END;
+
+            // gamma/vcom voltage set to TC901/G2734B need to be calculate by avdd voltage on TC901/G2734B
+            // avdd voltage = 13.5V + (0.1 * avdd)
+            AVDD_Vx100000 = 1350000 + ((bin_buf[G2734B_AVDD_REG] & 0x3F) * 10000);
+
+            UBOOT_DEBUG("avdd=%llu.%05lluV(0x%x) gldo=%llu.%05lluV(0x%x)\n",
+            (AVDD_Vx100000 / 100000), (AVDD_Vx100000 % 100000), (bin_buf[G2734B_AVDD_REG] & 0x3F),
+            (GLDO_Vx100000 / 100000), (GLDO_Vx100000 % 100000), (wr_buffer[CS602_GLD0_ADDR] & 0x1F));
+
+            for (i = 0; i < (gamma_size / 3); i++) {
+                // For every 3 bytes, contains 2 gamma value by below allocation
+                // EEPROM     bits    data types      bits
+                // gamma[x+0] [5:0] | eeprom_gamma_n1 [9:4]
+                // gamma[x+1] [4:7] | eeprom_gamma_n1 [3:0]
+                //            [1:0] | eeprom_gamma_n2 [9:8]
+                // gamma[x+2] [7:0] | eeprom_gamma_n2 [7:0]
+                unsigned int offset = gamma_start + (i * 3);
+                unsigned short eeprom_gamma_n1 = ((wr_buffer[offset] & 0x3F) << 4) + ((wr_buffer[(offset + 1)] & 0xF0) >> 4);
+                unsigned short eeprom_gamma_n2 = ((wr_buffer[(offset + 1)] & 0x03) << 8) + wr_buffer[(offset + 2)];
+
+                // gamma voltage = (eeprom_gamma + 1) * avdd_V / 1024
+                unsigned long long  gamma_n1_Vx100000 = ((eeprom_gamma_n1 + 1) * GLDO_Vx100000) / 1024;
+                unsigned long long  gamma_n2_Vx100000 = ((eeprom_gamma_n2 + 1) * GLDO_Vx100000) / 1024;
+
+                // res4_V = AVDD_V / 1024
+                // GAMMAn1 = GAMMA_n1_V / res4_V = (GAMMA_n1_V) * 1024 / AVDD_V
+                gamma_n1 = (unsigned int)(gamma_n1_Vx100000 * 1024 / AVDD_Vx100000);
+                gamma_n2 = (unsigned int)(gamma_n2_Vx100000 * 1024 / AVDD_Vx100000);
+
+                UBOOT_DEBUG("GAMMA%02d=%02llu.%05llu(eeprom:0x%03x G2734B:0x%03x)\n",
+                ((i * 2) + 1), (gamma_n1_Vx100000 / 100000), (gamma_n1_Vx100000 % 100000) , eeprom_gamma_n1, gamma_n1);
+                UBOOT_DEBUG("GAMMA%02d=%02llu.%05lluV(eeprom:0x%03x G2734B:0x%03x)\n",
+                ((i * 2) + 2), (gamma_n2_Vx100000 / 100000), (gamma_n2_Vx100000 % 100000) , eeprom_gamma_n2, gamma_n2);
+
+                // remap 2 gamma setting back to 3 bytes
+                wr_buffer[offset]       = ((gamma_n1 & 0x3F0) >> 4);
+                wr_buffer[(offset + 1)] = ((gamma_n1 & 0x00F) << 4) + ((gamma_n2 & 0x300) >> 8);
+                wr_buffer[(offset + 2)] =  (gamma_n2 & 0x0FF);
+            }
+
+            //DATA MAPPING
+            {
+                /************************************************************************************************
+                * G2734B case
+                * G2734B_GAMMA_REGS_D0(=TC901_GAMMA_REGS) from 0x13 to 0x27, 21 bytes for 14 GAMMAs (GM1~GM14)
+                * Panel flash Gamma only has 10 GAMMAS mapping to GM1,3,4,5,7,8,10,11,12,14 for 10 GAMMAS
+                * GM2,GM6,GM9,GM13 default values are 0
+                * +=======PMIC DATA==========================+==+====PANEL DATA===========================================+
+                * |PMIC GAMMA DATA                           |  | PANEL GAMMA DATA (no GM2,6,9,13)                        |
+                * |PMIC_GM1~GM14              Total:14 GM    |  | PANEL_GM1,3,4,5,7,8,10,11,12,14  Total:10 GM            |
+                * +==========================================+  +=========================================================+
+                * |D2        | D1                |  D0       |  |D2  offset 0x13   | D1  offset 0x12   |  D0  offset 0x11 |
+                * |----------|-------------------|-----------|  |------------------|-------------------|------------------|
+                * |G2[7:0]   | G1[3:0] : G2[9:8] |  G1[9:4]  |  |G3[7:0]           | G1[3:0] : G3[9:8] |  G1[9:4]         |
+                * |1111:1111 | 1111    : 0011    |  0011:1111|  |1111:1111         | 1111    : 0011    |  0011:1111       |
+                * |==========|===================|===========|  |==================|===================|==================|
+                * |D5        | D4                |  D3       |  |D5  offset ox16   | D4  offset 0x15   |  D3  offset 0x14 |
+                * |----------|-------------------|-----------|  |------------------|-------------------|------------------|
+                * |G4[7:0]   | G3[3:0] : G4[9:8] |  G3[9:4]  |  |G5[7:0]           | G4[3:0] : G5[9:8] |  G4[9:4]         |
+                * |1111:1111 | 1111    : 0011    |  0011:1111|  |1111:1111         | 1111    : 0011    |  0011:1111       |
+                * |==========|===================|===========|  |==================|===================|==================|
+                * |D8        | D7                |  D6       |  |D8  offset 0x19   | D7  offset 0x18   |  D6  offset 0x17 |
+                * |----------|-------------------|-----------|  |------------------|-------------------|------------------|
+                * |G6[7:0]   | G5[3:0] : G6[9:8] |  G5[9:4]  |  |G8[7:0]           | G7[3:0] : G8[9:8] |  G7[9:4]         |
+                * |1111:1111 | 1111    : 0011    |  0011:1111|  |1111:1111         | 1111    : 0011    |  0011:1111       |
+                * |==========|===================|===========|  |==================|===================|==================|
+                * |D11       | D10               |  D9       |  |D11  offset 0x1C  | D10  offset 0x1B  |  D9  offset 0x1A |
+                * |----------|-------------------|-----------|  |------------------|-------------------|------------------|
+                * |G8[7:0]   | G7[3:0] : G8[9:8] |  G7[9:4]  |  |G11[7:0]          | G10[3:0]: G11[9:8]|  G10[9:4]        |
+                * |1111:1111 | 1111    : 0011    |  0011:1111|  |1111:1111         | 1111    : 0011    |  0011:1111       |
+                * |==========|===================|===========|  |==================|===================|==================|
+                * |D14       | D13               |  D12      |  |D14  offset 0x1F  | D13  offset 0x1E  |  D12 offset 0x1D |
+                * |----------|-------------------|-----------|  |------------------|-------------------|------------------|
+                * |G10[7:0]  | G9[3:0] : G10[9:8]|  G9[9:4]  |  |G14[7:0]          | G12[3:0]: G14[9:8]|  G12[9:4]        |
+                * |1111:1111 | 1111    : 0011    |  0011:1111|  |1111:1111         | 1111    : 0011    |  0011:1111       |
+                * |==========|===================|===========|  +==================|===================|==================+
+                * |D17       | D16               |  D15      |
+                * |----------|-------------------|-----------|
+                * |G12[7:0]  | G11[3:0]: G12[9:8]|  G11[9:4] |
+                * |1111:1111 | 1111    : 0011    |  0011:1111|
+                * |==========|===================|===========|
+                * |D20       | D19               |  D18      |
+                * |----------|-------------------|-----------|
+                * |G14[7:0]  | G13[3:0]: G14[9:8]|  G13[9:4] |
+                * |1111:1111 | 1111    : 0011    |  0011:1111|
+                * +==========================================+
+                *
+                * +========================================  Data Transfer calculate  ===============================================++
+                * ||    PMIC eeprom  bin                               || PNL flash                                                  ||
+                * |+-----------------------------------------------------------------------------------------------------------------||
+                * ||Data | PMIC offset| PMIC Data                      || PANEL Data offset                                          ||
+                * ||     | (reg addr) |                                ||                                                            ||
+                * |+=================================================================================================================+|
+                * ||                  | high byte      |      low byte || high byte                    | low byte                    ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D0  | 0x13       |           PMIC_GM1[9:4]        ||                       PANAL_GM1[9:4](offset 0x11)          ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D1  | 0x14       | PMIC_GM1[3:0]  | PMIC_GM2[9:8] || PANEL_GM1[3:0] (offset 0x12) | PMIC_GM2[9:8]               ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D2  | 0x15       |           PMIC_GM2[7:0]        ||                       PMIC_GM2[7:0]                        ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D3  | 0x16       |           PMIC_GM3[9:4]  |     || PANEL_GM3[9:8] (offset 0x12) | PANEL_GM3[7:4](offset 0x13) ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D4  | 0x17       | PMIC_GM3[3:0]  | PMIC_GM4[9:8] || PANEL_GM3[3:0] (offset 0x13) | PANEL_GM4[9:8](offset 0x14) ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D5  | 0x18       |           PMIC_GM4[7:0]  |     || PANEL_GM4[7:4] (offset 0x14) | PANEL_GM4[3:0](offset 0x15) ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D6  | 0x19       |           PMIC_GM5[9:4]  |     || PANEL_GM5[9:8] (offset 0x15) | PANEL_GM5[7:4](offset 0x16) ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D7  | 0x1A       | PMIC_GM5[3:0]  | PMIC_GM6[9:8] || PANEL_GM5[3:0] (offset 0x16) | PMIC_GM6[9:8]               ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D8  | 0x1B       |           PMIC_GM6[7:0]  |     ||                       PMIC_GM6[7:0]                        ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D9  | 0x1C       |           PMIC_GM7[9:4]  |     ||                       PANEL_GM7[9:4](offset 0x17)          ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D10 | 0x1D       | PMIC_GM7[3:0]  | PMIC_GM8[9:8] || PANEL_GM7[3:0] (offset 0x18) | PANEL_GM8[9:8](offset 0x18) ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D11 | 0x1E       |           PMIC_GM8[7:0]  |     ||               PANEL_GM8[7:0](offset 0x19)                  ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D12 | 0x1F       |           PMIC_GM9[9:4]  |     ||                       PMIC_GM9[9:4]                        ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D13 | 0x20       | PMIC_GM9[3:0]  | PMIC_GM10[9:8]|| PMIC_GM9[3:0]                | PANEL_GM10[9:8](offset 0x1A)||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D14 | 0x21       |           PMIC_GM10[7:0] |     || PANEL_GM10[7:4](offset 0x1A) | PANEL_GM10[3:0](offset 0x1B)||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D15 | 0x22       |           PMIC_GM11[9:4] |     || PANEL_GM11[9:8](offset 0x1B) | PANEL_GM10[7:4](offset 0x1C)||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D16 | 0x23       | PMIC_GM11[3:0] | PMIC_GM12[9:8]|| PANEL_GM11[3:0](offset 0x1C) | PANEL_GM12[9:8](offset 0x1D)||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D17 | 0x24       |           PMIC_GM12[7:0] |     || PANEL_GM12[7:4](offset 0x1D) | PANEL_GM12[3:0](offset 0x1E)||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D18 | 0x25       |           PMIC_GM13[9:4] |     ||                       PMIC_GM13[9:4]                       ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D19 | 0x26       | PMIC_GM13[3:0] | PMIC_GM14[9:8]|| PMIC_GM13[3:0]               | PANEL_GM14[9:8](offset 0x1E)||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D20 | 0x27       |           PMIC_GM14[7:0] |     ||                       PANEL_GM14[7:0](offset 0x1F)         ||
+                * |+=================================================================================================================+|
+                ************************************************************************************************/
+                bin_buf[G2734B_GAMMA_REGS_D0]  = wr_buffer[CS602C_GAMMA_ADDR_11];
+                bin_buf[G2734B_GAMMA_REGS_D1]  = (wr_buffer[CS602C_GAMMA_ADDR_12] & 0xF0); //Low byte GM2 default value ares 0
+                bin_buf[G2734B_GAMMA_REGS_D2]  = (bin_buf[G2734B_GAMMA_REGS_D2] & 0x00); //GM2 default values are 0
+                bin_buf[G2734B_GAMMA_REGS_D3]  = ((wr_buffer[CS602C_GAMMA_ADDR_12] & 0x03) << 4) + ((wr_buffer[CS602C_GAMMA_ADDR_13] & 0xF0) >> 4);
+                bin_buf[G2734B_GAMMA_REGS_D4]  = ((wr_buffer[CS602C_GAMMA_ADDR_13] & 0x0F) << 4) + ((wr_buffer[CS602C_GAMMA_ADDR_14] & 0x30) >> 4);
+                bin_buf[G2734B_GAMMA_REGS_D5]  = ((wr_buffer[CS602C_GAMMA_ADDR_14] & 0x0F) << 4) + ((wr_buffer[CS602C_GAMMA_ADDR_15] & 0xF0) >> 4);
+                bin_buf[G2734B_GAMMA_REGS_D6]  = ((wr_buffer[CS602C_GAMMA_ADDR_15] & 0x03) << 4) + ((wr_buffer[CS602C_GAMMA_ADDR_16] & 0xF0) >> 4);
+                bin_buf[G2734B_GAMMA_REGS_D7]  = ((wr_buffer[CS602C_GAMMA_ADDR_16] & 0x0F) << 4) + (bin_buf[G2734B_GAMMA_REGS_D7] & 0x00); //Low byte GM6 default value ares 0
+                bin_buf[G2734B_GAMMA_REGS_D8]  = (bin_buf[G2734B_GAMMA_REGS_D8] & 0x00); //GM6 default values are 0
+                bin_buf[G2734B_GAMMA_REGS_D9]  = wr_buffer[CS602C_GAMMA_ADDR_17];
+                bin_buf[G2734B_GAMMA_REGS_D10] = wr_buffer[CS602C_GAMMA_ADDR_18];
+                bin_buf[G2734B_GAMMA_REGS_D11] = wr_buffer[CS602C_GAMMA_ADDR_19];
+                bin_buf[G2734B_GAMMA_REGS_D12] = (bin_buf[G2734B_GAMMA_REGS_D12] & 0x00); //GM9 default values are 0
+                bin_buf[G2734B_GAMMA_REGS_D13] = ((bin_buf[G2734B_GAMMA_REGS_D13] & 0x00) << 4)  + ((wr_buffer[CS602C_GAMMA_ADDR_1A] & 0x30) >> 4); //High byte G19 default values are 0
+                bin_buf[G2734B_GAMMA_REGS_D14] = ((wr_buffer[CS602C_GAMMA_ADDR_1A] & 0x0F) << 4) + ((wr_buffer[CS602C_GAMMA_ADDR_1B] & 0xF0) >> 4);
+                bin_buf[G2734B_GAMMA_REGS_D15] = ((wr_buffer[CS602C_GAMMA_ADDR_1B] & 0x03) << 4) + ((wr_buffer[CS602C_GAMMA_ADDR_1C] & 0xF0) >> 4);
+                bin_buf[G2734B_GAMMA_REGS_D16] = ((wr_buffer[CS602C_GAMMA_ADDR_1C] & 0x0F) << 4) + ((wr_buffer[CS602C_GAMMA_ADDR_1D] & 0x30) >> 4);
+                bin_buf[G2734B_GAMMA_REGS_D17] = ((wr_buffer[CS602C_GAMMA_ADDR_1D] & 0x0F) << 4) + ((wr_buffer[CS602C_GAMMA_ADDR_1E] & 0xF0) >> 4);
+                bin_buf[G2734B_GAMMA_REGS_D18] = (bin_buf[G2734B_GAMMA_REGS_D18] & 0x00); //G13 default values are 0
+                bin_buf[G2734B_GAMMA_REGS_D19] = ((bin_buf[G2734B_GAMMA_REGS_D19] & 0x00) << 4)  + (wr_buffer[CS602C_GAMMA_ADDR_1E]& 0x03); //High byte G13 default values are 0
+                bin_buf[G2734B_GAMMA_REGS_D20] = wr_buffer[CS602C_GAMMA_ADDR_1F];
+
+                //compare G2734B the result of transfer format data from SPI flash and original i2c eeprom data
+                ret = memcmp(&bin_buf[G2734B_GAMMA_REGS_D0], &r_data[G2734B_GAMMA_REGS_D0], sizeof(unsigned char)*gamma_size);
+                UBOOT_DEBUG("G2734B gamma data is : %s\n", (ret==0) ? "same": "different");
+            }
+
+            // vcom_max voltage = VCOM_MAX * avdd_V / 128
+            vcom_max_Vx100000 = ((bin_buf[G2734B_VCOM_MAX_REG] & 0x7F) + 1) * AVDD_Vx100000 / 128;
+            // vcom_min voltage = VCOM_MIN * avdd_V / 128
+            vcom_min_Vx100000 = (bin_buf[G2734B_VCOM_MIN_REG] & 0x7F) * AVDD_Vx100000 / 128;
+
+            // EEPROM   bits    data types    bits
+            // vcom[0]  [5:0] | eeprom_vcom1  [9:4]
+            // vcom[1]  [4:7] | eeprom_vcom1  [3:0]
+            eeprom_vcom1 = ((wr_buffer[vcom_start] & 0x3F) << 4) + ((wr_buffer[vcom_end] & 0xF0) >> 4);
+            // vcom voltage = (eeprom_vcom + 1) * avdd_V / 1024
+            vcom1_Vx100000 = ((eeprom_vcom1 + 1) * GLDO_Vx100000) / 1024;
+
+            // res1_V = (vcom_max_V - vcom_min_V) / 127
+            // vcom1 = (vcom1_Vx100000 - vcom_min_V) / res1_V = (vcom1_Vx100000 - vcom_min_V) * 127 / (vcom_max_V - vcom_min_V)
+            vcom1 = (unsigned char)((vcom1_Vx100000 - vcom_min_Vx100000) * 127 / (vcom_max_Vx100000 - vcom_min_Vx100000));
+
+            UBOOT_DEBUG("vcom_max=%llu.%05lluV(0x%x) vcom_min=%llu.%05lluV(0x%x) vcom1=%llu.%05lluV(0x%x) eeprom_vcom1=0x%x\n",
+            (vcom_max_Vx100000 / 100000), (vcom_max_Vx100000 % 100000), (bin_buf[G2734B_VCOM_MAX_REG] & 0x7F),
+            (vcom_min_Vx100000 / 100000), (vcom_min_Vx100000 % 100000), (bin_buf[G2734B_VCOM_MIN_REG] & 0x7F),
+            (vcom1_Vx100000    / 100000), (vcom1_Vx100000    % 100000), vcom1, eeprom_vcom1);
+
+            //compare G2734B i2c eeprom and SPI flash transfer format data
+            bin_buf[G2734B_VCOM1_REG] = vcom1;
+            UBOOT_DEBUG("G2734B vcom data is : %s\n", (vcom1 == r_data[G2734B_VCOM1_REG]) ? "same": "different");
+        }
+        break;
+        case EN_AUTOPGAMMA_CHOT_TYPE2:
+        {
+            unsigned long long AVDD_Vx100000 = 0;
+            unsigned long long G2734B_AVDD_Vx100000 = 0;
+            unsigned i;
+            unsigned long long  gamma_n1;
+            unsigned long long  gamma_n2;
+
+            unsigned long long vcom1_Vx100000 = 0;
+            unsigned char G2734B_vcom1 = 0;
+            unsigned long long vcom_max_Vx100000 = 0;
+            unsigned long long vcom_min_Vx100000 = 0;
+            unsigned short eeprom_vcom1 = 0;
+
+            unsigned char gamma_start = 0;
+            unsigned char gamma_size = 0;
+            int ret = -1;
+            unsigned long long denominator_check = 0;
+
+            // Transform GAMMA/VCOM value from TC901 format to G2734B
+            // All voltage below are multiply by 100000 to avoid losing precise during division
+            gamma_start = CHOT_TYPE2_GAMMA_ADDR_START;
+            gamma_size = ((CHOT_TYPE2_GAMMA_ADDR_END-CHOT_TYPE2_GAMMA_ADDR_START)+1);
+
+            // for TC901 format cal use
+            // gamma/vcom voltage set to TC901 need to be calculate by avdd voltage on TC901
+            // avdd voltage = 13.5V + (0.1 * avdd)
+            AVDD_Vx100000 = 1350000 + ((wr_buffer[CHOT_TYPE2_AVDD_ADDR] & 0x3F) * 10000);
+
+            UBOOT_DEBUG("avdd=%llu.%05lluV(0x%x) \n",
+            (AVDD_Vx100000 / 100000), (AVDD_Vx100000 % 100000), (wr_buffer[CHOT_TYPE2_AVDD_ADDR] & 0x3F));
+
+            // for G2734B format transfer use
+            // gamma/vcom voltage set to G2734B need to be calculate by avdd voltage on G2734B
+            // avdd voltage = 13.5V + (0.1 * avdd)
+            G2734B_AVDD_Vx100000 = 1350000 + ((bin_buf[G2734B_AVDD_REG] & 0x3F) * 10000);
+
+            UBOOT_DEBUG("G2734B avdd=%llu.%05lluV(0x%x) \n",
+            (G2734B_AVDD_Vx100000 / 100000), (G2734B_AVDD_Vx100000 % 100000), (bin_buf[G2734B_AVDD_REG] & 0x3F));
+
+
+            for (i = 0; i < (gamma_size / 3); i++) {
+                // For every 3 bytes, contains 2 gamma value by below allocation
+                // EEPROM     bits    data types      bits
+                // gamma[x+0] [5:0] | eeprom_gamma_n1 [9:4]
+                // gamma[x+1] [4:7] | eeprom_gamma_n1 [3:0]
+                //            [1:0] | eeprom_gamma_n2 [9:8]
+                // gamma[x+2] [7:0] | eeprom_gamma_n2 [7:0]
+                unsigned int offset = gamma_start + (i * 3);
+                unsigned short eeprom_gamma_n1 = ((wr_buffer[offset] & 0x3F) << 4) + ((wr_buffer[(offset + 1)] & 0xF0) >> 4);
+                unsigned short eeprom_gamma_n2 = ((wr_buffer[(offset + 1)] & 0x03) << 8) + wr_buffer[(offset + 2)];
+
+                // 1. do TC901 format calculate
+                // res4_V = AVDD_V / 1024
+                // GM1~14 = Res4*GM_CODE, GM_CODE=eeprom_gamma_nX
+                unsigned long long gamma_n1_Vx100000 = (AVDD_Vx100000/1024) * eeprom_gamma_n1;
+                unsigned long long gamma_n2_Vx100000 = (AVDD_Vx100000/1024) * eeprom_gamma_n2;
+
+                UBOOT_DEBUG("GM_CODE%02d=%02d (HEX:0x%03x tc901 voltage:%02llu.%05lluV\n",
+                ((i * 2) + 1), eeprom_gamma_n1 , eeprom_gamma_n1, (gamma_n1_Vx100000 / 100000),(gamma_n1_Vx100000 % 100000));
+                UBOOT_DEBUG("GM_CODE%02d=%02d (HEX:0x%03x tc901 voltage:%02llu.%05lluV)\n",
+                ((i * 2) + 2), eeprom_gamma_n2 , eeprom_gamma_n2, (gamma_n2_Vx100000 / 100000),(gamma_n2_Vx100000 % 100000));
+
+                // 2. do G2734B format calculate based on TC901 result
+                // LSB = AVDD/1024
+                // GMA = LSB * GMA_CODE = (AVDD/1024)*GMA_CODE
+                // GMA_CODE = GMA/LSB
+                // remap 2 gamma setting back to 3 bytes
+                gamma_n1 = (gamma_n1_Vx100000 * 1024 / G2734B_AVDD_Vx100000);
+                gamma_n2 = (gamma_n2_Vx100000 * 1024 / G2734B_AVDD_Vx100000);
+
+                UBOOT_DEBUG("G2734B GAMMA_CODE%02d=%02llu(HEX:0x%03llx)\n", ((i * 2) + 1), gamma_n1, gamma_n1);
+                UBOOT_DEBUG("G2734B GAMMA_CODE%02d=%02llu(HEX:0x%03llx)\n", ((i * 2) + 2), gamma_n2, gamma_n2);
+
+                wr_buffer[offset]       = ((gamma_n1 & 0x3F0) >> 4);
+                wr_buffer[(offset + 1)] = ((gamma_n1 & 0x00F) << 4) + ((gamma_n2 & 0x300) >> 8);
+                wr_buffer[(offset + 2)] =  (gamma_n2 & 0x0FF);
+
+                UBOOT_DEBUG("G2734B 0x%04x=0x%04x)\n", offset, wr_buffer[offset]);
+                UBOOT_DEBUG("G2734B 0x%04x=0x%04x)\n", (offset+1), wr_buffer[(offset+1)]);
+                UBOOT_DEBUG("G2734B 0x%04x=0x%04x)\n", (offset+2), wr_buffer[(offset+2)]);
+            }
+
+            //compare G2734B i2c eeprom and SPI flash transfer format data
+            ret = memcmp(&r_data[G2734B_GAMMA_REGS], &wr_buffer[gamma_start], sizeof(unsigned char)*gamma_size);
+            memcpy(&bin_buf[G2734B_GAMMA_REGS], &wr_buffer[gamma_start], sizeof(unsigned char)*gamma_size);
+            UBOOT_DEBUG("G2734B gamma data is : %s\n", (ret==0) ? "same": "different");
+
+            // VCOM_MAX/VCOM_MIN TC901 format
+            // vcom_max voltage = VCOM_MAX * avdd_V / 128
+            vcom_max_Vx100000 = ((wr_buffer[CHOT_TYPE2_VCOM_MAX_ADDR] & 0x7F) + 1) * AVDD_Vx100000 / 128;
+            // vcom_min voltage = VCOM_MIN * avdd_V / 128
+            vcom_min_Vx100000 = (wr_buffer[CHOT_TYPE2_VCOM_MIN_ADDR] & 0x7F) * AVDD_Vx100000 / 128;
+
+            // VCOM1 TC901 format
+            eeprom_vcom1 = (wr_buffer[CHOT_TYPE2_VCOM1_ADDR] & 0x7F);
+            // res1_V = (vcom_max_V - vcom_min_V) / 127
+            // vcom1 = vcom1  * ((vcom_max - vcom_min)/127) + vcom_min
+            denominator_check = (vcom_max_Vx100000 - vcom_min_Vx100000)/127;
+            if(denominator_check <= 0)
+            {
+                UBOOT_ERROR("Auto P-gamma division 0 error!!! \n");
+                return -EINVAL;
+            }
+            vcom1_Vx100000 = eeprom_vcom1 * ((vcom_max_Vx100000 - vcom_min_Vx100000)/127) + vcom_min_Vx100000;
+
+            UBOOT_DEBUG("vcom_max=%llu.%05lluV(0x%x) vcom_min=%llu.%05lluV(0x%x) vcom1=%llu.%05lluV eeprom_vcom1=0x%x\n",
+            (vcom_max_Vx100000 / 100000), (vcom_max_Vx100000 % 100000), (wr_buffer[CHOT_TYPE2_VCOM_MAX_ADDR] & 0x7F),
+            (vcom_min_Vx100000 / 100000), (vcom_min_Vx100000 % 100000), (wr_buffer[CHOT_TYPE2_VCOM_MIN_ADDR] & 0x7F),
+            (vcom1_Vx100000 / 100000)   , (vcom1_Vx100000 % 100000)   , eeprom_vcom1);
+
+            // VCOM_MAX/VCOM_MIN GT2734B format
+            // vcom_max voltage = VCOM_MAX * avdd_V / 128
+            vcom_max_Vx100000 = ((bin_buf[G2734B_VCOM_MAX_REG] & 0x7F) + 1) * G2734B_AVDD_Vx100000 / 128;
+            // vcom_min voltage = VCOM_MIN * avdd_V / 128
+            vcom_min_Vx100000 = (bin_buf[G2734B_VCOM_MIN_REG] & 0x7F) * G2734B_AVDD_Vx100000 / 128;
+
+            // VCOM1 GT2734B format
+            // res1_V = (vcom_max_V - vcom_min_V) / 127
+            // (VCOM1 = Res1*DECVCOM1_CODE+VCOM_MIN)
+            // use TC901 fomrat vcom1 to do the calculate to get GT2734B G2734B_vcom1
+            // DECVCOM1_CODE= VCOM1-VCOM_MIN)/Res1, DECVCOM1_CODE=G2734B_vcom1, VCOM1= TC901 format vcom1
+            // G2734B_vcom1 = (vcom1 - vcon_min) / Res1
+            // vcom1 = vcom1  * ((vcom_max - vcom_min)/127) + vcom_min
+            denominator_check = (vcom_max_Vx100000 - vcom_min_Vx100000)/127;
+            if(denominator_check <= 0)
+            {
+                UBOOT_ERROR("Auto P-gamma division 0 error!!! \n");
+                return -EINVAL;
+            }
+            G2734B_vcom1 = (unsigned char)((vcom1_Vx100000 - vcom_min_Vx100000)/((vcom_max_Vx100000 - vcom_min_Vx100000)/127));
+
+            UBOOT_DEBUG("G2734B vcom_max=%llu.%05lluV(0x%x) vcom_min=%llu.%05lluV(0x%x) G2734B_vcom1 data=0x%x\n",
+            (vcom_max_Vx100000 / 100000), (vcom_max_Vx100000 % 100000), (bin_buf[G2734B_VCOM_MAX_REG] & 0x7F),
+            (vcom_min_Vx100000 / 100000), (vcom_min_Vx100000 % 100000), (bin_buf[G2734B_VCOM_MIN_REG] & 0x7F),
+            G2734B_vcom1);
+
+            //compare G2734B i2c eeprom and transfer format data
+            bin_buf[G2734B_VCOM1_REG] = (G2734B_vcom1 & 0x03F); //bit6-bit0
+            UBOOT_DEBUG("G2734B vcom data is : 0x%x\n", bin_buf[G2734B_VCOM1_REG]);
+            UBOOT_DEBUG("G2734B vcom data is : %s\n", (bin_buf[G2734B_VCOM1_REG] == r_data[G2734B_VCOM1_REG]) ? "same": "different");
+        }
+        break;
         case EN_AUTOPGAMMA_H_K_C_TYPE2:
         {
             unsigned int GLDO_Vx1000 = 15580;
@@ -1069,6 +1889,667 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
             }
         }
         break;
+        case EN_AUTOPGAMMA_CSOT_TYPE8:
+        {
+            MS_U32 gldo_data_iml = 0, gldo_data_csot = 0;
+            MS_U16 temp_data1 = 0, temp_data2 = 0;
+            //STEP1: cal gldo setting
+            gldo_data_iml = bin_buf[CSOT_PGAMMA_GLDO_SET] & 0x1F;
+            if(gldo_data_iml >= IML_CSOT_VCOM_THRESHOLD)
+            {
+                gldo_data_iml = IML_CSOT_VCOM_UPPER;
+            }
+            else
+            {
+                gldo_data_iml = IML_CSOT_VCOM_BASE + 2 * gldo_data_iml; 
+            }
+            gldo_data_csot = wr_buffer[CSOT_PGAMMA_GLDO_SET] & 0x1F;
+            if(gldo_data_csot >= IML_CSOT_VCOM_THRESHOLD)
+            {
+                gldo_data_csot = IML_CSOT_VCOM_UPPER;
+            }
+            else
+            {
+                gldo_data_csot = IML_CSOT_VCOM_BASE + 2 * gldo_data_csot; 
+            }
+            //STEP2: 14 gamma voltage cal to IML 14 gamma
+            for(i = IML_PGAMMA_ADDR_START; i <= IML_PGAMMA_ADDR_END; i += 3)
+            {
+                temp_data1 = gldo_data_csot * ((((wr_buffer[i] & 0x3F) << 4) | ((wr_buffer[i+1] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+                temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+                temp_data2 = gldo_data_csot * ((((wr_buffer[i+1] & 0x03) << 8) | (wr_buffer[i+2] & 0xFF)) + 1) / gldo_data_iml;
+                temp_data2 = temp_data2 >= 1 ? (temp_data2 - 1) : 0x0;
+                bin_buf[i] = (temp_data1 >> 4) & 0x3F;
+                bin_buf[i+1] = ((temp_data1 & 0x00F) << 4) | ((temp_data2 >> 8) & 0x03);
+                bin_buf[i+2] = temp_data2 & 0x0FF;
+            }
+
+            //STEP3: vcom2 voltage cal to IML VCOM2
+            temp_data1 = gldo_data_csot * ((((wr_buffer[CSOT_VCOM2_ADDR_START] & 0x03) << 8) | (wr_buffer[CSOT_VCOM2_ADDR_START+1] & 0xFF)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            bin_buf[IML_PGAMMA_VCOM2_SET] = (temp_data1 >> 8) & 0x03;
+            bin_buf[IML_PGAMMA_VCOM2_SET+1] = temp_data1 & 0x0FF;
+
+            //STEP4: cfcom voltage cal to IML VCOM3
+            temp_data1 = gldo_data_csot * ((((wr_buffer[CSOT_CFVCOM_ADDR_START] & 0x3F) << 4) | ((wr_buffer[CSOT_CFVCOM_ADDR_START+1] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            bin_buf[IML_PGAMMA_VCOM3_SET] = (temp_data1 >> 8) & 0x03;
+            bin_buf[IML_PGAMMA_VCOM3_SET+1] = temp_data1 & 0x0FF;
+            UBOOT_TRACE("[%d], [flash gldo]=[%d], [bin gldo]=[%d]\n", __LINE__, gldo_data_csot, gldo_data_iml);
+            UBOOT_DUMP(bin_buf + IML_PGAMMA_ADDR_START, IML_PGAMMA_VCOM3_SET - IML_PGAMMA_ADDR_START + 2);
+        }
+        break;
+        case EN_AUTOPGAMMA_CSOT_TYPE9:
+        {
+            MS_U32 gldo_data_sm = 0, gldo_data_csot = 0;
+            MS_U16 temp_data1 = 0, temp_data2 = 0;
+            //STEP1: cal gldo setting
+            gldo_data_csot = SM_CSOT_GLDO;
+            gldo_data_sm = bin_buf[SM_PGAMMA_GLDO_SET] & 0x3F;
+            if (gldo_data_sm >= SM_VCOM_THRESHOLD)
+            {
+                gldo_data_sm = SM_VCOM_UPPER;
+            }
+            else
+            {
+                gldo_data_sm = SM_VCOM_BASE + gldo_data_sm;
+            }
+            //STEP2: 14 gamma voltage cal to SM4813 14 gamma
+            //1
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_11] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_12] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_13] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_14] = ((temp_data1 & 0x0F) << 4) | (bin_buf[SM_PGAMMA_ADDR_14] & 0x00);
+            bin_buf[SM_PGAMMA_ADDR_15] = bin_buf[SM_PGAMMA_ADDR_15] & 0x00;
+
+            //3,4
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_12] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_13] & 0xFF)) + 1) / gldo_data_sm;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_14] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_15] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_16] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_17] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_18] = temp_data2 & 0xFF;
+
+            //5
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_15] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_16] & 0xFF)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_19] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_1A] = ((temp_data1 & 0x0F) << 4) | (bin_buf[SM_PGAMMA_ADDR_1A] & 0x00);
+            bin_buf[SM_PGAMMA_ADDR_1B] = bin_buf[SM_PGAMMA_ADDR_1B] & 0x00;
+
+            //7,8
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_17] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_18] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_18] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_19] & 0xFF)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_1C] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_1D] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_1E] = temp_data2 & 0xFF;
+
+            //10
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1A] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_1B] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_1F] = bin_buf[SM_PGAMMA_ADDR_1F] & 0x00;
+            bin_buf[SM_PGAMMA_ADDR_20] = (bin_buf[SM_PGAMMA_ADDR_20] & 0x00) | ((temp_data1 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_21] = temp_data1 & 0xFF;
+
+            //11,12
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1B] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_1C] & 0xFF)) + 1) / gldo_data_sm;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1D] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_1E] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_22] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_23] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_24] = temp_data2 & 0xFF;
+
+            //14
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1E] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_1F] & 0xFF)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_25] = bin_buf[SM_PGAMMA_ADDR_25] & 0x00;
+            bin_buf[SM_PGAMMA_ADDR_26] = (bin_buf[SM_PGAMMA_ADDR_26] & 0x00) | ((temp_data1 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_27] = temp_data1 & 0xFF;
+
+            //STEP3: VCOM1 voltage cal to SM4813 VCOM_NT
+            temp_data1 =    (127 * (gldo_data_csot * ((((wr_buffer[SM_CSOT_CFVCOM_ADDR_START] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_CFVCOM_ADDR_END] >> 4) & 0x0F)) + 1) - 8 * gldo_data_sm * (bin_buf[SM_PGAMMA_VCOM_MIN_SET] & 0x7F))) / 
+                            (8 * gldo_data_sm * ((bin_buf[SM_PGAMMA_VCOM_MAX_SET] & 0x7F) - (bin_buf[SM_PGAMMA_VCOM_MIN_SET] & 0x7F) + 1));
+            bin_buf[SM_PGAMMA_VCOM1_SET] = temp_data1 & 0x7F;
+            UBOOT_TRACE("[%d], [flash gldo]=[%d], [bin gldo]=[%d]\n", __LINE__, gldo_data_csot, gldo_data_sm);
+            UBOOT_DUMP(bin_buf, COST_FORMAT_TYPE1_LEN);
+        }
+        break;
+        case EN_AUTOPGAMMA_CSOT_TYPE11:
+        {
+            MS_U32 gldo_data_sm = 0, gldo_data_csot = 0;
+            MS_U16 temp_data1 = 0, temp_data2 = 0;
+            //STEP1: cal gldo setting
+            gldo_data_csot = wr_buffer[CS602C_GLDO_ADDR] & 0x1F;
+            if (gldo_data_csot >= CS602C_GLDO_THRESHOLD)
+            {
+                gldo_data_csot = CS602C_GLDO_UPPER;
+            }
+            else
+            {
+                gldo_data_csot = CS602C_GLDO_BASE + gldo_data_csot * CS602C_GLDO_STEP;
+            }
+            gldo_data_sm = bin_buf[SM_PGAMMA_GLDO_SET] & 0x3F;
+            if (gldo_data_sm >= SM_VCOM_THRESHOLD)
+            {
+                gldo_data_sm = SM_VCOM_UPPER;
+            }
+            else
+            {
+                gldo_data_sm = SM_VCOM_BASE + gldo_data_sm;
+            }
+            //STEP2: 14 gamma voltage cal to SM4813 14 gamma
+            //1
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_11] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_12] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_13] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_14] = ((temp_data1 & 0x0F) << 4) | (bin_buf[SM_PGAMMA_ADDR_14] & 0x00);
+            bin_buf[SM_PGAMMA_ADDR_15] = bin_buf[SM_PGAMMA_ADDR_15] & 0x00;
+
+            //3,4
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_12] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_13] & 0xFF)) + 1) / gldo_data_sm;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_14] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_15] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_16] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_17] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_18] = temp_data2 & 0xFF;
+
+            //5
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_15] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_16] & 0xFF)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_19] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_1A] = ((temp_data1 & 0x0F) << 4) | (bin_buf[SM_PGAMMA_ADDR_1A] & 0x00);
+            bin_buf[SM_PGAMMA_ADDR_1B] = bin_buf[SM_PGAMMA_ADDR_1B] & 0x00;
+
+            //7,8
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_17] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_18] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_18] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_19] & 0xFF)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_1C] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_1D] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_1E] = temp_data2 & 0xFF;
+
+            //10
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1A] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_1B] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_1F] = bin_buf[SM_PGAMMA_ADDR_1F] & 0x00;
+            bin_buf[SM_PGAMMA_ADDR_20] = (bin_buf[SM_PGAMMA_ADDR_20] & 0x00) | ((temp_data1 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_21] = temp_data1 & 0xFF;
+
+            //11,12
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1B] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_1C] & 0xFF)) + 1) / gldo_data_sm;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1D] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_1E] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_22] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_23] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_24] = temp_data2 & 0xFF;
+
+            //14
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1E] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_1F] & 0xFF)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_25] = bin_buf[SM_PGAMMA_ADDR_25] & 0x00;
+            bin_buf[SM_PGAMMA_ADDR_26] = (bin_buf[SM_PGAMMA_ADDR_26] & 0x00) | ((temp_data1 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_27] = temp_data1 & 0xFF;
+
+            //STEP3: VCOM1 voltage cal to SM4813 VCOM_NT
+            temp_data1 =    (127 * (gldo_data_csot * ((((wr_buffer[SM_CSOT_CFVCOM_ADDR_START] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_CFVCOM_ADDR_END] >> 4) & 0x0F)) + 1) - 8 * gldo_data_sm * (bin_buf[SM_PGAMMA_VCOM_MIN_SET] & 0x7F))) / 
+                            (8 * gldo_data_sm * ((bin_buf[SM_PGAMMA_VCOM_MAX_SET] & 0x7F) - (bin_buf[SM_PGAMMA_VCOM_MIN_SET] & 0x7F) + 1));
+            bin_buf[SM_PGAMMA_VCOM1_SET] = temp_data1 & 0x7F;
+            UBOOT_TRACE("[%d], [flash gldo]=[%d], [bin gldo]=[%d]\n", __LINE__, gldo_data_csot, gldo_data_sm);
+            UBOOT_DUMP(bin_buf, COST_FORMAT_TYPE1_LEN);
+        }
+        break;
+        case EN_AUTOPGAMMA_CSOT_TYPE12:
+        {
+            MS_U32 gldo_data_sm = 0, gldo_data_csot = 0;
+            MS_U16 temp_data1 = 0, temp_data2 = 0;
+            //STEP1: cal gldo setting
+            gldo_data_csot = wr_buffer[CS602A_GLDO_ADDR] & 0x1F;
+            if (gldo_data_csot >= CS602A_GLDO_THRESHOLD)
+            {
+                gldo_data_csot = CS602A_GLDO_UPPER;
+            }
+            else
+            {
+                gldo_data_csot = CS602A_GLDO_BASE + gldo_data_csot * CS602A_GLDO_STEP;
+            }
+            gldo_data_sm = bin_buf[SM_PGAMMA_GLDO_SET] & 0x3F;
+            if (gldo_data_sm >= SM_VCOM_THRESHOLD)
+            {
+                gldo_data_sm = SM_VCOM_UPPER;
+            }
+            else
+            {
+                gldo_data_sm = SM_VCOM_BASE + gldo_data_sm;
+            }
+            UBOOT_TRACE("[%d], [flash gldo]=[%d], [bin gldo]=[%d]\n", __LINE__, gldo_data_csot, gldo_data_sm);
+            //STEP2: 14 gamma voltage cal to IML 14 gamma
+            for (i = CSOT_PGAMMA_ADDR_START; i < CSOT_PGAMMA_ADDR_END; i += 3)
+            {
+                temp_data1 = gldo_data_csot * ((((wr_buffer[i] & 0x3F) << 4) | ((wr_buffer[i+1] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+                temp_data2 = gldo_data_csot * ((((wr_buffer[i+1] & 0x03) << 8) | (wr_buffer[i+2] & 0xFF)) + 1) / gldo_data_sm;
+                bin_buf[i+3] = (temp_data1 >> 4) & 0x3F;
+                bin_buf[i+4] = ((temp_data1 & 0x0F) << 4) | ((temp_data2 >> 8) & 0x03);
+                bin_buf[i+5] = temp_data2 & 0xFF;
+                UBOOT_TRACE("[%d], [temp_data1]=[%d], [temp_data2]=[%d]\n", __LINE__, temp_data1, temp_data2);
+            }
+            //STEP3: VCOM1/VCOM2 voltage cal to SM4813 VCOM_NT
+            temp_data1 =    (127 * (gldo_data_csot * ((((wr_buffer[CSOT_CFVCOM_ADDR_START] & 0x3F) << 4) | ((wr_buffer[CSOT_CFVCOM_ADDR_START+1] >> 4) & 0x0F)) + 1) - 8 * gldo_data_sm * (bin_buf[SM_PGAMMA_VCOM_MIN_SET] & 0x7F))) / 
+                            (8 * gldo_data_sm * ((bin_buf[SM_PGAMMA_VCOM_MAX_SET] & 0x7F) - (bin_buf[SM_PGAMMA_VCOM_MIN_SET] & 0x7F) + 1));
+            bin_buf[SM_PGAMMA_VCOM1_SET] = temp_data1 & 0x7F;
+
+            temp_data2 =    (127 * (gldo_data_csot * ((((wr_buffer[CSOT_VCOM2_ADDR_START] & 0x03) << 8) | (wr_buffer[CSOT_VCOM2_ADDR_START+1] & 0xFF)) + 1) - 8 * gldo_data_sm * (bin_buf[SM_PGAMMA_VCOM_MIN_SET] & 0x7F))) / 
+                            (8 * gldo_data_sm * ((bin_buf[SM_PGAMMA_VCOM_MAX_SET] & 0x7F) - (bin_buf[SM_PGAMMA_VCOM_MIN_SET] & 0x7F) + 1));
+            bin_buf[SM_PGAMMA_VCOM2_SET] = temp_data2 & 0x7F;
+            
+            UBOOT_TRACE("[%d], [VCOM1]=[%d], [VCOM2]=[%d]\n", __LINE__, temp_data1, temp_data2);
+            UBOOT_TRACE("[%d], [flash gldo]=[%d], [bin gldo]=[%d]\n", __LINE__, gldo_data_csot, gldo_data_sm);
+            UBOOT_DUMP(bin_buf, COST_FORMAT_TYPE1_LEN);
+        }
+        break;
+        case EN_AUTOPGAMMA_CSOT_TYPE13:
+        {
+            bin_buf[CS602_VCOM1_ADDR_START] = (wr_buffer[CS602_VCOM1_ADDR_START]&0x3F)|(bin_buf[CS602_VCOM1_ADDR_START]&0xC0);
+            bin_buf[CS602_VCOM1_ADDR_END]   = (wr_buffer[CS602_VCOM1_ADDR_END]&0xF0)|(bin_buf[CS602_VCOM1_ADDR_END]&0x0F); //Mask VCOM2 Value
+            UBOOT_DEBUG("Replace result:bin_buf[0x%02x] = 0x%02x.\n",CS602_VCOM1_ADDR_START,bin_buf[CS602_VCOM1_ADDR_START]);
+            UBOOT_DEBUG("Replace result:bin_buf[0x%02x] = 0x%02x.\n",CS602_VCOM1_ADDR_END,bin_buf[CS602_VCOM1_ADDR_END]);
+        }
+        break;
+        case EN_AUTOPGAMMA_CSOT_TYPE14:
+        {
+            MS_U32 gldo_data_sm = 0, gldo_data_csot = 0;
+            MS_U16 temp_data1 = 0, temp_data2 = 0;
+            //STEP1: cal gldo setting
+            gldo_data_csot = wr_buffer[CS602C_GLDO_ADDR] & 0x1F;
+            if (gldo_data_csot >= CS602C_GLDO_THRESHOLD)
+            {
+                gldo_data_csot = CS602C_GLDO_UPPER;
+            }
+            else
+            {
+                gldo_data_csot = CS602C_GLDO_BASE + gldo_data_csot * CS602C_GLDO_STEP;
+            }
+            gldo_data_sm = bin_buf[SM4809_GLDO_ADDR] & 0x3F;
+            if (gldo_data_sm >= SM4809_GLDO_THRESHOLD)
+            {
+                gldo_data_sm = SM4809_GLDO_UPPER;
+            }
+            else
+            {
+                gldo_data_sm = SM4809_GLDO_BASE + gldo_data_sm;
+            }
+            //STEP2: 14 gamma voltage cal to SM4813 14 gamma
+            //1
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_11] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_12] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x00] = (temp_data1 >> 8) & 0x03;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x01] = temp_data1 & 0xFF;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x02] = 0x00;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x03] = 0x00;
+
+            //3,4
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_12] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_13] & 0xFF)) + 1) / gldo_data_sm;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_14] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_15] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x04] = (temp_data1 >> 8) & 0x03;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x05] = temp_data1 & 0xFF;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x06] = (temp_data2 >> 8) & 0x03;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x07] = temp_data2 & 0xFF;
+
+            //5
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_15] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_16] & 0xFF)) + 1) / gldo_data_sm;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x08] = (temp_data1 >> 8) & 0x03;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x09] = temp_data1 & 0xFF;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x0A] = 0x00;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x0B] = 0x00;
+
+            //7,8
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_17] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_18] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_18] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_19] & 0xFF)) + 1) / gldo_data_sm;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x0C] = (temp_data1 >> 8) & 0x03;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x0D] = temp_data1 & 0xFF;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x0E] = (temp_data2 >> 8) & 0x03;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x0F] = temp_data2 & 0xFF;
+
+            //10
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1A] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_1B] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x10] = 0x00;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x11] = 0x00;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x12] = (temp_data1 >> 8) & 0x03;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x13] = temp_data1 & 0xFF;
+
+            //11,12
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1B] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_1C] & 0xFF)) + 1) / gldo_data_sm;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1D] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_1E] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x14] = (temp_data1 >> 8) & 0x03;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x15] = temp_data1 & 0xFF;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x16] = (temp_data2 >> 8) & 0x03;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x17] = temp_data2 & 0xFF;
+
+            //14
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1E] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_1F] & 0xFF)) + 1) / gldo_data_sm;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x18] = 0x00;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x19] = 0x00;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x1A] = (temp_data1 >> 8) & 0x03;
+            bin_buf[SM4809_GAMMA_ADDR_START+0x1B] = temp_data1 & 0xFF;
+
+            //STEP3: VCOM1 voltage cal to SM4809 VCOM_NT
+            temp_data1 =    (127 * (gldo_data_csot * ((((wr_buffer[SM_CSOT_CFVCOM_ADDR_START] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_CFVCOM_ADDR_END] >> 4) & 0x0F)) + 1) - 8 * gldo_data_sm * (bin_buf[SM4809_VCOM_MIN_ADDR] & 0x7F))) / 
+                            (8 * gldo_data_sm * ((bin_buf[SM4809_VCOM_MAX_ADDR] & 0x7F) - (bin_buf[SM4809_VCOM_MIN_ADDR] & 0x7F) + 1));
+            bin_buf[SM4809_VCOM1_ADDR] = (temp_data1 << 1) & 0xFE;
+            UBOOT_TRACE("[%d], [flash gldo]=[%d], [bin gldo]=[%d]\n", __LINE__, gldo_data_csot, gldo_data_sm);
+            UBOOT_DUMP(bin_buf, COST_FORMAT_TYPE1_LEN);
+        }
+        break;
+        case EN_AUTOPGAMMA_CSOT_TYPE15:
+        {
+            MS_U32 gldo_data_iml = 0, gldo_data_csot = 0;
+            MS_U16 temp_data1 = 0, temp_data2 = 0;
+            //STEP1: cal gldo setting
+            gldo_data_iml = bin_buf[CSOT_PGAMMA_GLDO_SET] & 0x1F;
+            UBOOT_TRACE("[%d], [pmic gldo]=[%d]\n", __LINE__, gldo_data_iml);
+            if(gldo_data_iml >= IML_CSOT_VCOM_THRESHOLD)
+            {
+                gldo_data_iml = IML_CSOT_VCOM_UPPER;
+                UBOOT_TRACE("[%d], [pmic gldo]=[%d]\n", __LINE__, gldo_data_iml);
+            }
+            else
+            {
+                gldo_data_iml = IML_CSOT_VCOM_BASE + 2 * gldo_data_iml;
+                UBOOT_TRACE("[%d], [pmic gldo]=[%d]\n", __LINE__, gldo_data_iml);
+            }
+            //get gldo from flash 0xFE00B[5:0]
+            gldo_data_csot = wr_buffer[FLASH_PGAMMA_GLDO_SET] & 0x3F;
+            UBOOT_TRACE("[%d], [flash gldo]=[%d]\n", __LINE__, gldo_data_csot);
+            if(gldo_data_csot >= IML_CSOT_GLDO_FLAHS)
+            {
+                gldo_data_csot = IML_flash_CSOT_VCOM_UPPER;
+                UBOOT_TRACE("[%d], [flash gldo]=[%d]\n", __LINE__, gldo_data_csot);
+            }
+            else
+            {
+                gldo_data_csot = IML_flash_CSOT_VCOM_BASE + 2 * gldo_data_csot; //10.8+0.2*DEC(0xFE00B[5:0])
+                UBOOT_TRACE("[%d], [flash gldo]=[%d]\n", __LINE__, gldo_data_csot);
+            }
+            //STEP2: 10 gamma voltage cal to IML 10 gamma
+            //1
+            temp_data1 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_11] & 0x3F) << 4) | ((wr_buffer[IML_CSOT_PGAMMA_ADDR_12] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            bin_buf[CSOT_PGAMMA_ADDR_START_10] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[CSOT_PGAMMA_ADDR_START_11] = ((temp_data1 & 0x0F) << 4) | (bin_buf[CSOT_PGAMMA_ADDR_START_11] & 0x00);
+            bin_buf[CSOT_PGAMMA_ADDR_START_12] = bin_buf[CSOT_PGAMMA_ADDR_START_12] & 0x00;
+            UBOOT_TRACE("[%s_%d], [Flash Gamma1 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, ((wr_buffer[IML_CSOT_PGAMMA_ADDR_11] & 0x3F) << 4),((wr_buffer[IML_CSOT_PGAMMA_ADDR_12] >> 4) & 0x0F));
+            UBOOT_TRACE("[%s_%d], [PMIC Gamma1 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[CSOT_PGAMMA_ADDR_START_10],bin_buf[CSOT_PGAMMA_ADDR_START_11]);
+            //3,4
+            temp_data1 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_12] & 0x03) << 8) | (wr_buffer[IML_CSOT_PGAMMA_ADDR_13] & 0xFF)) + 1) / gldo_data_iml;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_14] & 0x3F) << 4) | ((wr_buffer[IML_CSOT_PGAMMA_ADDR_15] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            temp_data2 = temp_data2 >= 1 ? (temp_data2 - 1) : 0x0;
+            bin_buf[CSOT_PGAMMA_ADDR_START_13] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[CSOT_PGAMMA_ADDR_START_14] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[CSOT_PGAMMA_ADDR_START_15] = temp_data2 & 0xFF;
+            UBOOT_TRACE("[%s_%d], [Flash Gamma3 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, ((wr_buffer[IML_CSOT_PGAMMA_ADDR_12] & 0x03) << 8),(wr_buffer[IML_CSOT_PGAMMA_ADDR_13] & 0xFF));
+            UBOOT_TRACE("[%s_%d], [Flash Gamma4 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, (((wr_buffer[IML_CSOT_PGAMMA_ADDR_14] & 0x3F) << 4)),((wr_buffer[IML_CSOT_PGAMMA_ADDR_15] >> 4) & 0x0F));
+            UBOOT_TRACE("[%s_%d], [PMIC Gamma3-4 bin_buf]=[%x,%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[CSOT_PGAMMA_ADDR_START_13],bin_buf[CSOT_PGAMMA_ADDR_START_14],bin_buf[CSOT_PGAMMA_ADDR_START_15]);
+
+            //5
+            temp_data1 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_15] & 0x03) << 8) | (wr_buffer[IML_CSOT_PGAMMA_ADDR_16] & 0xFF)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            bin_buf[CSOT_PGAMMA_ADDR_START_16] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[CSOT_PGAMMA_ADDR_START_17] = ((temp_data1 & 0x0F) << 4) | (bin_buf[CSOT_PGAMMA_ADDR_START_17] & 0x00);
+            bin_buf[CSOT_PGAMMA_ADDR_START_18] = bin_buf[CSOT_PGAMMA_ADDR_START_18] & 0x00;
+            UBOOT_TRACE("[%s_%d], [Flash Gamma5 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, (((wr_buffer[IML_CSOT_PGAMMA_ADDR_15] & 0x03) << 8)),(wr_buffer[IML_CSOT_PGAMMA_ADDR_16] & 0xFF));
+            UBOOT_TRACE("[%s_%d], [PMIC Gamma5 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[CSOT_PGAMMA_ADDR_START_16],bin_buf[CSOT_PGAMMA_ADDR_START_17]);
+
+
+            //7,8
+            temp_data1 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_17] & 0x3F) << 4) | ((wr_buffer[IML_CSOT_PGAMMA_ADDR_18] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_18] & 0x03) << 8) | (wr_buffer[IML_CSOT_PGAMMA_ADDR_19] & 0xFF)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            temp_data2 = temp_data2 >= 1 ? (temp_data2 - 1) : 0x0;
+            bin_buf[CSOT_PGAMMA_ADDR_START_19] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[CSOT_PGAMMA_ADDR_START_1A] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[CSOT_PGAMMA_ADDR_START_1B] = temp_data2 & 0xFF;
+            UBOOT_TRACE("[%s_%d], [Flash Gamma7 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, ((wr_buffer[IML_CSOT_PGAMMA_ADDR_17] & 0x3F) << 4),((wr_buffer[IML_CSOT_PGAMMA_ADDR_18] >> 4) & 0x0F));
+            UBOOT_TRACE("[%s_%d], [Flash Gamma8 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, (((wr_buffer[IML_CSOT_PGAMMA_ADDR_18] & 0x03) << 8)),((wr_buffer[IML_CSOT_PGAMMA_ADDR_19] & 0xFF)));
+            UBOOT_TRACE("[%s_%d], [PMIC Gamma7-8 bin_buf]=[%x,%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[CSOT_PGAMMA_ADDR_START_19],bin_buf[CSOT_PGAMMA_ADDR_START_1A],bin_buf[CSOT_PGAMMA_ADDR_START_1B]);
+
+
+            //10
+            temp_data1 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_1A] & 0x3F) << 4) | ((wr_buffer[IML_CSOT_PGAMMA_ADDR_1B] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            bin_buf[CSOT_PGAMMA_ADDR_START_1C] = bin_buf[CSOT_PGAMMA_ADDR_START_1C] & 0x00;
+            bin_buf[CSOT_PGAMMA_ADDR_START_1D] = (bin_buf[CSOT_PGAMMA_ADDR_START_1D] & 0x00) | ((temp_data1 >> 8) & 0x03);
+            bin_buf[CSOT_PGAMMA_ADDR_START_1E] = temp_data1 & 0xFF;
+            UBOOT_TRACE("[%s_%d], [Flash Gamma10 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, (((wr_buffer[IML_CSOT_PGAMMA_ADDR_1A] & 0x3F) << 4)),(((wr_buffer[IML_CSOT_PGAMMA_ADDR_1B] >> 4) & 0x0F)));
+            UBOOT_TRACE("[%s_%d], [PMIC Gamma10 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[CSOT_PGAMMA_ADDR_START_1D],bin_buf[CSOT_PGAMMA_ADDR_START_1E]);
+
+
+            //11,12
+            temp_data1 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_1B] & 0x03) << 8) | (wr_buffer[IML_CSOT_PGAMMA_ADDR_1C] & 0xFF)) + 1) / gldo_data_iml;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_1D] & 0x3F) << 4) | ((wr_buffer[IML_CSOT_PGAMMA_ADDR_1E] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            temp_data2 = temp_data2 >= 1 ? (temp_data2 - 1) : 0x0;
+            bin_buf[CSOT_PGAMMA_ADDR_START_1F] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[CSOT_PGAMMA_ADDR_START_20] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[CSOT_PGAMMA_ADDR_START_21] = temp_data2 & 0xFF;
+            UBOOT_TRACE("[%s_%d], [Flash Gamma11 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, (((wr_buffer[IML_CSOT_PGAMMA_ADDR_1B] & 0x03) << 8)),((wr_buffer[IML_CSOT_PGAMMA_ADDR_1C] & 0xFF)));
+            UBOOT_TRACE("[%s_%d], [Flash Gamma12 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, (((wr_buffer[IML_CSOT_PGAMMA_ADDR_1D] & 0x3F) << 4)),(((wr_buffer[IML_CSOT_PGAMMA_ADDR_1E] >> 4) & 0x0F)));
+            UBOOT_TRACE("[%s_%d], [PMIC Gamma11-12 bin_buf]=[%x,%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[CSOT_PGAMMA_ADDR_START_1F],bin_buf[CSOT_PGAMMA_ADDR_START_20],bin_buf[CSOT_PGAMMA_ADDR_START_21]);
+
+
+            //14
+            temp_data1 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_1E] & 0x03) << 8) | (wr_buffer[IML_CSOT_PGAMMA_ADDR_1F] & 0xFF)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            bin_buf[CSOT_PGAMMA_ADDR_START_22] = bin_buf[CSOT_PGAMMA_ADDR_START_22] & 0x00;
+            bin_buf[CSOT_PGAMMA_ADDR_START_23] = (bin_buf[CSOT_PGAMMA_ADDR_START_23] & 0x00) | ((temp_data1 >> 8) & 0x03);
+            bin_buf[CSOT_PGAMMA_ADDR_START_24] = temp_data1 & 0xFF;
+            UBOOT_TRACE("[%s_%d], [Flash Gamma14 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, (((wr_buffer[IML_CSOT_PGAMMA_ADDR_1E] & 0x03) << 8)),((wr_buffer[IML_CSOT_PGAMMA_ADDR_1F] & 0xFF)));
+            UBOOT_TRACE("[%s_%d], [PMIC Gamma14 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[CSOT_PGAMMA_ADDR_START_23],bin_buf[CSOT_PGAMMA_ADDR_START_24]);
+
+
+
+            //STEP4: cfcom voltage cal to IML VCOM3
+            temp_data1 = gldo_data_csot * ((((wr_buffer[CSOT_CFVCOM_ADDR_START] & 0x3F) << 4) | ((wr_buffer[CSOT_CFVCOM_ADDR_START+1] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            bin_buf[IML_PGAMMA_VCOM3_SET] = (temp_data1 >> 8) & 0x03;
+            bin_buf[IML_PGAMMA_VCOM3_SET+1] = temp_data1 & 0xFF;
+            UBOOT_TRACE("[%s_%d], [flash vcom_bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, wr_buffer[CSOT_CFVCOM_ADDR_START],wr_buffer[CSOT_CFVCOM_ADDR_START+1]);
+            UBOOT_TRACE("[%s_%d], [pmic vcom_bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[IML_PGAMMA_VCOM3_SET],bin_buf[IML_PGAMMA_VCOM3_SET+1]);
+            UBOOT_TRACE("[%d], [flash gldo]=[%d], [bin gldo]=[%d]\n", __LINE__, gldo_data_csot, gldo_data_iml);
+            UBOOT_DUMP(bin_buf + IML_PGAMMA_ADDR_START, IML_PGAMMA_VCOM3_SET - IML_PGAMMA_ADDR_START + 2);
+        }
+        break;
+        case EN_AUTOPGAMMA_CSOT_TYPE16:
+        case EN_AUTOPGAMMA_CSOT_TYPE17:
+        case EN_AUTOPGAMMA_CSOT_TYPE18:
+        case EN_AUTOPGAMMA_CSOT_TYPE19:
+        {
+            MS_U16 temp_data1 = 0;
+            MS_U32 gldo_data_iml = 0, gldo_data_csot = 0;
+            //STEP1: cal gldo setting
+            gldo_data_iml = bin_buf[CSOT_PGAMMA_GLDO_SET] & 0x1F;
+            if(gldo_data_iml >= IML_CSOT_VCOM_THRESHOLD)
+            {
+                gldo_data_iml = IML_CSOT_VCOM_UPPER;
+            }
+            else
+            {
+                gldo_data_iml = IML_CSOT_VCOM_BASE + 2 * gldo_data_iml;
+            }
+
+            if(etype == EN_AUTOPGAMMA_CSOT_TYPE16)
+            {
+                gldo_data_csot = CSOT_P37M_43_DEF_CFCOM_VOL;
+            } else if(etype == EN_AUTOPGAMMA_CSOT_TYPE17)
+            {
+                gldo_data_csot = CSOT_P37M_55_DEF_CFCOM_VOL;
+            } else if(etype == EN_AUTOPGAMMA_CSOT_TYPE18)
+            {
+                gldo_data_csot = CSOT_P37M_65_DEF_CFCOM_VOL;
+            } else if(etype == EN_AUTOPGAMMA_CSOT_TYPE19)
+            {
+                gldo_data_csot = CSOT_P37M_75_DEF_CFCOM_VOL;
+            }
+            //STEP2: cfcom voltage cal
+            temp_data1 = gldo_data_csot * ((((wr_buffer[IML_PGAMMA_ADDR_END+1] & 0x3F) << 4) | ((wr_buffer[IML_PGAMMA_ADDR_END+2] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            bin_buf[IML_PGAMMA_VCOM1_SET] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[IML_PGAMMA_VCOM1_SET+1] = ((temp_data1 & 0x00F) << 4) | (bin_buf[IML_PGAMMA_VCOM1_SET+1] & 0x0F);
+            UBOOT_TRACE("[%d], [flash type = 0x%x][flash gldo]=[%d], [bin gldo]=[%d]\n", __LINE__, etype, gldo_data_csot, gldo_data_iml);
+            UBOOT_DUMP(bin_buf + CSOT_PGAMMA_ADDR_START, IML_PGAMMA_VCOM3_SET - IML_PGAMMA_ADDR_START + 2);
+            if(etype == EN_AUTOPGAMMA_CSOT_TYPE9
+                || etype == EN_AUTOPGAMMA_CSOT_TYPE10)
+            {
+                bin_buf[IML_PGAMMA_VCOM1_SET] = (temp_data1 >> 4) & 0x3F;
+                bin_buf[IML_PGAMMA_VCOM1_SET+1] = ((temp_data1 & 0x00F) << 4) | (bin_buf[IML_PGAMMA_VCOM1_SET+1] & 0x0F);
+            } else
+            {
+                bin_buf[IML_PGAMMA_VCOM3_SET] = (temp_data1 >> 8) & 0x03;
+                bin_buf[IML_PGAMMA_VCOM3_SET+1] = temp_data1 & 0x0FF;
+            }
+
+        }
+        break;
+        case EN_AUTOPGAMMA_CSOT_TYPE20:
+        {
+            MS_U32 gldo_data_iml = 0, gldo_data_csot = 0;
+            MS_U16 temp_data1 = 0, temp_data2 = 0;
+            //STEP1: cal gldo setting
+            gldo_data_iml = bin_buf[CSOT_PGAMMA_GLDO_SET] & 0x1F;
+            UBOOT_TRACE("[%d], [pmic gldo]=[%d]\n", __LINE__, gldo_data_iml);
+            if(gldo_data_iml >= IML_CSOT_VCOM_THRESHOLD)
+            {
+                gldo_data_iml = IML_CSOT_VCOM_UPPER;
+                UBOOT_TRACE("[%d], [pmic gldo]=[%d]\n", __LINE__, gldo_data_iml);
+            }
+            else
+            {
+                gldo_data_iml = IML_CSOT_VCOM_BASE + 2 * gldo_data_iml;
+                UBOOT_TRACE("[%d], [pmic gldo]=[%d]\n", __LINE__, gldo_data_iml);
+            }
+            //get gldo from flash 0xFE00B[5:0]
+            gldo_data_csot = wr_buffer[FLASH_PGAMMA_GLDO_SET] & 0x3F;
+            UBOOT_TRACE("[%d], [flash gldo]=[%d]\n", __LINE__, gldo_data_csot);
+            if(gldo_data_csot >= IML_CSOT_GLDO_FLAHS)
+            {
+                gldo_data_csot = IML_flash_CSOT_VCOM_UPPER;
+                UBOOT_TRACE("[%d], [flash gldo]=[%d]\n", __LINE__, gldo_data_csot);
+            }
+            else
+            {
+                gldo_data_csot = IML_flash_CSOT_VCOM_BASE + 2 * gldo_data_csot; //10.8+0.2*DEC(0xFE00B[5:0])
+                UBOOT_TRACE("[%d], [flash gldo]=[%d]\n", __LINE__, gldo_data_csot);
+            }
+            //STEP2: 10 gamma voltage cal to IML 10 gamma
+            //1
+            temp_data1 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_11] & 0x3F) << 4) | ((wr_buffer[IML_CSOT_PGAMMA_ADDR_12] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            bin_buf[CSOT_PGAMMA_ADDR_START_10] = bin_buf[CSOT_PGAMMA_ADDR_START_10];
+            bin_buf[CSOT_PGAMMA_ADDR_START_11] = bin_buf[CSOT_PGAMMA_ADDR_START_11];
+            bin_buf[CSOT_PGAMMA_ADDR_START_12] = bin_buf[CSOT_PGAMMA_ADDR_START_12];
+            UBOOT_TRACE("[%s_%d], [Flash Gamma1 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, ((wr_buffer[IML_CSOT_PGAMMA_ADDR_11] & 0x3F) << 4),((wr_buffer[IML_CSOT_PGAMMA_ADDR_12] >> 4) & 0x0F));
+            UBOOT_TRACE("[%s_%d], [PMIC Gamma1 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[CSOT_PGAMMA_ADDR_START_10],bin_buf[CSOT_PGAMMA_ADDR_START_11]);
+            //3,4
+            temp_data1 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_12] & 0x03) << 8) | (wr_buffer[IML_CSOT_PGAMMA_ADDR_13] & 0xFF)) + 1) / gldo_data_iml;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_14] & 0x3F) << 4) | ((wr_buffer[IML_CSOT_PGAMMA_ADDR_15] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            temp_data2 = temp_data2 >= 1 ? (temp_data2 - 1) : 0x0;
+            bin_buf[CSOT_PGAMMA_ADDR_START_13] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[CSOT_PGAMMA_ADDR_START_14] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[CSOT_PGAMMA_ADDR_START_15] = temp_data2 & 0xFF;
+            UBOOT_TRACE("[%s_%d], [Flash Gamma3 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, ((wr_buffer[IML_CSOT_PGAMMA_ADDR_12] & 0x03) << 8),(wr_buffer[IML_CSOT_PGAMMA_ADDR_13] & 0xFF));
+            UBOOT_TRACE("[%s_%d], [Flash Gamma4 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, (((wr_buffer[IML_CSOT_PGAMMA_ADDR_14] & 0x3F) << 4)),((wr_buffer[IML_CSOT_PGAMMA_ADDR_15] >> 4) & 0x0F));
+            UBOOT_TRACE("[%s_%d], [PMIC Gamma3-4 bin_buf]=[%x,%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[CSOT_PGAMMA_ADDR_START_13],bin_buf[CSOT_PGAMMA_ADDR_START_14],bin_buf[CSOT_PGAMMA_ADDR_START_15]);
+
+            //5
+            temp_data1 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_15] & 0x03) << 8) | (wr_buffer[IML_CSOT_PGAMMA_ADDR_16] & 0xFF)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            bin_buf[CSOT_PGAMMA_ADDR_START_16] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[CSOT_PGAMMA_ADDR_START_17] = ((temp_data1 & 0x0F) << 4) | bin_buf[CSOT_PGAMMA_ADDR_START_17];
+            bin_buf[CSOT_PGAMMA_ADDR_START_18] = bin_buf[CSOT_PGAMMA_ADDR_START_18];
+            UBOOT_TRACE("[%s_%d], [Flash Gamma5 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, (((wr_buffer[IML_CSOT_PGAMMA_ADDR_15] & 0x03) << 8)),(wr_buffer[IML_CSOT_PGAMMA_ADDR_16] & 0xFF));
+            UBOOT_TRACE("[%s_%d], [PMIC Gamma5 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[CSOT_PGAMMA_ADDR_START_16],bin_buf[CSOT_PGAMMA_ADDR_START_17]);
+
+            //7,8
+            temp_data1 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_17] & 0x3F) << 4) | ((wr_buffer[IML_CSOT_PGAMMA_ADDR_18] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_18] & 0x03) << 8) | (wr_buffer[IML_CSOT_PGAMMA_ADDR_19] & 0xFF)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            temp_data2 = temp_data2 >= 1 ? (temp_data2 - 1) : 0x0;
+            bin_buf[CSOT_PGAMMA_ADDR_START_19] = bin_buf[CSOT_PGAMMA_ADDR_START_19];
+            bin_buf[CSOT_PGAMMA_ADDR_START_1A] = bin_buf[CSOT_PGAMMA_ADDR_START_1A];
+            bin_buf[CSOT_PGAMMA_ADDR_START_1B] = bin_buf[CSOT_PGAMMA_ADDR_START_1B];
+            UBOOT_TRACE("[%s_%d], [Flash Gamma7 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, ((wr_buffer[IML_CSOT_PGAMMA_ADDR_17] & 0x3F) << 4),((wr_buffer[IML_CSOT_PGAMMA_ADDR_18] >> 4) & 0x0F));
+            UBOOT_TRACE("[%s_%d], [Flash Gamma8 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, (((wr_buffer[IML_CSOT_PGAMMA_ADDR_18] & 0x03) << 8)),((wr_buffer[IML_CSOT_PGAMMA_ADDR_19] & 0xFF)));
+            UBOOT_TRACE("[%s_%d], [PMIC Gamma7-8 bin_buf]=[%x,%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[CSOT_PGAMMA_ADDR_START_19],bin_buf[CSOT_PGAMMA_ADDR_START_1A],bin_buf[CSOT_PGAMMA_ADDR_START_1B]);
+
+            //10
+            temp_data1 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_1A] & 0x3F) << 4) | ((wr_buffer[IML_CSOT_PGAMMA_ADDR_1B] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            bin_buf[CSOT_PGAMMA_ADDR_START_1C] = bin_buf[CSOT_PGAMMA_ADDR_START_1C];
+            bin_buf[CSOT_PGAMMA_ADDR_START_1D] = (bin_buf[CSOT_PGAMMA_ADDR_START_1D] & 0xF0) | ((temp_data1 >> 8) & 0x03);
+            bin_buf[CSOT_PGAMMA_ADDR_START_1E] = temp_data1 & 0xFF;
+            UBOOT_TRACE("[%s_%d], [Flash Gamma10 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, (((wr_buffer[IML_CSOT_PGAMMA_ADDR_1A] & 0x3F) << 4)),(((wr_buffer[IML_CSOT_PGAMMA_ADDR_1B] >> 4) & 0x0F)));
+            UBOOT_TRACE("[%s_%d], [PMIC Gamma10 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[CSOT_PGAMMA_ADDR_START_1D],bin_buf[CSOT_PGAMMA_ADDR_START_1E]);
+
+
+            //11,12
+            temp_data1 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_1B] & 0x03) << 8) | (wr_buffer[IML_CSOT_PGAMMA_ADDR_1C] & 0xFF)) + 1) / gldo_data_iml;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_1D] & 0x3F) << 4) | ((wr_buffer[IML_CSOT_PGAMMA_ADDR_1E] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            temp_data2 = temp_data2 >= 1 ? (temp_data2 - 1) : 0x0;
+            bin_buf[CSOT_PGAMMA_ADDR_START_1F] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[CSOT_PGAMMA_ADDR_START_20] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[CSOT_PGAMMA_ADDR_START_21] = temp_data2 & 0xFF;
+            UBOOT_TRACE("[%s_%d], [Flash Gamma11 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, (((wr_buffer[IML_CSOT_PGAMMA_ADDR_1B] & 0x03) << 8)),((wr_buffer[IML_CSOT_PGAMMA_ADDR_1C] & 0xFF)));
+            UBOOT_TRACE("[%s_%d], [Flash Gamma12 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, (((wr_buffer[IML_CSOT_PGAMMA_ADDR_1D] & 0x3F) << 4)),(((wr_buffer[IML_CSOT_PGAMMA_ADDR_1E] >> 4) & 0x0F)));
+            UBOOT_TRACE("[%s_%d], [PMIC Gamma11-12 bin_buf]=[%x,%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[CSOT_PGAMMA_ADDR_START_1F],bin_buf[CSOT_PGAMMA_ADDR_START_20],bin_buf[CSOT_PGAMMA_ADDR_START_21]);
+
+            //14
+            temp_data1 = gldo_data_csot * ((((wr_buffer[IML_CSOT_PGAMMA_ADDR_1E] & 0x03) << 8) | (wr_buffer[IML_CSOT_PGAMMA_ADDR_1F] & 0xFF)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            bin_buf[CSOT_PGAMMA_ADDR_START_22] = bin_buf[CSOT_PGAMMA_ADDR_START_22];
+            bin_buf[CSOT_PGAMMA_ADDR_START_23] = bin_buf[CSOT_PGAMMA_ADDR_START_23];
+            bin_buf[CSOT_PGAMMA_ADDR_START_24] = bin_buf[CSOT_PGAMMA_ADDR_START_24];
+            UBOOT_TRACE("[%s_%d], [Flash Gamma14 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, (((wr_buffer[IML_CSOT_PGAMMA_ADDR_1E] & 0x03) << 8)),((wr_buffer[IML_CSOT_PGAMMA_ADDR_1F] & 0xFF)));
+            UBOOT_TRACE("[%s_%d], [PMIC Gamma14 bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[CSOT_PGAMMA_ADDR_START_23],bin_buf[CSOT_PGAMMA_ADDR_START_24]);
+
+            //STEP4: cfcom voltage cal to IML VCOM3
+            temp_data1 = gldo_data_csot * ((((wr_buffer[CSOT_CFVCOM_ADDR_START] & 0x3F) << 4) | ((wr_buffer[CSOT_CFVCOM_ADDR_START+1] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            bin_buf[IML_PGAMMA_VCOM3_SET] = (temp_data1 >> 8) & 0x03;
+            bin_buf[IML_PGAMMA_VCOM3_SET+1] = temp_data1 & 0xFF;
+            UBOOT_TRACE("[%s_%d], [flash vcom_bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, wr_buffer[CSOT_CFVCOM_ADDR_START],wr_buffer[CSOT_CFVCOM_ADDR_START+1]);
+            UBOOT_TRACE("[%s_%d], [pmic vcom_bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[IML_PGAMMA_VCOM3_SET],bin_buf[IML_PGAMMA_VCOM3_SET+1]);
+            UBOOT_TRACE("[%d], [flash gldo]=[%d], [bin gldo]=[%d]\n", __LINE__, gldo_data_csot, gldo_data_iml);
+            UBOOT_DUMP(bin_buf + IML_PGAMMA_ADDR_START, IML_PGAMMA_VCOM3_SET - IML_PGAMMA_ADDR_START + 2);
+        }
+        break;
+        //ifdef VENDOR_EDIT
+        //jingyao.zhang 2025/12/10 add for pmic data conversion
+        case EN_AUTOPGAMMA_TCL_TYPE1:
+        {
+            //Convert to G2734B format
+            UBOOT_INFO("Auto P-gamma data read from G2734B size =%d  !! \n", TCL_FORMAT_TYPE1_LEN);
+            for (y=0; y < (TCL_FORMAT_TYPE1_LEN / 16 + 1); y++)
+            {
+                for(x = 0; x < 16; x++)
+                {
+                    if((y*16 + x) < TCL_FORMAT_TYPE1_LEN)
+                        UBOOT_INFO("0x%02x ",bin_buf[y*16 + x]);
+                }
+                UBOOT_INFO("\n");
+            }
+            memcpy(merge_buffer, bin_buf, TCL_FORMAT_TYPE1_LEN);
+            Covert_CS602A_To_G2734B(wr_buffer, bin_buf,merge_buffer);
+            UBOOT_INFO("Auto P-gamma data merge for G2734B size =%d  !! \n", TCL_FORMAT_TYPE1_LEN);
+            for (y=0; y < (TCL_FORMAT_TYPE1_LEN / 16 + 1); y++)
+            {
+                for(x = 0; x < 16; x++)
+                {
+                    if((y*16 + x) < TCL_FORMAT_TYPE1_LEN)
+                        UBOOT_INFO("0x%02x ",merge_buffer[y*16 + x]);
+                }
+                UBOOT_INFO("\n");
+            }
+
+            memcpy(bin_buf, merge_buffer, TCL_FORMAT_TYPE1_LEN);
+            //merge a new bin end
+
+            for(u16Index = 0; u16Index < TCL_FORMAT_TYPE1_LEN; u16Index++)
+            {
+                u32ChecksumReg += bin_buf[u16Index];
+                u32ChecksumBin += wr_buffer[u16Index];
+            }
+
+            UBOOT_DEBUG("u32ChecksumBin=0x%x   u32ChecksumReg=0x%x \n",u32ChecksumBin, u32ChecksumReg);
+        }
+        break;
+        //endif /* VENDOR_EDIT */
         default:
             UBOOT_ERROR("Not support Auto-Pgamma=%d\n", etype);
         break;
@@ -1422,22 +2903,22 @@ static int _mtk_pnl_cust_ic_checksum(st_cust_ic_info *cust_info, unsigned char *
         return FALSE;
     }
     for (index = data_start_offset; index < (bin_size - data_end_offset); index++) {
-		if (cust_info->checksum_bypass_size>0 && cust_info->checksum_bypass_offset != NULL) {
-			bypass = FALSE;
-			for (bypass_index = 0; bypass_index < cust_info->checksum_bypass_size; bypass_index++) {
-				if (index == cust_info->checksum_bypass_offset[bypass_index]) {
-					UBOOT_INFO("checksum bypass index = %d\n", index);
-					bypass = TRUE;
-					break;
-				}
-			}
-			if (bypass == TRUE)
-				continue;
-		}
+        if (cust_info->checksum_bypass_size>0 && cust_info->checksum_bypass_offset != NULL) {
+            bypass = FALSE;
+            for (bypass_index = 0; bypass_index < cust_info->checksum_bypass_size; bypass_index++) {
+                if (index == cust_info->checksum_bypass_offset[bypass_index]) {
+                    UBOOT_INFO("checksum bypass index = %d\n", index);
+                    bypass = TRUE;
+                    break;
+                }
+            }
+            if (bypass == TRUE)
+                continue;
+        }
 
-		bin_checksum  += bin_buf[index];
-		read_checksum += r_data[index];
-	}
+        bin_checksum  += bin_buf[index];
+        read_checksum += r_data[index];
+    }
     if (bin_checksum != read_checksum) {
         UBOOT_TRACE("Checksum fail! bin_checksum=0x%lx, read_checksum=0x%lx\n", bin_checksum, read_checksum);
         return FALSE;
@@ -1808,6 +3289,11 @@ static int _mtk_pnl_cust_pmic_auto_update_from_flash(st_cust_ic_info *pmic_info,
         }
     }
 
+    if(pmic_info->end_dly > 0) { //PROTONLCD-594: apply the delay between PMIC control and Demura init.
+        UBOOT_TRACE("[PMIC]%s end_dly=%d ms\n", __func__, pmic_info->end_dly);
+        mdelay(pmic_info->end_dly);
+    }
+
     if (wr_data != NULL)
     {
         free(wr_data);
@@ -1889,6 +3375,7 @@ static int _mtk_pnl_cust_pmic_init(st_multi_cust_ic_info *multi_cust_ic)
         pmic_info->gpio_post_num          = multi_cust_ic->pmic_info.gpio_post_num;
         pmic_info->gpio_post_ops          = multi_cust_ic->pmic_info.gpio_post_ops;
         pmic_info->gpio_post_dly          = multi_cust_ic->pmic_info.gpio_post_dly;
+        pmic_info->end_dly                = multi_cust_ic->pmic_info.end_dly;
         pmic_info->auto_update_from_flash = multi_cust_ic->pmic_info.auto_update_from_flash;
         pmic_info->read_mode              = multi_cust_ic->pmic_info.read_mode;
         pmic_info->write_mode             = multi_cust_ic->pmic_info.write_mode;
@@ -3058,7 +4545,7 @@ static int _mtk_pnl_cust_auto_update_driver_settings(void)
             ret = read_spi_flash(pu8ReadBuff, ISP_HKC_GAMMA_ADDR, ISP_HKC_GAMMA_TOTAL_SIZE);
         }
         break;
-		case EN_AUTO_P2P_CMD_TYPE_USIT_GAMMA:
+        case EN_AUTO_P2P_CMD_TYPE_USIT_GAMMA:
         {
             ret = read_spi_flash(pu8ReadBuff, USIT_GAMMA_ADDR, USIT_GAMMA_TOTAL_SIZE);
         }
@@ -3119,7 +4606,7 @@ static int _mtk_pnl_cust_auto_update_driver_settings(void)
             }
         }
         break;
-		case EN_AUTO_P2P_CMD_TYPE_USIT_GAMMA:
+        case EN_AUTO_P2P_CMD_TYPE_USIT_GAMMA:
         {
             u16SampleCrc = (pu8ReadBuff[USIT_GAMMA_TOTAL_SIZE - 2] << 8) |
                 pu8ReadBuff[USIT_GAMMA_TOTAL_SIZE - 1];
@@ -3165,7 +4652,7 @@ static int _mtk_pnl_cust_auto_update_driver_settings(void)
             }
         }
         break;
-		case EN_AUTO_P2P_CMD_TYPE_USIT_GAMMA:
+        case EN_AUTO_P2P_CMD_TYPE_USIT_GAMMA:
         {
             for (u8Index = 0; u8Index < USIT_GAMMA_DATA_SIZE; u8Index++)
             {
@@ -3196,7 +4683,7 @@ static int _mtk_pnl_cust_auto_update_driver_settings(void)
             }
         }
         break;
-		case EN_AUTO_P2P_CMD_TYPE_USIT_GAMMA:
+        case EN_AUTO_P2P_CMD_TYPE_USIT_GAMMA:
         {
             UBOOT_TRACE("USIT Gamma dump:\n");
             UBOOT_DUMP(pu8SetBuff, USIT_GAMMA_TOTAL_SIZE);
@@ -3345,14 +4832,14 @@ VCC --> onTiming1 delay --> Data --> onTiming2 delay --> Backlight
 
 int mtk_pnl_cust_settings_befor_vcc(st_multi_cust_ic_info *multi_cust_ic)
 {
-	mtk_panel_test_on_init();
-	UBOOT_TRACE("cust settings befor vcc!\n");
-	return FALSE;
+    mtk_panel_test_on_init();
+    UBOOT_TRACE("cust settings befor vcc!\n");
+    return FALSE;
 }
 
 int mtk_pnl_cust_settings_vcc_ontiming1(st_multi_cust_ic_info *multi_cust_ic)
 {
-	UBOOT_TRACE("cust settings vcc --> ontiming1!\n");
+    UBOOT_TRACE("cust settings vcc --> ontiming1!\n");
 
     // 1.get bin file
     if(multi_cust_ic == NULL){
@@ -3402,7 +4889,7 @@ int mtk_pnl_cust_settings_vcc_ontiming1(st_multi_cust_ic_info *multi_cust_ic)
 
 int mtk_pnl_cust_settings_ontiming1_data(st_multi_cust_ic_info *multi_cust_ic)
 {
-	UBOOT_TRACE("cust settings ontiming1 --> data!\n");
+    UBOOT_TRACE("cust settings ontiming1 --> data!\n");
     // do auto panel gamma
     _mtk_pnl_cust_auto_panel_gamma();
     // do auto update driver settings, such as CSPI-Gamma, CEDS SOE
@@ -3412,20 +4899,20 @@ int mtk_pnl_cust_settings_ontiming1_data(st_multi_cust_ic_info *multi_cust_ic)
 
 int mtk_pnl_cust_settings_data_ontiming2(st_multi_cust_ic_info *multi_cust_ic)
 {
-	UBOOT_TRACE("cust settings data --> ontiming2!\n");
-	return FALSE;
+    UBOOT_TRACE("cust settings data --> ontiming2!\n");
+    return FALSE;
 }
 
 int mtk_pnl_cust_settings_ontiming2_backlight(st_multi_cust_ic_info *multi_cust_ic)
 {
-	UBOOT_TRACE("cust settings ontiming2 --> backlight!\n");
-	return FALSE;
+    UBOOT_TRACE("cust settings ontiming2 --> backlight!\n");
+    return FALSE;
 }
 
 int mtk_pnl_cust_settings_after_backlight(st_multi_cust_ic_info *multi_cust_ic)
 {
-	UBOOT_TRACE("cust settings after backlight!\n");
-	return FALSE;
+    UBOOT_TRACE("cust settings after backlight!\n");
+    return FALSE;
 }
 
 int mtk_pnl_cust_set_panel_mode(st_cust_tcon_info *tcon_info)

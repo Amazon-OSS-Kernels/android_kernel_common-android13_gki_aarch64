@@ -194,7 +194,7 @@ int chk_cmd_lockdown(const char* command)
 const unsigned char *amzn_get_unlock_key(unsigned int *key_len)
 {
 	static const unsigned char unlock_key[] =
-#if (defined(SBOOT_abc123_BOARD)||defined(SBOOT_abc123_BOARD)||defined(SBOOT_abc123_BOARD))
+#if (defined(SBOOT_abc123_BOARD)||defined(SBOOT_GOLDFINCH_BOARD)||defined(SBOOT_LASSEN_BOARD))
 	{ MT9025_3P_UNLOCK_PUBKEY };
 #elif (defined(SBOOT_abc123_BOARD))
 	{abc123_UNLOCK_PUBKEY};
@@ -481,6 +481,8 @@ int amzn_yk_get_pub_key_list(const amzn_yk_pub_key_t **key_list)
 				sizeof(g_yubikey_unlock_public_key_ginza_ga)},
 		{YUBIKEY_PUB_KEY_TAG_GINZA_HH, g_yubikey_unlock_public_key_ginza_hh,
 				sizeof(g_yubikey_unlock_public_key_ginza_hh)},
+		{YUBIKEY_PUB_KEY_TAG_GINZA_PS, g_yubikey_unlock_public_key_ginza_ps,
+				sizeof(g_yubikey_unlock_public_key_ginza_ps)},
 		{YUBIKEY_PUB_KEY_TAG_GINZA_HB_H, g_yubikey_unlock_public_key_ginza_hb_h,
 				sizeof(g_yubikey_unlock_public_key_ginza_hb_h)},
 		{YUBIKEY_PUB_KEY_TAG_GINZA_HB_B, g_yubikey_unlock_public_key_ginza_hb_b,
@@ -496,6 +498,20 @@ int amzn_yk_get_pub_key_list(const amzn_yk_pub_key_t **key_list)
 				sizeof(g_yubikey_unlock_public_key_ginzaeu_sp)},
 		{YUBIKEY_PUB_KEY_TAG_GINZAEU_MT, g_yubikey_unlock_public_key_ginzaeu_mt,
 				sizeof(g_yubikey_unlock_public_key_ginzaeu_mt)},
+		{YUBIKEY_PUB_KEY_TAG_GINZAEU_NM, g_yubikey_unlock_public_key_ginzaeu_nm,
+				sizeof(g_yubikey_unlock_public_key_ginzaeu_nm)},
+		{YUBIKEY_PUB_KEY_TAG_GINZAEU_BM, g_yubikey_unlock_public_key_ginzaeu_bm,
+				sizeof(g_yubikey_unlock_public_key_ginzaeu_bm)},
+		{YUBIKEY_PUB_KEY_TAG_GINZAEU_SV, g_yubikey_unlock_public_key_ginzaeu_sv,
+				sizeof(g_yubikey_unlock_public_key_ginzaeu_sv)},
+		{YUBIKEY_PUB_KEY_TAG_GINZAEU_VE, g_yubikey_unlock_public_key_ginzaeu_ve,
+				sizeof(g_yubikey_unlock_public_key_ginzaeu_ve)},
+		{YUBIKEY_PUB_KEY_TAG_GINZAEU_PS, g_yubikey_unlock_public_key_ginzaeu_ps,
+				sizeof(g_yubikey_unlock_public_key_ginzaeu_ps)},
+		{YUBIKEY_PUB_KEY_TAG_GINZAEUF_GE, g_yubikey_unlock_public_key_ginzaeuf_ge,
+				sizeof(g_yubikey_unlock_public_key_ginzaeuf_ge)},
+		{YUBIKEY_PUB_KEY_TAG_GINZAEUF_SL, g_yubikey_unlock_public_key_ginzaeuf_sl,
+				sizeof(g_yubikey_unlock_public_key_ginzaeuf_sl)},
 #elif defined(UFBL_PROJ_abc123)
 		{YUBIKEY_PUB_KEY_TAG_abc123_FF, g_yubikey_unlock_public_key_abc123_ff,
 				sizeof(g_yubikey_unlock_public_key_abc123_ff)},

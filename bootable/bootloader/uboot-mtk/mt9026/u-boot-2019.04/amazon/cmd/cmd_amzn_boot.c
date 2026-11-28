@@ -217,6 +217,7 @@ int initr_diag_fos_trans_screen(void)
 	printf("  osd_flush");
 	run_command("osd_flush", 0);
 
+	printf("\nStop after transition from diag to FOS\n");
 	printf("\n\nBootmode transition completed. You may power off now.\n\n");
 	while (1)
 		mdelay(3000);

@@ -306,6 +306,8 @@ const struct flash_info spi_nor_ids[] = {
 	{ INFO("XM25QH128A", 0x207018, 0, 64 * 1024, 256, SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ) },
 	{ INFO("XT25QF80B", 0x204014, 0, 64 * 1024, 256, SECT_4K) },
 #endif
+	/* XM25QE32C */
+	{ INFO("XM25QE32C", 0x204016, 0, 64 * 1024, 64, SECT_4K) },
 	/* Puya */
 	{ INFO("P25Q80H", 0x856014, 0, 64 * 1024, 128, SECT_4K | SPI_NOR_DUAL_READ) },
 	{ INFO("P25Q21H", 0x854012, 0, 64 * 1024, 4, SECT_4K | SPI_NOR_DUAL_READ) },
@@ -315,5 +317,9 @@ const struct flash_info spi_nor_ids[] = {
 #ifdef CONFIG_SPI_FLASH_FUDAN		/* FUDAN */
     { INFO("FM25Q08B", 0xa14014, 0, 64 * 1024, 16, SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ) },
 #endif
+	/* PY25Q40HB */
+	{ INFO("PY25Q40HB", 0x852013, 0, 64 * 1024, 8, SECT_4K) },
+	/* GT25Q40M */
+	{ INFO("GT25Q40M", 0xC44013, 0, 64 * 1024, 8, SECT_4K) },
 	{ },
 };

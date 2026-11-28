@@ -217,6 +217,7 @@ typedef struct  __attribute__((packed))
 	u16 wakeadc[SAR_KEY_NUMS];
 	u16 wakeup_lb;
 	u8 adc_offset;
+	u8 keypad_reset;
 }st_pm_ini_sar;
 static int pm_ini_sar_probe(struct pm_ini_device *priv)
 {
@@ -227,6 +228,7 @@ static int pm_ini_sar_probe(struct pm_ini_device *priv)
 	u32 wakeup_ch = 0;
 	u32 adc_offset = 0;
 	u32 wakeup_lb = 0;
+	u32 keypad_reset = 1;
 #if !defined(CONFIG_MT58XX_SARADC)
 	u32 upgrade_ch = 0;
 	u32 upgrade_lb = 0;
@@ -266,10 +268,16 @@ static int pm_ini_sar_probe(struct pm_ini_device *priv)
                         UBOOT_INFO("wakeadc[%02d]=0x%X\n", idx, adc[idx]);
 		}
 	}
+	ret = ofnode_read_u32(node, "keypad-reset", &keypad_reset);
+	if (ret) {
+		UBOOT_INFO("[SAR] read (keypad-reset) failed.(%d) and set default enable\n", ret);
+		keypad_reset = 1;
+	}
 	/* handle endian for pm51 here */
 	ini.wakeup_lb = cpu_to_be16(wakeup_lb);
 	ini.wakeup_ch = wakeup_ch;
 	ini.adc_offset = adc_offset;
+	ini.keypad_reset = keypad_reset;
 
 	memcpy((void *)priv->buff_addr + PM_OFS_SAR, (void *)&ini, sizeof(ini));
 
@@ -739,7 +747,7 @@ static int pm_ini_ext_gpio_probe(struct pm_ini_device *priv)
 		if (ret > 0) {
 			ret = ofnode_read_u32(node, ext_gpio_node, &get_val);
 			if (ret) {
-				UBOOT_ERROR("[EXT_GPIO] read (ext-gpio-num) failed.(%d)\n", ret);
+				UBOOT_DEBUG("[EXT_GPIO] read (ext-gpio-num) failed.(%d)\n", ret);
 				goto exit_ext_gpio;
 			}
 			ext_gpio = (u16)get_val;

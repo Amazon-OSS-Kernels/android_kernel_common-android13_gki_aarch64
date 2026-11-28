@@ -36,7 +36,7 @@ int do_standby_mode_power_control(void)
     run_command("boot_pmu", 0);
 #endif
 
-if (led_quickon == 1) { // for abc123/abc123 which needs Quick LED ON feature
+if (led_quickon == 1) { // for Shiba/Positano which needs Quick LED ON feature
 #if defined(CONFIG_MTK_LED_SETTING)
     struct led_setting_info *info = NULL;
     if (!led_get_info(&info) && info != NULL) {

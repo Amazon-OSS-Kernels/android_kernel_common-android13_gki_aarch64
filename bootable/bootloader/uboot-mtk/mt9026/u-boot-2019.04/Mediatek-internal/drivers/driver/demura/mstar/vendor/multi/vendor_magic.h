@@ -78,4 +78,5 @@
 #define _0XF0 0xf0
 #define _0XFF 0xff
 #define _0X1000 0x1000
+#define _0XFFFF 0xFFFF
 #endif

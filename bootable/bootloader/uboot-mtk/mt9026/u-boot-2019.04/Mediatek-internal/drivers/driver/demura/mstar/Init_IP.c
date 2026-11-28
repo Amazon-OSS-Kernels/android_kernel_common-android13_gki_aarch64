@@ -5,13 +5,13 @@
 
 #include <common.h>
 #include <MsTypes.h>
-#include <apiPNL.h>
+//#include <apiPNL.h>
 #include <malloc.h>
 ////#include <ShareType.h>
 ////#include <MsStr.h>
 #include <debug_impl.h>
 //#include <MsSystem.h>
-#include <drvMIU.h>
+//#include <drvMIU.h>
 #include <MDrvDemura.h>
 #include <ms_utils.h>
 #include <dmalloc.h>
@@ -301,6 +301,10 @@ MS_BOOL If_Need_Decode_Check(EN_DEMURA_MULTI_VENDOR multi_vendor)
     else if (multi_vendor == EN_DEMURA_MULTI_SIO)
     {
         decode_ret = If_Need_Decode_SIO();
+    }
+    else if (multi_vendor == EN_DEMURA_MULTI_XCOT_NOVA)
+    {
+        decode_ret = If_Need_Decode_NOVA(XCOT_NOVA_Shift);
     }
     else
     {

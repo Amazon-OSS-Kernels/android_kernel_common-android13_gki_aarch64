@@ -12,7 +12,7 @@
 #include "regGOP.h"
 #include "halGOP.h"
 #include "drvGFLIP.h"
-#include "halCHIP.h"
+//#include "halCHIP.h"
 #if defined(MSOS_TYPE_LINUX)
     #include <sys/ioctl.h>
     #include <unistd.h>

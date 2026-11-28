@@ -14,6 +14,9 @@
 #include <mtk_dtbo.h>
 #include <mtk_dataindex.h>
 #include <romtblo_impl.h>
+#include <upgrade_utility.h>
+#include <system_impl.h>
+#include <environment.h>
 #ifdef CONFIG_LIBUFDT_OVERLAY
 #include <ufdt_overlay.h>
 #else
@@ -52,6 +55,13 @@ static struct project_id_info _project_id_info;
 static iniparser_handle_t _dataindex_handle = NULL;
 static struct dataindex_partition *_dataindex_partition = NULL;
 static int _dataindex_partition_size;
+
+#ifdef CONFIG_SUPPORT_PL_MODE
+#ifdef CONFIG_PNL_O2_PL_MODE
+#define PL_MODE_PANEL_CHECK "*,panel"
+static struct panel_plmode_info pl_info;
+#endif
+#endif
 
 static const char *_get_default_dataIndex_cfg(const char *default_id)
 {
@@ -663,6 +673,92 @@ static int __load_and_overlay_dtbo(char *ft_addr, const char *filepath)
     return -ERR_DATAINDEX_FAIL;
 }
 
+#ifdef CONFIG_SUPPORT_PL_MODE
+#ifdef CONFIG_PNL_O2_PL_MODE
+/*
+ return 1: overlay panel.dtso
+ return 0: keep default
+*/
+bool _check_plmode_panel_dtbo_overlay(char *pnl_dtbo, char mode)
+{
+    bool ret = 0;
+    char *PNLPLmodeENV = NULL;
+    int panelOverlayPLMode = 0;
+
+    UBOOT_TRACE("IN\n");
+
+    if (get_PLmode_info(&pl_info) < 0)
+    {
+        UBOOT_DEBUG("[PLMode]read PLmode info fail\n");
+        return 0;
+    }
+    else
+    {
+        PNLPLmodeENV = env_get("PanelOverlayPLMODE");
+        if (PNLPLmodeENV != NULL)
+        {
+            panelOverlayPLMode = simple_strtoul(PNLPLmodeENV, NULL, 16);
+        }
+
+        if (panelOverlayPLMode == 1)
+        {
+            strncpy(pnl_dtbo, pl_info.pl_mode_panel, UPGRADE_FILE_NAME_SIZE-1);
+            UBOOT_DEBUG("[Production line] O2 Overlay panel = %s, mode = %c\n", pl_info.pl_mode_panel, mode);
+
+            //mode: the overlay mode. 'u' for uboot and 'k' for kernel
+            if (mode == 'k')
+            {
+                UBOOT_DEBUG("[Production line] O2 Overlay dtbo in kernel\n");
+                env_set("PanelOverlayPLMODE", "0x0");
+                env_save();
+            }
+            else
+            {
+                UBOOT_DEBUG("[Production line] O2 Overlay dtbo in uboot\n");
+            }
+            ret = 1;
+        }
+    }
+
+    UBOOT_TRACE("OK\n");
+    return ret; //1:overlay, 0: keep default
+}
+
+void _replace_plmode_panel_dtbo_filepath(char *pnl_filepath, char *newfilepath)
+{
+    char *pos;
+    int ret;
+
+    if (pnl_filepath == NULL || newfilepath == NULL)
+    {
+        UBOOT_ERROR("_replace_plmode_panel_dtbo_filepath: input pointer is NULL!\n");
+        return;
+    }
+
+    pos = strrchr(pnl_filepath, '/');
+    if (pos != NULL)
+    {
+        pos++;
+        size_t remaining_size = UPGRADE_FILE_NAME_SIZE - (pos - pnl_filepath);
+        ret = snprintf(pos, remaining_size, "%s", newfilepath);
+        if (ret < 0)
+        {
+            UBOOT_ERROR(
+                "_replace_plmode_panel_dtbo_filepath: snprintf failed! (ret=%d)\n",
+                ret);
+        }
+        else if ((size_t)ret >= remaining_size)
+        {
+            UBOOT_ERROR(
+                "_replace_plmode_panel_dtbo_filepath: newfilepath truncated! (need=%d, buf=%zu)\n",
+                ret,
+                remaining_size);
+        }
+    }
+}
+#endif
+#endif
+
 /**
  * dataindex_dtbo_overlay - overlay dtbo read from dataindex file
  *
@@ -680,6 +776,11 @@ int dataindex_dtbo_overlay(char *ft_addr, char mode)
     char filepath[FILE_PATH_SIZE];
     char *dtbo_str;
     u64 start = 0, end = 0;
+#ifdef CONFIG_SUPPORT_PL_MODE
+#ifdef CONFIG_PNL_O2_PL_MODE
+    char dtbo_pnl[UPGRADE_FILE_NAME_SIZE];
+#endif
+#endif
 
     UBOOT_TRACE("IN \n");
     start = get_timer(0);
@@ -712,6 +813,18 @@ int dataindex_dtbo_overlay(char *ft_addr, char mode)
             if (key[0] != mode && key[0] != '*')
                 continue;
             iniparser_unescape_string(filepath, keyval_entry->value, sizeof(filepath));
+#ifdef CONFIG_SUPPORT_PL_MODE
+#ifdef CONFIG_PNL_O2_PL_MODE
+            if (strcmp(keyval_entry->key, PL_MODE_PANEL_CHECK) == 0) {
+                if (_check_plmode_panel_dtbo_overlay(dtbo_pnl, mode)) {
+                    strncat(dtbo_pnl, ".dtbo", UPGRADE_FILE_NAME_SIZE - 1);
+                    _replace_plmode_panel_dtbo_filepath(filepath, dtbo_pnl);
+                    UBOOT_DEBUG("[Production line] %s: O2 overlay new panel filepath = %s\n",
+                                __func__, filepath);
+                }
+            }
+#endif
+#endif
             UBOOT_INFO("%s: overlay %s\n", __func__, filepath);
 #ifdef CONFIG_AMZ_ODMTVCONFIG_DTBO_OVERLAY
             if (__load_and_overlay_dtbo(ft_addr, filepath, key))

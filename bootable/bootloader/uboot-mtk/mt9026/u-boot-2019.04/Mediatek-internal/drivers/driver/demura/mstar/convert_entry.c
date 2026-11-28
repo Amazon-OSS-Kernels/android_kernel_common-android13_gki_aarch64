@@ -216,6 +216,9 @@ int demura_generate_bin_file(interface_info *DataInfo, BinOutputInfo *pbin_info,
             case EN_DEMURA_MULTI_SIO:
                 ret = Decode_To_Mstar_Format_SIO((void *)DataInfo, pbin_info);
                 break;
+            case EN_DEMURA_MULTI_XCOT_NOVA:
+                ret = Decode_To_Mstar_Format_NOVA((void *)DataInfo, pbin_info, multi_vendor, XCOT_NOVA_Shift);
+                break;
             default:
                 ret = FALSE;
                 break;

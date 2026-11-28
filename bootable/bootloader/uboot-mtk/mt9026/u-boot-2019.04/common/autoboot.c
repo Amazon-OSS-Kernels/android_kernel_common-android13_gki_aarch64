@@ -32,6 +32,9 @@
 #include <amzn_tv_common.h>
 #include <amzn_tv_secure_boot.h>
 #include <boot_impl.h>
+#ifdef CONFIG_AMZN_FEATURE_QHB_BOOT
+#include <mtk-pm.h>
+#endif
 
 DECLARE_GLOBAL_DATA_PTR;
 
@@ -569,8 +572,15 @@ void autoboot_command(const char *s)
 #ifdef CONFIG_MULTICORES_PLATFORM
 		do_before_boot_kernel_customer();
 #endif
-		if(is_qhb_boot_mode() == 1)
+		if(is_qhb_boot_mode() == 1) {
 			add_bootargs("androidboot.quiescent", "androidboot.quiescent=1", 0);
+#ifdef CONFIG_AMZN_FEATURE_QHB_BOOT
+			// only AC on, to enable the function
+			if (pm_get_boot_reason() == PM_BR_AC) {
+				    add_bootargs("qhb.boot", "qhb.boot=1", 0);
+			}
+#endif
+		}
 
 		ldm = is_ldm_support();
 		if (ldm > 0 && ldm <= 5) {

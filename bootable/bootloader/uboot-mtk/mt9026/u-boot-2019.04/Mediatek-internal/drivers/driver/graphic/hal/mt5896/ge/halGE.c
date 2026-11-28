@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: (GPL-2.0 OR BSD-3-Clause)
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 //-------------------------------------------------------------------------------------------------
@@ -13,8 +13,8 @@
 #include "regGE.h"
 #include "drvGE.h"
 #include "halGE.h"
-#include "halCHIP.h"
-#include "drvMIU.h"
+//#include "halCHIP.h"
+//#include "drvMIU.h"
 #ifdef MSOS_TYPE_LINUX
 #include "halMPool.h"
 #endif
@@ -66,6 +66,8 @@
 #endif
 
 #define GE_CLK_528M BIT(4)
+
+#define _phy_to_miu_offset(MiuSel, Offset, PhysAddr) {MiuSel = 0; Offset = PhysAddr;}
 //-------------------------------------------------------------------------------------------------
 //  Local Structures
 //-------------------------------------------------------------------------------------------------
@@ -2019,7 +2021,8 @@ GE_Result GE_Get_MIU_INTERVAL(GE_CTX_HAL_LOCAL *pGEHalLocal, MS_U8 miu, MS_PHY* 
 {
     MS_PHY PhyOffset = 0;
 
-    _miu_offset_to_phy(miu, PhyOffset, *value);
+    //_miu_offset_to_phy(miu, PhyOffset, *value);
+    *value = PhyOffset;
 
     return E_GE_OK;
 }

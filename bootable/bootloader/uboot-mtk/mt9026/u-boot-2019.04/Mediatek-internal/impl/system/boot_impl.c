@@ -14,6 +14,7 @@
 #include <standby_impl.h>
 #include <partition.h>
 #include <dm/ofnode.h>
+#include <utility.h>
 #if defined(CONFIG_MTK_PM)
 #include <mtk-pm.h>
 #endif
@@ -631,6 +632,7 @@ static void get_bootreason(void)
     char bootreason_kernel_panic[] = "androidboot.bootreason=kernel_panic";
     char bootreason_quiescent[] = "androidboot.bootreason=quiescent";
     char bootreason_reboot[] = "androidboot.bootreason=reboot";
+    char newstr[COMMAND_BUF_SIZE] = {0};
 
 #if (CONFIG_MTK_ANDROID_HEADER_VERSION > 3)
     char *quiescent = env_get("bootconfig");
@@ -673,6 +675,16 @@ static void get_bootreason(void)
         }
     }
     print_bootreason(boot_reason);
+    if (boot_reason == PM_BR_SECONDARY) {
+        int snprintf_len;
+
+        snprintf_len = snprintf(newstr, sizeof(newstr), "androidboot.wakeup_reason=%s", pm_get_wakeup_reason_str());
+        if (snprintf_len > COMMAND_BUF_SIZE) {
+            UBOOT_ERROR("The array size is too small(%d), snprintf fail\n", snprintf_len);
+        } else {
+            add_bootargs("androidboot.wakeup_reason", newstr, false);
+        }
+    }
 #endif
     UBOOT_TRACE("OK\n");
 
@@ -726,13 +738,13 @@ int upgrade_mode_check(void)
     if (boot_mode == EN_BOOT_MODE_USB_UPGRADE)
     {
         uboot_boot_mode = EN_BOOT_MODE_USB_UPGRADE;
-        ret = run_command("usb start;mtkupgrade usb ", 0);
+        ret = run_command("mtkupgrade usb ", 0);
     }
     else if (boot_mode == EN_BOOT_MODE_POWERKEYLONGPRESS)
     {
         uboot_boot_mode = EN_BOOT_MODE_USB_UPGRADE;
         UBOOT_DEBUG("Try to download the image in USB disk.\n");
-        if(run_command("usb start;mtkupgrade usb ", 0))
+        if(run_command("mtkupgrade usb ", 0))
         {
             UBOOT_DEBUG("No USB disk or no vaild image. Enter Recovery Mode.\n");
             uboot_boot_mode = EN_BOOT_MODE_RECOVERY;

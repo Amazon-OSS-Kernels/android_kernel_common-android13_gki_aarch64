@@ -186,6 +186,13 @@ int standby_init(void)
         }
     }
 
+#ifdef CONFIG_AMZN_FEATURE_QHB_BOOT
+    if (PM_BR_AC == bootreason && !IsPowerButtonPressed() && !IsResetButtonPressed()) {
+        standby_info.qhb_mode = 2;
+        printf("force enter quiescent mode!\n");
+    }
+#endif
+
     return 0;
 }
 
@@ -261,6 +268,13 @@ int standby_mode_enter_standby(void)
     }
 
     bootreason = pm_get_boot_reason();
+#ifdef CONFIG_AMZN_FEATURE_QHB_BOOT
+    if (bootreason == PM_BR_AC) {
+        standby_mode_pm_status = 0;
+        return(standby_mode_pm_status);
+    }
+#endif
+
     //Only abc123 product support the standby behavior!!!
     if (check_specific_standby_behavior()) {
         bool store_mode = env_get("usr_flags") && (simple_strtoul(env_get("usr_flags"), NULL, 16) & USR_FLAGS_STOREDEMO_MODE);

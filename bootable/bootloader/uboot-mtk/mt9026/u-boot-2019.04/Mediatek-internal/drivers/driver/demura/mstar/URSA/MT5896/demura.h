@@ -69,7 +69,7 @@
 ({ \
     for (shift = 2; shift <= 6; shift++) \
     { \
-        if ((((lut_size) - 1) << shift) == size) \
+        if ((((lut_size) - 1) << shift) >= size) \
         { \
             reg = shift; \
             break; \

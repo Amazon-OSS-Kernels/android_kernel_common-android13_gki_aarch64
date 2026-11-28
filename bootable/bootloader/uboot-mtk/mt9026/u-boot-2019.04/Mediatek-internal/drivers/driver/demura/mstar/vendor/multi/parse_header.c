@@ -721,7 +721,7 @@ MS_BOOL load_vendor_lut_csot_hisilicon(CSOT_Hisilicon_Demura_Header *phdr)
     return TRUE;
 }
 
-static int do_chot_checksum(MS_U16 CHOT_CRC, MS_U8 *buf, MS_U32 start, MS_U32 end)
+static int do_chot_checksum(MS_U16 CHOT_CRC, MS_U8 *buf, MS_U32 start, MS_U32 end, MS_U16 Param)
 {
     MS_U32 i, j;
     MS_U16 crc = 0x0000;
@@ -752,6 +752,7 @@ static int do_chot_checksum(MS_U16 CHOT_CRC, MS_U8 *buf, MS_U32 start, MS_U32 en
             data_buffer >>= 1;
         }
     }
+    crc = ~(crc ^ Param);
 
     printf("BIN_CRC = 0x%x, crc = 0x%x, checksum = %d \n", (unsigned int)CHOT_CRC, (unsigned int)crc, (int)checksum);
 
@@ -802,7 +803,7 @@ MS_BOOL load_vendor_header_chot(CHOT_Demura_Header *phdr, MS_U32 flash_offset)
     return TRUE;
 }
 
-MS_BOOL parse_vendor_header_chot(CHOT_Demura_Header *phdr)
+MS_BOOL parse_vendor_header_chot(CHOT_Demura_Header *phdr, MS_U8 crc_param)
 {
     MS_U8  *buffer        = phdr->hdr_buffer;
     CHOT_BIN_Header *pbhdr = (CHOT_BIN_Header *)buffer;
@@ -811,7 +812,7 @@ MS_BOOL parse_vendor_header_chot(CHOT_Demura_Header *phdr)
 
     int verify_start  =  CHOT_HEADER_START - HEADER_START;
     int verify_end    =  CHOT_HEADER_END - HEADER_START;
-    if (do_chot_checksum(phdr->PARAMETER_CRC, buffer, verify_start, verify_end) != 0)
+    if (do_chot_checksum(phdr->PARAMETER_CRC, buffer, verify_start, verify_end, _0XFFFF) != 0)
     {
         printf("verify dmc header checksum failed !\n");
         dfree(buffer);
@@ -845,6 +846,15 @@ MS_BOOL parse_vendor_header_chot(CHOT_Demura_Header *phdr)
 
     phdr->LOWER_BOUND = ((MS_U16)pbhdr->LOWER_BOUND_H << 8) | pbhdr->LOWER_BOUND_L;
     phdr->UPPER_BOUND = ((MS_U16)pbhdr->UPPER_BOUND_H << 8) | pbhdr->UPPER_BOUND_L;
+
+    if (crc_param == true)
+    {
+        phdr->Param = ((MS_U16)pbhdr->Param_H << _8) | pbhdr->Param_L;
+    }
+    else
+    {
+        phdr->Param = _0XFFFF;
+    }
 
     MS_U16 get_plane[MAX_PLANE_NUM];
     get_plane[0] = ((MS_U16)pbhdr->PLANE00_LV_H << 8) | pbhdr->PLANE00_LV_L;
@@ -929,7 +939,7 @@ MS_BOOL load_vendor_lut_chot(CHOT_Demura_Header *phdr, MS_U32 flash_offset)
     int verify_start  =  CHOT_LUT_START - CHOT_LUT_CHECKSUM;
     int verify_end    =  verify_start + lut_size - 1;
 
-    if (do_chot_checksum(checksum, lut_buf, verify_start, verify_end) != 0)
+    if (do_chot_checksum(checksum, lut_buf, verify_start, verify_end, phdr->Param) != 0)
     {
         printf("In %s, verify lut checksum failed !\n", __FUNCTION__);
         dfree(lut_buf);

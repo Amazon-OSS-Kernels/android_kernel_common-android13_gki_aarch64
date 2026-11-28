@@ -5,22 +5,9 @@
 
 KBUILD_CFLAGS += -D'DONT_USE_CMA' -D'MSOS_TYPE_NOS' -D'MCU_ARM_CA7' -D'UTOPIA_V2'
 
-UBOOTINCLUDE += -I$(srctree)/Mediatek-internal/drivers/driver/msos/utopia_core/ \
-				-I$(srctree)/Mediatek-internal/drivers/include/ \
-                -I$(srctree)/Mediatek-internal/drivers/include/chip/ \
+UBOOTINCLUDE += -I$(srctree)/Mediatek-internal/drivers/include/ \
                 -I$(srctree)/Mediatek-internal/drivers/include/tools/
 
-ifeq ($(BOARD),mt5888)
-obj-y += cpu/
-obj-y += graphic/
-obj-y += miu/
-obj-y += msos/
-obj-y += mvop/
-obj-y += njpd/
-obj-y += sem/
-obj-y += sys/
-obj-y += xc/
-endif
 obj-y += graphic/
 obj-$(CONFIG_ENABLE_DEMURA) += demura/
 obj-y += efuse/

@@ -6,7 +6,7 @@
 #include <MsCommon.h>
 #include <command.h>
 #include <debug_impl.h>
-#include <apiPNL.h>
+//#include <apiPNL.h>
 #include <linux/string.h>
 #include <halRegOp.h>
 #include <MDrvDemura.h>

@@ -6,7 +6,8 @@
 #ifndef _MS_API_DEMURA_H_
 #define _MS_API_DEMURA_H_
 
-#include "apiPNL.h"
+//#include "apiPNL.h"
+#include <MsTypes.h>
 //#include "mtk_demura.h"
 #include <system_impl.h>
 
@@ -71,7 +72,9 @@ typedef enum
     E_DEMURA_MULTI_BOE_ESWIN,           //17
     E_DEMURA_MULTI_H_K_C_NOVA_120HZ,    //18
     E_DEMURA_MULTI_SIO,                 //19
-    E_DEMURA_MULTI_MAX                  //20
+    E_DEMURA_MULTI_BOE,                 //20
+    E_DEMURA_MULTI_XCOT_NOVA,           //21
+    E_DEMURA_MULTI_MAX                  //22
 }Demura_Panel_Vendor;
 
 typedef struct
@@ -103,6 +106,8 @@ typedef enum
     EN_DEMURA_MULTI_BOE_ESWIN,
     EN_DEMURA_MULTI_H_K_C_NOVA_120HZ,
     EN_DEMURA_MULTI_SIO, /* Add for test */
+    EN_DEMURA_MULTI_BOE,
+    EN_DEMURA_MULTI_XCOT_NOVA,
     EN_DEMURA_MULTI_MAX
 }EN_DEMURA_MULTI_VENDOR;
 

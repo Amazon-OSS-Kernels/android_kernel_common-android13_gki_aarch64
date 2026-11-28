@@ -7,7 +7,7 @@
 #define _GOP_H_
 
 #include "MsTypes.h"
-#include "UFO.h"
+//#include "UFO.h"
 
 #ifdef __cplusplus
 extern "C"

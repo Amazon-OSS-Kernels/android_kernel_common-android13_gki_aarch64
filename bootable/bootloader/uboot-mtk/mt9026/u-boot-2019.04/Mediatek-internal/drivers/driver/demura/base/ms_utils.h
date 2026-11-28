@@ -5,6 +5,7 @@
 
 #ifndef _MS_UTILS_H_
 #define _MS_UTILS_H_
+#include "MsTypes.h"
 
 typedef enum {
     E_MS_UTIL_BIN_TYPE_MAIN,
