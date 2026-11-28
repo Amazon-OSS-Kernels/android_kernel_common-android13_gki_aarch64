@@ -37,7 +37,7 @@ WORKSPACE_OUT_DIR="${PLATFORM_EXTRACT_DIR}/out/target/product/obj/KERNEL_OBJ"
 mkdir -p "${TOOLCHAIN_DIR}" "${PLATFORM_EXTRACT_DIR}" "${WORKSPACE_OUT_DIR}"
 
 # Remove workspace directory upon completion.
-trap "rm -rf $WORKSPACE_DIR" EXIT
+trap 'rm -rf $WORKSPACE_DIR' EXIT
 
 
 function usage {
@@ -97,7 +97,7 @@ function download_repo {
     mkdir -vp "${REPO_BIN}"
     curl -o "${REPO_BIN}/repo" "${REPO_URL}/repo"
 
-    if ! gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys "${REPO_GPG_KEY}"; then
+    if ! gpg --recv-keys "${REPO_GPG_KEY}"; then
         echo "ERROR: Something went wrong trying to fetch the gpg key"
         exit 1
     fi
@@ -116,7 +116,7 @@ function download_repo {
 
 function download_kernel_source() {
     pushd "${PLATFORM_EXTRACT_DIR}" || exit 1
-    if "${REPO_BIN}/repo" init -u "${KERNEL_MANIFEST}" -b "${KERNEL_BRANCH}" --depth=1; then
+    if "${REPO_BIN}/repo" init -u "${KERNEL_MANIFEST}" -b "${KERNEL_BRANCH}"; then
         "${REPO_BIN}/repo" sync -v $PARALLEL_EXECUTION;
     else
         echo "ERROR: repo could not be initialized"

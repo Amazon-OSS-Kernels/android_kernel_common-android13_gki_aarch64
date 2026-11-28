@@ -43,7 +43,7 @@ PLATFORM_EXTRACT_DIR="${WORKSPACE_DIR}/src"
 mkdir -vp "${TOOLCHAIN_DIR}" "${PLATFORM_EXTRACT_DIR}"
 
 # Remove workspace directory upon completion.
-trap "rm -rf $WORKSPACE_DIR" EXIT
+trap 'rm -rf $WORKSPACE_DIR' EXIT
 
 function usage {
     echo "Usage: ${BASH_SOURCE[0]} <path_to_platform_tar> <output_folder>" 1>&2
