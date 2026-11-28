@@ -144,6 +144,7 @@ U_BOOT_CMD(
 extern unsigned long long get_dram_size(void);
 int do_setup_kernelcore_size(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[])
 {
+#ifdef CONFIG_ANDROID_CN_PLATFORM
 #define MAX_KERNELCORE_LEN                 (20)
 #define MAX_KERNELCORE_BUF_LEN             (30)
 #define IN_KERNEL_RESERVED         (0x08000000)
@@ -198,6 +199,9 @@ int do_setup_kernelcore_size(cmd_tbl_t *cmdtp, int flag, int argc, char * const 
 	}
 
 	return -1;
+#else
+    return 0;
+#endif
 }
 
 U_BOOT_CMD(

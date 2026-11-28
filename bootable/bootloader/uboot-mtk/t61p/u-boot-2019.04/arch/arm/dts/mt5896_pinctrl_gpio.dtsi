@@ -209,6 +209,9 @@
 		ld7_spi_pmux: ld7_spi_pmux {
 		};
 
+		vsync_like1_gpio_pmux: vsync_like1_gpio_pmux {
+		};
+
 		vsync_like1_pmux: vsync_like1_pmux {
 		};
 
@@ -216,6 +219,9 @@
 		};
 
 		vsync_like3_pmux: vsync_like3_pmux {
+		};
+
+		vsync_like4_gpio_pmux: vsync_like4_gpio_pmux {
 		};
 
 		vsync_like4_pmux: vsync_like4_pmux {

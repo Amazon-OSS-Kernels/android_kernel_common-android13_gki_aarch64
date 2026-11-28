@@ -22,6 +22,7 @@
 #define KEY_SCREEN_STATE_DEFAULT_NAME   "screen_state"
 #define KEY_BYPASS_SECONDARY_STANDBY    "bypass_secondary_standby"
 #define SCREEN_STATE_PARTITION          "uenv"
+#define KEY_HOTEL_MODE_STATE_NAME       "hotel_mode"
 
 static bool already_init = false;
 static bool pre_screen_state = false;
@@ -87,6 +88,38 @@ static bool standby_read_screen_state(const char *name)
     if (file_buf)
 	free(file_buf);
     return ret;
+}
+
+static void set_hotel_mode_state(bool screen_status)
+{
+    unsigned char *file_buf = NULL;
+    loff_t size;
+
+    file_buf = read_storage_file_to_memory(SCREEN_STATE_PARTITION, KEY_HOTEL_MODE_STATE_NAME, &size);
+    if (!file_buf) {
+        UBOOT_INFO("don't support hotel mode.\n");
+        return;
+    }
+
+    if (!strncmp((const char *)file_buf, "standby", 7)) {
+        UBOOT_INFO("hotel mode is standby.\n");
+        standby_info.qhb_mode = 2;
+    } else if (!strncmp((const char *)file_buf, "on", 2)) {
+        UBOOT_INFO("hotel mode is on.\n");
+        standby_info.qhb_mode = 0;
+    } else if (!strncmp((const char *)file_buf, "last_state", 10)) {
+        if (screen_status) {
+            UBOOT_INFO("hotel mode is last_state, screen is on.\n");
+            standby_info.qhb_mode = 0;
+        } else {
+            UBOOT_INFO("hotel mode is last_state, screen is off.\n");
+            standby_info.qhb_mode = 2;
+        }
+    } else {
+        UBOOT_INFO("hotel mode unknown value value must be on/standby/last_state.\n");
+    }
+
+    free(file_buf);
 }
 
 static bool standby_check_idme(void)
@@ -186,7 +219,7 @@ int standby_init(void)
         if ( !pre_screen_state ) {
              UBOOT_TRACE("last screen state is off, enter quiescent mode!\n");
              standby_info.qhb_mode = 2;
-	}
+        }
     }
 
     //disable qhb mode, or will no backlight when system last screen state is off.
@@ -194,6 +227,18 @@ int standby_init(void)
        UBOOT_INFO("bypass standby is not set in device tree, boot into standby mode!\n");
        standby_info.qhb_mode = 0;
     }
+
+    if (bypass_standby && (bootreason == PM_BR_AC || bootreason == PM_BR_STR_STANDBY)) {
+        UBOOT_INFO("if exist hotel mode, will highest priority to set hotel mode ......\n");
+        set_hotel_mode_state(pre_screen_state);
+    }
+
+#ifdef CONFIG_AMZN_FEATURE_QHB_BOOT
+    if (PM_BR_AC == bootreason && !IsPowerButtonPressed() && !IsResetButtonPressed()) {
+        standby_info.qhb_mode = 2;
+        printf("force enter quiescent mode!\n");
+    }
+#endif
     return 0;
 }
 
@@ -285,8 +330,13 @@ int standby_mode_enter_standby(void)
     bootreason = pm_get_boot_reason();
     if (bootreason == PM_BR_AC)
     {
+#ifdef CONFIG_AMZN_FEATURE_QHB_BOOT
+        standby_mode_pm_status = 0;
+        return(standby_mode_pm_status);
+#else
 	    UBOOT_INFO("Enter second standby mode!, boot reason is 0x%02X\n",bootreason);
 	    standby_mode_pm_status = 1;
+#endif
     }
     else
     {

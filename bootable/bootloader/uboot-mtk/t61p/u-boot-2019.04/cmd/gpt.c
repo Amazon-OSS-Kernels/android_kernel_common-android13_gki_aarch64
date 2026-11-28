@@ -24,6 +24,7 @@
 #include <environment.h>
 #include <partition/include/partition.h>
 #include <utility.h>
+#include <amzn_tv_common.h>
 
 #define MAX_PAR_STR_LEN     3000  // 64 partitions max=7665, but one partition uses 60 byte in average (name 40,size 20)
 #define ONE_PAR_STR_LEN     168   // 1 partition max=168, calculated by API calc_parts_list_len, uuid_disk(49) + other(119)
@@ -812,6 +813,39 @@ static int gpt_create_partition(struct blk_desc *blk_dev_desc, const char *str_i
 	return 0;
 }
 
+// get the maximum mmc capacity limitation if defined in oem_data
+static uint64_t get_mmc_capacity_limitation(void) {
+
+#define PROP_SZ 32
+#define KB (1024ULL)
+#define MB (1024ULL * KB)
+#define GB (1024ULL * MB)
+
+	char mmc_sz[PROP_SZ] = "\0";
+	uint64_t size = 0;
+	char unit = '\0';
+
+	idme_get_oem_data_field("mmc_sz=", mmc_sz, (PROP_SZ - 1));
+	if (!strcmp(mmc_sz, "")) {
+		debug("no mmc_sz parameter in oem_data section!\n");
+		return 0;
+	} else {
+		// [Justification-sscanf, the usage of sscanf here is safe and won't bring security vulnerabilities]
+		if (sscanf(mmc_sz, "%llu%c", &size, &unit) != 2) {
+			debug("mmc_sz=%s is not with valid format, e.g. 16G, 16g.\n", mmc_sz);
+			return 0;
+		}
+
+		debug("MMC storage capacity setting is mmc_sz=%s", mmc_sz);
+		switch (tolower(unit)) {
+			case 'k': return size * KB;
+			case 'm': return size * MB;
+			case 'g': return size * GB;
+			default: return 0;
+		}
+	}
+}
+
 static int gpt_create_adaptive_partition(struct blk_desc *blk_dev_desc, const char *str_interface_type, const char *str_device_number, const char *str_part_name, const char *str_align_size)        // TODO : this part will move to Mediatek-internal folder
 {
 	char par_info_add[ONE_PAR_STR_LEN];
@@ -819,6 +853,7 @@ static int gpt_create_adaptive_partition(struct blk_desc *blk_dev_desc, const ch
 	disk_partition_t last_par_info;
 	lbaint_t last_usable_lba, adap_par_start_lba, adap_par_size_lba;
 	uint64_t adap_par_size, align_size;
+	uint64_t mmc_sz;
 	int snprintf_len;
 
 	/* Check GPT had been generated originally? */
@@ -846,6 +881,14 @@ static int gpt_create_adaptive_partition(struct blk_desc *blk_dev_desc, const ch
 			part_num, last_par_info.name, last_par_info.start, last_par_info.size, (last_par_info.start + last_par_info.size - 1));
 
 		last_usable_lba = (blk_dev_desc->lba - 34);
+		mmc_sz = get_mmc_capacity_limitation();
+		if (mmc_sz != 0) {
+			debug("MMC capacity limitation is 0x%llx bytes\n", mmc_sz);
+			lbaint_t limit = mmc_sz / blk_dev_desc->blksz;
+			if (last_usable_lba > limit) {
+				last_usable_lba = limit;
+			}
+		}
 		debug("GPT last usable LBA is 0x%lx\n", last_usable_lba);
 
 		adap_par_start_lba = last_par_info.start + last_par_info.size;

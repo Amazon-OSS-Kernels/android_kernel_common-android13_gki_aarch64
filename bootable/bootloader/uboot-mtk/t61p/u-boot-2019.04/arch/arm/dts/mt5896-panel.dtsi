@@ -834,6 +834,19 @@
 				tcon_i2c_recover_info_data = <0x00>;
 			};
 		};
+		panel_tcon_i2c_sec_info:panel_tcon_i2c_sec_info {
+			tcon_i2c_sec_name_list = "default_tcon_i2c_sec";
+			default_tcon_i2c_sec {
+				tcon_i2c_recover_bus = <0x02>;
+				tcon_i2c_recover_mode = <0x01>;
+				tcon_i2c_recover_dev_addr = <0x40>;
+				tcon_i2c_recover_reg_offst = <0>;
+				tcon_i2c_sec_info_length = <0x1>;
+				tcon_i2c_recover_info_row = <1>;
+				tcon_i2c_recover_info_column_num = <1>;
+				tcon_i2c_recover_info_data = <0x00>;
+			};
+		};
 		panel_tcon_vrr_pga_info:panel_tcon_vrr_pga_info { /*VRR PGA info*/
 			vrr_pga_enable = <0>;
 			vrr_pga_table_list = "VRR_PGA_tab_0";

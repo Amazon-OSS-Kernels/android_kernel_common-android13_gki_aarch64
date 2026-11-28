@@ -236,7 +236,8 @@ int env_append_backslash(char* cmd_in, char* cmd_out)
 KDebug=1 delaylogo=true security=selinux SD_CONFIG=2 loop.max_part=7 vmpressure_level_critical=80 \
 cgroup.memory=nokmem utpa_str_fr=1 8250.nr_uarts=4 vmalloc=550M kasan_multi_shot=1 transparent_hugepage=never \
 firmware_class.path=/vendor/odmtvconfig/,/vendor/tvconfig/,/vendor/firmware/"
-#define ENV_DTBO_ADDR "0x2C000000"
+/*ENV_DTBO_ADDR should be aligned with DTBO_ADDRESS in mt5896.h */
+#define ENV_DTBO_ADDR "0x2CE00000"
 
 #ifdef CONFIG_UENV_INTEGRITY_CHECK
 static int verify_env_bootarg(void)

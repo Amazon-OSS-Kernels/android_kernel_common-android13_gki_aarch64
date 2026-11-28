@@ -317,5 +317,11 @@ const struct flash_info spi_nor_ids[] = {
 #endif
 	/*GT25Q80A*/
 	{ INFO("GT25Q80A",0xC46014, 0, 64 * 1024, 16,  SECT_4K) },
+	{ INFO("FM25Q16B", 0xa14015, 0, 64 * 1024, 32, SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ) },
+	{ INFO("BY25Q80AW", 0x681014, 0, 64 * 1024, 16, SECT_4K) },
+	/* PY25Q40HB */
+	{ INFO("PY25Q40HB", 0x852013, 0, 64 * 1024, 8, SECT_4K) },
+	/* GT25Q40M */
+	{ INFO("GT25Q40M", 0xC44013, 0, 64 * 1024, 8, SECT_4K) },
 	{ },
 };

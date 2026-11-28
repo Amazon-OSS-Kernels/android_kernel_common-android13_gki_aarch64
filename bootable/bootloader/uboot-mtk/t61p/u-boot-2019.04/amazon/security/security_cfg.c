@@ -204,7 +204,7 @@ int chk_cmd_lockdown(const char* command)
 const unsigned char *amzn_get_unlock_key(unsigned int *key_len)
 {
 	static const unsigned char unlock_key[] =
-#if (defined(SBOOT_abc123_BOARD)||defined(SBOOT_abc123_BOARD)||defined(SBOOT_abc123_BOARD))
+#if (defined(SBOOT_WYOMING_BOARD)||defined(SBOOT_abc123_BOARD)||defined(SBOOT_abc123_BOARD))
 	{ MT9025_3P_UNLOCK_PUBKEY };
 #elif (defined(SBOOT_GROVEEU_BOARD))
         { MT9025_1P_GROVEEU_UNLOCK_PUBKEY };
@@ -490,9 +490,13 @@ int amzn_yk_get_pub_key_list(const amzn_yk_pub_key_t **key_list)
 #elif defined(UFBL_PROJ_abc123)
 		{YUBIKEY_PUB_KEY_TAG_abc123_GP, g_yubikey_unlock_public_key_abc123_gp,
 				sizeof(g_yubikey_unlock_public_key_abc123_gp)},
-#elif defined(UFBL_PROJ_abc123)
-		{YUBIKEY_PUB_KEY_TAG_abc123_WP, g_yubikey_unlock_public_key_abc123_wp,
-				sizeof(g_yubikey_unlock_public_key_abc123_wp)},
+#elif defined(UFBL_PROJ_WYOMING)
+		{YUBIKEY_PUB_KEY_TAG_WYOMING_WP, g_yubikey_unlock_public_key_wyoming_wp,
+				sizeof(g_yubikey_unlock_public_key_wyoming_wp)},
+		{YUBIKEY_PUB_KEY_TAG_WYOMING_BP, g_yubikey_unlock_public_key_wyoming_bp,
+				sizeof(g_yubikey_unlock_public_key_wyoming_bp)},
+		{YUBIKEY_PUB_KEY_TAG_WYOMING_HP, g_yubikey_unlock_public_key_wyoming_hp,
+				sizeof(g_yubikey_unlock_public_key_wyoming_hp)},
 #elif defined(UFBL_PROJ_GROVE)
 		{YUBIKEY_PUB_KEY_TAG_GROVE_GM, g_yubikey_unlock_public_key_grove_gm,
 				sizeof(g_yubikey_unlock_public_key_grove_gm)},
@@ -509,6 +513,8 @@ int amzn_yk_get_pub_key_list(const amzn_yk_pub_key_t **key_list)
 				sizeof(g_yubikey_unlock_public_key_abc123eu_pd)},
 		{YUBIKEY_PUB_KEY_TAG_abc123EU_QV, g_yubikey_unlock_public_key_abc123eu_qv,
 				sizeof(g_yubikey_unlock_public_key_abc123eu_qv)},
+		{YUBIKEY_PUB_KEY_TAG_abc123EUF_HM, g_yubikey_unlock_public_key_abc123euf_hm,
+				sizeof(g_yubikey_unlock_public_key_abc123euf_hm)},
 #endif
 		{NULL, NULL, 0},
 	};

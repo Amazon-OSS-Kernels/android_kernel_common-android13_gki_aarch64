@@ -145,6 +145,10 @@
 //static uint32_t au32LDMLedMSP8Bit[LDM_BYTES_8] =  {LDM_BYTES_7, LDM_BYTES_7, LDM_BYTES_7, LDM_BYTES_7, LDM_BYTES_7, LDM_BYTES_7, LDM_BYTES_7, LDM_BYTES_7};
 //static uint32_t au32LDMLedMSP10Bit[LDM_BYTES_8] = {LDM_BYTES_1, LDM_BYTES_7, LDM_BYTES_1, LDM_BYTES_7, LDM_BYTES_1, LDM_BYTES_7, LDM_BYTES_1, LDM_BYTES_7};
 
+u8 au8Data[LDM_NUM_256];
+struct mtk_ldm_spi_data WData;
+struct mtk_ldm_spi_data RData;
+
 static uint8_t LED_Device_AS3824_lock[]=	//Lock
 {
 	LDM_AS382X_BCAST_SINGLE_BYTE_SAME_DATA, LDM_AS382X_UNLOCK_ADDR, LDM_AS382X_LOCK_CMD,
@@ -167,11 +171,38 @@ static uint8_t LED_Device_AS3824_unlock[]=
 	0x00,0x00,0x00,0x00,0x00,
 };
 
+/*
+ *static int _vsync_like_gpio_set_state(struct udevice *dev, enum VSYNC_LIKE_GPIO state)
+ *{
+ *	struct mtk_ldm_priv *priv = dev_get_priv(dev);
+ *	int ret;
+ *
+ *	if (!dm_gpio_is_valid(&priv->vsync_like_gpio))
+ *		return -EREMOTEIO;
+ *
+ *	switch (state) {
+ *		case E_LOW:
+ *		case E_HIGH:
+ *			break;
+ *		case E_TOGGLE:
+ *			ret = dm_gpio_get_value(&priv->vsync_like_gpio);
+ *			if (ret < 0)
+ *				return ret;
+ *			state = !ret;
+ *			break;
+ *		default:
+ *			return -ENOSYS;
+ *			}
+ *	return dm_gpio_set_value(&priv->vsync_like_gpio, state);
+ *}
+ */
+
 static int _mtk_ldm_spi(struct mtk_ldm_spi *st_spi)
 {
 	struct spi_slave *slave;
 	int ret = 0;
 	unsigned long flags = SPI_XFER_BEGIN;
+	printf("Set mspi%u speed = %u, mode = %u\n", st_spi->u32ch, st_spi->u32speed, st_spi->u32mode);
 #ifdef CONFIG_DM_SPI
 	char name[LDM_CHAR_NAME], *str;
 	struct udevice *dev;
@@ -467,8 +498,6 @@ int32_t _mtk_ldm_as3824_init(struct mtk_ldm_priv *priv, uint8_t u8CH)
 	int i = 0;
 	uint8_t u8temp = 0;
 	uint32_t u32SPI_Devicenum;
-	struct mtk_ldm_spi_data WData;
-	struct mtk_ldm_spi_data RData;
 	memset((void *)&WData, 0, sizeof(struct mtk_ldm_spi_data));
 	memset((void *)&RData, 0, sizeof(struct mtk_ldm_spi_data));
 	uint8_t LED_Device_AS3824_initial_Reg0x01to0x15[]=
@@ -712,11 +741,8 @@ uint16_t _mtk_ldm_mspi_read_iw7039_single_data_v2(
 {
 	u8 u8dummy_no = (u8chip_num / IW7039_DUMMY_CAL_NUM) + 1;
 	u16 u16temp = 0;
-	uint8_t au8Data[LDM_NUM_256];
 	uint16_t u16ReadVal = 0;
 	uint8_t i = 0;
-	struct mtk_ldm_spi_data WData;
-	struct mtk_ldm_spi_data RData;
 	memset((void *)&WData, 0, sizeof(struct mtk_ldm_spi_data));
 	memset((void *)&RData, 0, sizeof(struct mtk_ldm_spi_data));
 	if (u8chip_num > IW7039_DAISY_CHAIN_CHIP_NUM_MAX)
@@ -762,10 +788,7 @@ void _mtk_ldm_mspi_write_all_iw7039_same_single_data(
 {
 	u8 u8dummy_no = (u8chip_num / IW7039_DUMMY_CAL_NUM) + 1;
 	u16 u16temp = 0;
-	uint8_t au8Data[LDM_NUM_256];
 	uint8_t i = 0;
-	struct mtk_ldm_spi_data WData;
-	struct mtk_ldm_spi_data RData;
 	memset((void *)&WData, 0, sizeof(struct mtk_ldm_spi_data));
 	memset((void *)&RData, 0, sizeof(struct mtk_ldm_spi_data));
 	if (u8chip_num > IW7039_DAISY_CHAIN_CHIP_NUM_MAX)
@@ -812,9 +835,6 @@ void _mtk_ldm_mspi_write_all_iw7039_same_32word_array_data(
 	u8 u8dummy_no = (u8chip_num / IW7039_DUMMY_CAL_NUM) + 1;
 	u16 u16temp = 0;
 	uint16_t i = 0;
-	uint8_t au8Data[LDM_NUM_256];
-	struct mtk_ldm_spi_data WData;
-	struct mtk_ldm_spi_data RData;
 	memset((void *)&WData, 0, sizeof(struct mtk_ldm_spi_data));
 	memset((void *)&RData, 0, sizeof(struct mtk_ldm_spi_data));
 	if (u8chip_num > IW7039_DAISY_CHAIN_CHIP_NUM_MAX)
@@ -862,9 +882,6 @@ void _mtk_ldm_mspi_write_iw7039_set_daisy_chain_chip_num(struct mtk_ldm_priv *pr
 {
 	u8 u8dummy_no = (u8chip_num / IW7039_DUMMY_CAL_NUM) + 1;
 	u8 i = 0;
-	u8 au8Data[LDM_NUM_256];
-	struct mtk_ldm_spi_data WData;
-	struct mtk_ldm_spi_data RData;
 
 	memset((void *)&WData, 0, sizeof(struct mtk_ldm_spi_data));
 	memset((void *)&RData, 0, sizeof(struct mtk_ldm_spi_data));
@@ -917,8 +934,6 @@ int32_t _mtk_ldm_iw7039_init(struct mtk_ldm_priv *priv, uint8_t u8CH)
 	uint8_t u8SPI_Devicenum;
 	uint8_t i = 0;
 	u8 u8retry = 0;
-	struct mtk_ldm_spi_data WData;
-	struct mtk_ldm_spi_data RData;
 	memset((void *)&WData, 0, sizeof(struct mtk_ldm_spi_data));
 	memset((void *)&RData, 0, sizeof(struct mtk_ldm_spi_data));
 	uint16_t intReg_Conf[Reg_0x00_to_0x1F_NUM] = {0x00, 0x00,0x00, 0x00, 0x00, 0x00, 0x00, 0x00,//0X00 ~ 0X07 , reg 0x001 config to use global ISET with 30mA, reg 0x05 config to 4x Vsync
@@ -1015,8 +1030,6 @@ int32_t _mtk_ldm_mbi6353_init(struct mtk_ldm_priv *priv, uint8_t u8CH)
 	int32_t ret = 0;
 	int i = 0;
 	uint32_t u32SPI_Devicenum;
-	struct mtk_ldm_spi_data WData;
-	struct mtk_ldm_spi_data RData;
 	uint8_t LED_Device_MBI6353_initial_Mask[]=
 	{
 		MBI6353_WRITE_SAME_ONE_WORD_OF_ALL_DEVICE_H, MBI6353_WRITE_SAME_ONE_WORD_OF_ALL_DEVICE_L, 0x00, MBI6353_MASK_NUM, MBI6353_MASK_ADDR_H, MBI6353_MASK_ADDR_L, //header
@@ -1141,30 +1154,209 @@ int32_t _mtk_ldm_mbi6353_init(struct mtk_ldm_priv *priv, uint8_t u8CH)
 int32_t _mtk_ldm_cus_led_device_init(
 struct mtk_ldm_priv *priv, uint8_t u8CH)
 {
+
+	uint16_t i = 0;
+	uint16_t j = 0;
+	uint16_t u16offset = 0, n_phys = 0;
+
+	uint8_t u8ChkSum[MSPI_MAX_NUM] = {0};
+
 	int32_t ret = 0;
-	uint8_t au8WData[LDM_NUM_256] = {0};
-	struct mtk_ldm_spi_data WData;
-	struct mtk_ldm_spi_data RData;
-	memset((void *)&WData, 0, sizeof(struct mtk_ldm_spi_data));
-	memset((void *)&RData, 0, sizeof(struct mtk_ldm_spi_data));
-	if ((priv->st_mtk_ldm_device_info.u32device_num[u8CH] + LDM_NUM_10) >= MAX_LDM_SPI_BYTES)
-	{
-		debug("[%s,%5d] Over Size!!!\n", __func__, __LINE__);
-		return 0;
-	}
-	WData.u16len = LDM_NUM_10 + priv->st_mtk_ldm_device_info.u32device_num[u8CH];
-	RData.u16len = 0;
+	//uint16_t u16check_sum = 0;
 
-	memcpy(&WData.au8Data, au8WData, sizeof(au8WData));
-	ret = _mtk_ldm_spi_data(priv, u8CH, &WData, &RData);
-	if(ret)
-	{
-		UBOOT_DEBUG("SPI transfer error = %d!!!\n", ret);
-	}
+	u16offset = priv->st_mtk_ldm_device_info.u8DutyHeaderByte;
+	n_phys = priv->st_ldm_Device_customer.u16PacketLen_array * (uint16_t)(priv->st_mtk_ldm_device_info.u8DutyPerDataByte);
 
+	ret = gpio_request(LDM_NUM_9, "gpio_set_on");
+
+	// vsync low(pull down)
+	gpio_direction_output(LDM_NUM_9, 0);
+	gpio_set_value(LDM_NUM_9, 0);
+
+	//delay bl_on bettween vsync
+	//msleep(2000);
+
+	//delay bl_on bettween vsync
+	msleep(priv->st_ldm_Device_customer.u16BL_ON_DelayTime);
+	UBOOT_DEBUG(" ldm u16BL_ON_DelayTime = %d ms!!!\n", priv->st_ldm_Device_customer.u16BL_ON_DelayTime);
+
+
+
+	for(i=0; i < priv->st_ldm_Device_customer.u16PacketNum ; i++)
+	{
+		gpio_direction_output(LDM_NUM_9, 1);
+		gpio_set_value(LDM_NUM_9, 1);
+		//udelay(120);
+		udelay(priv->st_ldm_Device_customer.u16Vsync_Pulse_DelayTime);
+		UBOOT_DEBUG(" ldm  Vsync_Pulse_DelayTimetime = %d us!!!\n", priv->st_ldm_Device_customer.u16Vsync_Pulse_DelayTime);
+
+
+		gpio_direction_output(LDM_NUM_9, 0);
+		gpio_set_value(LDM_NUM_9, 0);
+		//udelay(60);
+		udelay(priv->st_ldm_Device_customer.u16Vsync_CS_DelayTime);
+		UBOOT_DEBUG(" ldm  Vsync_CS_DelayTime time = %d us!!\n", priv->st_ldm_Device_customer.u16Vsync_CS_DelayTime);
+
+
+		memset((void *)&WData, 0, sizeof(struct mtk_ldm_spi_data));
+		memset((void *)&RData, 0, sizeof(struct mtk_ldm_spi_data));
+		RData.u16len = 0;
+		//WData.u16len = sizeof(LED_Device_CUS_HIS_SPI)/sizeof(LED_Device_CUS_HIS_SPI[0]);
+		//memcpy(WData.au8Data, LED_Device_CUS_HIS_SPI, sizeof(LED_Device_CUS_HIS_SPI));
+
+		WData.u16len = n_phys + u16offset + (uint16_t)(priv->st_mtk_ldm_device_info.u8DutyCheckSumByte);
+
+		if(WData.u16len >= MAX_LDM_SPI_BYTES)
+		{
+			UBOOT_DEBUG("[%s,%5d] ldm Over Size!!! WData.u16len = %d\n",
+				__func__, __LINE__, WData.u16len);
+
+			return 0;
+		}
+
+		if(priv->st_mtk_ldm_device_info.u8DutyCheckSumByte == 2)
+		{
+			for(j = 0; j < priv->st_mtk_ldm_device_info.u8DutyHeaderByte; j++)
+			{
+				WData.au8Data[j] = (uint8_t)(priv->st_mtk_ldm_device_info.u32DutyHeader[j]);
+
+				if(j % 2 == 0){
+					u8ChkSum[0] ^= (uint8_t)(priv->st_mtk_ldm_device_info.u32DutyHeader[j]);
+				}else{
+					u8ChkSum[1] ^= (uint8_t)(priv->st_mtk_ldm_device_info.u32DutyHeader[j]);
+				}
+			}
+
+			for (j = 0; j < priv->st_ldm_Device_customer.u16PacketLen_array; j++)
+			{
+				WData.au8Data[u16offset + j*2] = (uint8_t)((priv->st_ldm_Device_customer.u16PacketData_array >> 8) & 0xFF);
+				WData.au8Data[u16offset + j*2 + 1] = (uint8_t)(priv->st_ldm_Device_customer.u16PacketData_array & 0xFF);
+
+				u8ChkSum[0] ^= WData.au8Data[u16offset + j*2];
+				u8ChkSum[1] ^= WData.au8Data[u16offset + j*2 +1];
+			}
+			if((u16offset + n_phys + 1) >= sizeof(WData.au8Data))
+			{
+				UBOOT_DEBUG("[%s,%5d] ldm Over Size!!! WData.u16len = %d\n",
+					__func__, __LINE__, u16offset + n_phys + 1);
+
+				return 0;
+			}
+			WData.au8Data[u16offset + n_phys] = u8ChkSum[0];
+			WData.au8Data[u16offset + n_phys + 1] = u8ChkSum[1];
+		}
+		ret = _mtk_ldm_spi_data(priv, u8CH, &WData, &RData);
+		if(ret)
+		{
+			UBOOT_DEBUG("SPI transfer error = %d!!!\n", ret);
+		}
+		UBOOT_DEBUG(" SPI transfer done = %d !!!\n", i);
+
+		udelay(priv->st_ldm_Device_customer.u16PacketDelayTime);
+
+	}
+	return ret;
+	mdelay(LDM_NUM_16);
+
+}
+
+int32_t _mtk_ldm_cus_led_device_disable(
+struct mtk_ldm_priv *priv, uint8_t u8CH)
+{
+
+	uint16_t i = 0;
+	uint16_t j = 0;
+	uint16_t u16offset = 0, n_phys = 0;
+
+	uint8_t u8ChkSum[MSPI_MAX_NUM] = {0};
+
+	int32_t ret = 0;
+
+	u16offset = priv->st_mtk_ldm_device_info.u8DutyHeaderByte;
+	n_phys = priv->st_ldm_Device_customer.u16PacketLen_array * (uint16_t)(priv->st_mtk_ldm_device_info.u8DutyPerDataByte);
+
+	ret = gpio_request(LDM_NUM_9, "gpio_set_on");
+
+	gpio_direction_output(LDM_NUM_9, 0);
+	gpio_set_value(LDM_NUM_9, 0);
+
+	for(i=0; i < 3; i++)
+	{
+		gpio_direction_output(LDM_NUM_9, 1);
+		gpio_set_value(LDM_NUM_9, 1);
+		udelay(priv->st_ldm_Device_customer.u16Vsync_Pulse_DelayTime);
+		UBOOT_DEBUG(" ldm  Vsync_Pulse_DelayTimetime = %d us!!!\n", priv->st_ldm_Device_customer.u16Vsync_Pulse_DelayTime);
+
+		gpio_direction_output(LDM_NUM_9, 0);
+		gpio_set_value(LDM_NUM_9, 0);
+		udelay(priv->st_ldm_Device_customer.u16Vsync_CS_DelayTime);
+		UBOOT_DEBUG(" ldm  Vsync_CS_DelayTime time = %d us!!\n", priv->st_ldm_Device_customer.u16Vsync_CS_DelayTime);
+
+		memset((void *)&WData, 0, sizeof(struct mtk_ldm_spi_data));
+		memset((void *)&RData, 0, sizeof(struct mtk_ldm_spi_data));
+		RData.u16len = 0;
+
+		WData.u16len = n_phys + u16offset + (uint16_t)(priv->st_mtk_ldm_device_info.u8DutyCheckSumByte);
+
+		if(WData.u16len >= MAX_LDM_SPI_BYTES)
+		{
+			UBOOT_DEBUG("[%s,%5d] ldm Over Size!!! WData.u16len = %d\n",
+				__func__, __LINE__, WData.u16len);
+
+			return 0;
+		}
+
+		if(priv->st_mtk_ldm_device_info.u8DutyCheckSumByte == 2)
+		{
+			for(j = 0; j < priv->st_mtk_ldm_device_info.u8DutyHeaderByte; j++)
+			{
+				WData.au8Data[j] = (uint8_t)(priv->st_mtk_ldm_device_info.u32DutyHeader[j]);
+
+				if(j % 2 == 0){
+					u8ChkSum[0] ^= (uint8_t)(priv->st_mtk_ldm_device_info.u32DutyHeader[j]);
+				}else{
+					u8ChkSum[1] ^= (uint8_t)(priv->st_mtk_ldm_device_info.u32DutyHeader[j]);
+				}
+			}
+
+
+			for (j = 0; j < priv->st_ldm_Device_customer.u16PacketLen_array; j++)
+			{
+
+				//backlight mute spi data
+				WData.au8Data[u16offset + j*2] = (uint8_t)((priv->st_ldm_Device_customer.u16PacketData_array >> 8) & 0xFC);
+				WData.au8Data[u16offset + j*2 + 1] = (uint8_t)(priv->st_ldm_Device_customer.u16PacketData_array & 0x00);
+
+				u8ChkSum[0] ^= WData.au8Data[u16offset + j*2];
+				u8ChkSum[1] ^= WData.au8Data[u16offset + j*2 +1];
+			}
+			if((u16offset + n_phys + 1) >= sizeof(WData.au8Data))
+			{
+				UBOOT_DEBUG("[%s,%5d] ldm Over Size!!! WData.u16len = %d\n",
+					__func__, __LINE__, u16offset + n_phys + 1);
+
+				return 0;
+			}
+			WData.au8Data[u16offset + n_phys] = u8ChkSum[0];
+			WData.au8Data[u16offset + n_phys + 1] = u8ChkSum[1];
+
+
+		}
+		ret = _mtk_ldm_spi_data(priv, u8CH, &WData, &RData);
+		if(ret)
+		{
+			UBOOT_DEBUG("SPI transfer error = %d!!!\n", ret);
+		}
+		UBOOT_DEBUG(" SPI transfer done = %d !!!\n", i);
+
+		//udelay(1024);
+		udelay(priv->st_ldm_Device_customer.u16PacketDelayTime);
+
+	}
 	return ret;
 
 }
+
 
 int32_t _mtk_ldm_leddevice_init(struct mtk_ldm_priv *priv)
 {
@@ -1224,6 +1416,21 @@ int32_t _mtk_ldm_leddevice_init(struct mtk_ldm_priv *priv)
 			break;
 		case E_LD_DEVICE_MCU:
 			UBOOT_DEBUG("LD Device MCU init start\n");
+			break;
+		case E_LD_DEVICE_BCON:
+			UBOOT_DEBUG("[LDM]LD Device BCON init start\n");
+			for(i = 0; i < u8ch; i++)
+			{
+				if(priv->st_mtk_ldm_device_info.u32device_num[i] > 0)
+				{
+					_mtk_ldm_set_spi_Init(priv, i);
+					ret = _mtk_ldm_cus_led_device_init(priv, i);
+					if(!ret)
+					{
+						UBOOT_DEBUG("BCON spi ch = %d done\n", i);
+					}
+				}
+			}
 			break;
 		case E_LD_DEVICE_CUS:
 			UBOOT_DEBUG("LD Device CUS init start\n");
@@ -1285,6 +1492,9 @@ static int mtk_ldm_ofdata_to_platdata(struct udevice *dev)
 	dev_read_u32(dev, LED_MSPI_EN, &u32Data);
 	priv->bled_mspi_en = (bool)u32Data;
 
+	dev_read_u32(dev, MTK_DRM_DTS_LD_CHANGE_VSYNCLIKE_PADMUXMODE, &u32Data);
+	priv->bChange_Vsynclike_PadmuxMode = (bool)u32Data;
+
 	info_node = dev_read_subnode(dev, LDM_DMA_INFO);
 	if(!ofnode_valid(info_node))
 	{
@@ -1331,6 +1541,13 @@ static int mtk_ldm_ofdata_to_platdata(struct udevice *dev)
 		ofnode_read_u32(info_node, LDM_LEDDEVICE_TYPE, &u32Data);
 		priv->st_mtk_ldm_device_info.u8LedDevice_Type = (uint8_t)u32Data;
 		ofnode_read_u32_array(info_node, LDM_DEVICE_NUM, priv->st_mtk_ldm_device_info.u32device_num, MSPI_MAX_NUM);
+		ofnode_read_u32(info_node, LDM_DUTY_HEADER_BYTE, &u32Data);
+		priv->st_mtk_ldm_device_info.u8DutyHeaderByte = (uint8_t)u32Data;
+		ofnode_read_u32(info_node, LDM_DUTY_PERDATE_BYTE, &u32Data);
+		priv->st_mtk_ldm_device_info.u8DutyPerDataByte = (uint8_t)u32Data;
+		ofnode_read_u32(info_node, LDM_DUTY_CHECKSUM_BYTE, &u32Data);
+		priv->st_mtk_ldm_device_info.u8DutyCheckSumByte = (uint8_t)u32Data;
+		ofnode_read_u32_array(info_node, LDM_DUTY_HEADER, priv->st_mtk_ldm_device_info.u32DutyHeader, MSPI_MAX_NUM);
 	}
 
 	info_node = dev_read_subnode(dev, LDM_DEVICE_AS3824_INFO);
@@ -1440,6 +1657,42 @@ static int mtk_ldm_ofdata_to_platdata(struct udevice *dev)
 		ofnode_read_u32(info_node, LDM_DEVICE_MBI6353_PWM_Duty_Init, &u32Data);
 		priv->st_ldm_Device_MBI6353.u16MBI6353_PWM_Duty_Init = (uint16_t)u32Data;
 	}
+
+	// ldm device customer info
+	info_node = dev_read_subnode(dev, LDM_DEVICE_CUSTOMER_INFO);
+	if(!ofnode_valid(info_node))
+	{
+		debug("Read subnode (%s) FAIL\n", LDM_DEVICE_CUSTOMER_INFO);
+	}
+	else
+	{
+		ofnode_read_u32(info_node, LDM_DEVICE_PACKET_NUM, &u32Data);
+		priv->st_ldm_Device_customer.u16PacketNum = (uint16_t)u32Data;
+
+		if(priv->st_ldm_Device_customer.u16PacketNum > Customer_PacketNum_MAX)
+		{
+			priv->st_ldm_Device_customer.u16PacketNum = Customer_PacketNum_MAX;
+		}
+		ofnode_read_u32(info_node, LDM_DEVICE_LENTH_OF_EVERY_PACKET, &u32Data);
+		priv->st_ldm_Device_customer.u16PacketLen_array = (uint16_t)u32Data;
+
+		ofnode_read_u32(info_node, LDM_DEVICE_DATA_OF_ALL_PACKET, &u32Data);
+		priv->st_ldm_Device_customer.u16PacketData_array = (uint16_t)u32Data;
+
+		ofnode_read_u32(info_node, LDM_DEVICE_DELAY_AFTER_BL_ON, &u32Data);
+		priv->st_ldm_Device_customer.u16BL_ON_DelayTime = (uint16_t)u32Data;
+
+		ofnode_read_u32(info_node, LDM_DEVICE_DELAY_VSYNC_PULSE, &u32Data);
+		priv->st_ldm_Device_customer.u16Vsync_Pulse_DelayTime = (uint16_t)u32Data;
+
+		ofnode_read_u32(info_node, LDM_DEVICE_DELAY_VSYNC_BETWEEN_CS, &u32Data);
+		priv->st_ldm_Device_customer.u16Vsync_CS_DelayTime = (uint16_t)u32Data;
+
+		ofnode_read_u32(info_node, LDM_DEVICE_LDM_DELAY_BETWEEN_PACKET, &u32Data);
+		priv->st_ldm_Device_customer.u16PacketDelayTime = (uint16_t)u32Data;
+
+
+	}
 	return ret;
 }
 
@@ -1517,7 +1770,15 @@ static int mtk_ldm_enable_output(struct udevice *dev, int panel_bpp,
 
 	if ((timing->flags & DISPLAY_FLAGS_DE_LOW) ||
 	    (timing->flags & DISPLAY_FLAGS_VSYNC_LOW)) {
-		// todo
+		if (priv->bled_mspi_en)
+		{
+			UBOOT_DEBUG("[%s] ldm backlight mute data \n", __func__);
+			if(priv->st_mtk_ldm_device_info.u8LedDevice_Type == E_LD_DEVICE_BCON){
+
+				UBOOT_DEBUG("[%s] ldm bcon backlight mute data \n", __func__);
+				_mtk_ldm_cus_led_device_disable(priv, 0);
+			}
+		}
 	}
 
 	return 0;
@@ -1538,6 +1799,17 @@ static void _mtk_ldm_select_pins_to_func(struct udevice *dev)
 	UBOOT_DEBUG("[%s] done\n", __func__);
 }
 
+static void _vsync_like_gpio_probe(struct udevice *dev)
+{
+	struct mtk_ldm_priv *priv = dev_get_priv(dev);
+	int ret;
+
+	ret = gpio_request_by_name(dev, "gpios", 0, &priv->vsync_like_gpio, GPIOD_IS_OUT);
+
+	if (ret)
+		UBOOT_DEBUG("[%s] no gpios\n", __func__);
+}
+
 static int mtk_ldm_probe(struct udevice *dev)
 {
 	//read dts table and init clk
@@ -1548,6 +1820,8 @@ static int mtk_ldm_probe(struct udevice *dev)
 	}
 	_mtk_ldm_LDC_Ctrl(dev);
 	_mtk_ldm_select_pins_to_func(dev);
+	if (priv->bChange_Vsynclike_PadmuxMode)
+		_vsync_like_gpio_probe(dev);
 	UBOOT_DEBUG("[%s] done\n", __func__);
 	return 0;
 }

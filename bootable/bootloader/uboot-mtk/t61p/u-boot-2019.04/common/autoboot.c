@@ -31,6 +31,9 @@
 #include <amzn_tv_common.h>
 #include <amzn_tv_secure_boot.h>
 #include <mtk_panel.h>
+#ifdef CONFIG_AMZN_FEATURE_QHB_BOOT
+#include <mtk-pm.h>
+#endif
 
 DECLARE_GLOBAL_DATA_PTR;
 
@@ -384,14 +387,14 @@ static void bootargs_setting(void)
 		char oem_data[MAX_OEM_DATA] = { 0x00, };
 
 		idme_get_oem_data_field("ammo_var=", ammo_var, PROD_VAR_SIZE);
-		/* following if condition is only for abc123, abc123, abc123 */
+		/* following if condition is only for wyoming, abc123, abc123 */
 		/* and abc123 as AMMO is enabled in the middle of development    */
 		if (!(strcmp(ammo_var, ""))) {
 			const char *board_name = env_get("board");
 
 			printf("AMMO: board_name:%s\n", board_name);
-			if (!(strcmp(board_name, "abc123"))) {
-				sprintf(ammo_var, "abc123-wp");
+			if (!(strcmp(board_name, "wyoming"))) {
+				sprintf(ammo_var, "wyoming-wp");
 			} else if (!(strcmp(board_name, "abc123"))) {
 				sprintf(ammo_var, "abc123-gp");
 			} else if (!(strcmp(board_name, "abc123"))) {
@@ -539,8 +542,15 @@ void autoboot_command(const char *s)
 #ifdef CONFIG_MULTICORES_PLATFORM
 		do_before_boot_kernel_customer();
 #endif
-		if(is_qhb_boot_mode() == 1)
+		if(is_qhb_boot_mode() == 1) {
 			add_bootargs("androidboot.quiescent", "androidboot.quiescent=1", 0);
+#ifdef CONFIG_AMZN_FEATURE_QHB_BOOT
+			// only AC on, to enable the function
+			if (pm_get_boot_reason() == PM_BR_AC) {
+				    add_bootargs("qhb.boot", "qhb.boot=1", 0);
+			}
+#endif
+		}
 
 		snprintf(bootarg, BOOTARGS_VALUE_LEN,
 			"androidboot.panel_oled_support=%d", MApi_check_is_oled());

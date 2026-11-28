@@ -549,7 +549,6 @@ void mtk_panel_backlight_on(void)
     #define ONRFDONE_TO_UNMUTE_DELAY_TIME 150
     unsigned long lpanelDelayTime=0;
     unsigned long ltotalTime=get_timer(0);
-    unsigned long ltotalTime2=0;
     unsigned long lcurtime=get_timer(0);
     unsigned long lonrf_done_time=0;
     unsigned long ldifftime_from_vcc_on=0;
@@ -586,7 +585,6 @@ void mtk_panel_backlight_on(void)
         UBOOT_DEBUG("\n---%s:%d Set MsDrv_PNL_BackLigth_On No Delay \n", __FUNCTION__, __LINE__);
     }
 
-    ltotalTime=get_timer(0);
     if((MApi_check_is_trunk_flow() == false) &&
         (MApi_check_is_oled() == false) &&
         (MApi_check_is_internal_module() == true))
@@ -604,12 +602,10 @@ void mtk_panel_backlight_on(void)
     {
         PWM_init(1);
     }
-    ltotalTime2=get_timer(0);
-    if (pwm_setting.m_PwmToBlDelay>(ltotalTime2-ltotalTime)) {
-        lpanelDelayTime = pwm_setting.m_PwmToBlDelay - (ltotalTime2-ltotalTime);
+
+    if (pwm_setting.m_PwmToBlDelay) {
         UBOOT_DEBUG("Delay 0x%x ms between PWM_EN BL_EN \n",pwm_setting.m_PwmToBlDelay);
-        UBOOT_DEBUG("Delay %lu ms between PWM_EN BL_EN (real) \n",lpanelDelayTime);
-        mdelay(lpanelDelayTime);
+        mdelay(pwm_setting.m_PwmToBlDelay);
     } else {
         UBOOT_DEBUG("NO PWM to BL Delay .... \n");
     }
