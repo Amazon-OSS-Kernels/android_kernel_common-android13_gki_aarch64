@@ -521,10 +521,6 @@ VOID aisFsmStateInit_JOIN(IN P_ADAPTER_T prAdapter, P_BSS_DESC_T prBssDesc)
 
 		prStaRec->ucTxAuthAssocRetryLimit = TX_AUTH_ASSOCI_RETRY_LIMIT;
 
-		/* Update Bss info before join */
-		prAisBssInfo->eBand = prBssDesc->eBand;
-		prAisBssInfo->ucPrimaryChannel = prBssDesc->ucChannelNum;
-
 	} else {
 		ASSERT(prBssDesc->eBSSType == BSS_TYPE_INFRASTRUCTURE);
 
@@ -540,6 +536,10 @@ VOID aisFsmStateInit_JOIN(IN P_ADAPTER_T prAdapter, P_BSS_DESC_T prBssDesc)
 
 		prStaRec->ucTxAuthAssocRetryLimit = TX_AUTH_ASSOCI_RETRY_LIMIT_FOR_ROAMING;
 	}
+
+	/* Update Bss info before join */
+	prAisBssInfo->eBand = prBssDesc->eBand;
+	prAisBssInfo->ucPrimaryChannel = prBssDesc->ucChannelNum;
 
 	/* 4 <4> Use an appropriate Authentication Algorithm Number among the ucAvailableAuthTypes */
 	if (prAisFsmInfo->ucAvailableAuthTypes & (UINT_8) AUTH_TYPE_OPEN_SYSTEM) {
@@ -2801,6 +2801,7 @@ VOID aisUpdateBssInfoForJOIN(IN P_ADAPTER_T prAdapter, P_STA_RECORD_T prStaRec, 
 	prAisBssInfo->fgIsQBSS = prStaRec->fgIsQoS;
 
 	/* 3 <4> Update BSS_INFO_T from BSS_DESC_T */
+	memset(&rParamSsid, 0, sizeof(PARAM_SSID_T));
 	if (prAisBssInfo->ucSSIDLen) {
 		rParamSsid.u4SsidLen = prAisBssInfo->ucSSIDLen;
 		COPY_SSID(rParamSsid.aucSsid, rParamSsid.u4SsidLen,
