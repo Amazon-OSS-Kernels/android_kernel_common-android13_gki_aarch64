@@ -13,20 +13,20 @@
 #include <string.h>
 #endif
 #include "MsCommon.h"
-#include "MsVersion.h"
-#include "MsOS.h"
+//#include "MsVersion.h"
+//#include "MsOS.h"
 #include "utopia.h"
-#include "utopia_dapi.h"
+//#include "utopia_dapi.h"
 
 #include "drvGE.h"
 #include "halGE.h"
 #include "drvGE_private.h"
-#include "regCHIP.h"
-#include "halCHIP.h"
+//#include "regCHIP.h"
+//#include "halCHIP.h"
 #include "regGE.h"
-#include "drvSEM.h"
+//#include "drvSEM.h"
 #include "osalGE.h"
-#include "drvMMIO.h"
+//#include "drvMMIO.h"
 #if (GE_USE_HW_SEM && defined(MSOS_TYPE_OPTEE))
 #include "drvSEAL.h"
 #endif
@@ -351,7 +351,7 @@ MS_U16 GE_GetHWSemaphoreID=0;
 #endif //------------------------------------------------------------------------------------------
 
 #if GE_DEBUG_ENABLE
-#define GE_DBG(_fmt, _args...)      MS_DEBUG_MSG(GE_D_DBUG(_fmt, ##_args))
+#define GE_DBG(_fmt, _args...)      GE_D_DBUG(_fmt, ##_args)
 #else
 #define GE_DBG(_fmt, _args...)      { }
 #endif
@@ -393,7 +393,7 @@ MS_U16 GE_GetHWSemaphoreID=0;
 //  Local Variables
 //-------------------------------------------------------------------------------------------------
 static MSIF_Version _drv_ge_version = {
-    .DDI = { GE_DRV_VERSION },
+//    .DDI = { GE_DRV_VERSION },
 };
 static MS_U32 dbg_level = 0;
 MS_BOOL bDither = FALSE;
@@ -3543,7 +3543,11 @@ GE_Result MDrv_GE_GetInfo(GE_Context *pGECtx, GE_DbgInfo* dbg)
 #if GE_LOCK_SUPPORT
     semid = 0;
 #else
+#if GE_USE_HW_SEM
     MDrv_SEM_Get_ResourceID(GESEMID, &semid );
+#else
+    semid = 0;
+#endif
 #endif
     dbg->semstaus = semid;
     GE_RETURN(pGECtx,E_GE_OK);
@@ -4223,7 +4227,7 @@ MS_U32 MDrv_GESTR_SetPalette(MS_U32 *GEPalette)
 
 #endif
 
-GE_Result MDrv_GE_SetPowerState(GE_Context *pGECtx, EN_POWER_MODE u16PowerState, void* pModule)
+GE_Result MDrv_GE_SetPowerState(GE_Context *pGECtx, EN_GFX_POWER_MODE u16PowerState, void* pModule)
 {
     GE_Config   cfg;
     GE_CTX_LOCAL *pGECtxLocal = (GE_CTX_LOCAL*)pGECtx;
@@ -4234,7 +4238,7 @@ GE_Result MDrv_GE_SetPowerState(GE_Context *pGECtx, EN_POWER_MODE u16PowerState,
     memset(&cfg, 0 , sizeof(GE_Config));
     switch(u16PowerState)
     {
-        case E_POWER_SUSPEND:
+        case E_GFX_POWER_SUSPEND:
 #ifdef GE_VQADDR_LOCK_PATCH
              pGECtxLocal->u16RegCfg = GE_ReadReg(&pGECtxLocal->halLocalCtx, REG_GE_CFG);
              pGECtxLocal->u16VcmdqAddr_L = GE_ReadReg(&pGECtxLocal->halLocalCtx, REG_GE_VCMDQ_BASE_L);
@@ -4244,7 +4248,7 @@ GE_Result MDrv_GE_SetPowerState(GE_Context *pGECtx, EN_POWER_MODE u16PowerState,
              pGECtxLocal->u16VcmdqSize = GE_ReadReg(&pGECtxLocal->halLocalCtx, REG_GE_VCMDQ_SIZE);
 #endif
              break;
-        case E_POWER_RESUME:
+        case E_GFX_POWER_RESUME:
 #ifdef GE_VQADDR_LOCK_PATCH
             GE_WriteReg(&pGECtxLocal->halLocalCtx, REG_GE_CFG, pGECtxLocal->u16RegCfg);
             for (i=0; i<GE_VQADDR_ENHANCE_LOCK_TIMES; i++)
@@ -4269,7 +4273,7 @@ GE_Result MDrv_GE_SetPowerState(GE_Context *pGECtx, EN_POWER_MODE u16PowerState,
      return E_GE_OK;
 }
 
-GE_Result MDrv_GE_STR_SetPowerState(EN_POWER_MODE u16PowerState, void* pModule)
+GE_Result MDrv_GE_STR_SetPowerState(EN_GFX_POWER_MODE u16PowerState, void* pModule)
 {
 #if defined(MSOS_TYPE_LINUX_KERNEL)
     MS_U8 i=0UL;
@@ -4286,7 +4290,7 @@ GE_Result MDrv_GE_STR_SetPowerState(EN_POWER_MODE u16PowerState, void* pModule)
 
     switch(u16PowerState)
     {
-        case E_POWER_SUSPEND:
+        case E_GFX_POWER_SUSPEND:
         {
             //wait idle
             MDrv_GESTR_WaitIdle();
@@ -4314,7 +4318,7 @@ GE_Result MDrv_GE_STR_SetPowerState(EN_POWER_MODE u16PowerState, void* pModule)
 #endif
         }
             break;
-        case E_POWER_RESUME:
+        case E_GFX_POWER_RESUME:
         {
 #if defined(CONFIG_SUPPORT_MULTI_GATE)
             MHal_GE_SetGClk(&g_halGECtxLocal, TRUE);

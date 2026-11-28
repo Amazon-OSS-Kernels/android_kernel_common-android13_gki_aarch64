@@ -224,9 +224,9 @@
 extern "C"
 {
 #endif
-#include "UFO.h"
+//#include "UFO.h"
 #include "MsCommon.h"
-#include "MsDevice.h"
+//#include "MsDevice.h"
 #include "apiGOP_v2.h"
 //-------------------------------------------------------------------------------------------------
 //  Macro and Define
@@ -237,6 +237,7 @@ extern "C"
 #define MSIF_GOP_BUILDNUM                   {'0','2'}            //Build Number
 #define MSIF_GOP_CHANGELIST                 {'0','0','5','2','4','9','1','6'} //P4 ChangeList Number
 
+#if 0
 #define GOP_API_VERSION                   /* Character String for DRV/API version             */  \
     MSIF_TAG,                             /* 'MSIF'                                           */  \
     MSIF_CLASS,                           /* '00'                                             */  \
@@ -249,6 +250,7 @@ extern "C"
     MSIF_GOP_BUILDNUM,                    /* 00 ~ 99                                          */  \
     MSIF_GOP_CHANGELIST,                  /* CL#                                              */  \
     MSIF_OS
+#endif
 
 #define ST_GOP_PALETTE_SHARESRAM_INFO_VERSION    (1)
 #define ST_GOP_AUTO_DETECT_BUF_INFO_VERSION    (1)
@@ -1084,6 +1086,14 @@ typedef struct DLL_PACKED
     ST_GOP_CSC_PARAM *pstCSCParam;
     ST_GOP_CSC_TABLE *pstCSCTable;
 }ST_GOP_CSC_TUNING_INFO;
+
+typedef enum
+{
+    E_GOP_POWER_SUSPEND     = 1,
+    E_GOP_POWER_RESUME      = 2,
+    E_GOP_POWER_MECHANICAL  = 3,
+    E_GOP_POWER_SOFT_OFF    = 4,
+} EN_GOP_POWER_MODE;
 //-----------------------------------------------------------------------------
 //  Functions
 //-----------------------------------------------------------------------------
@@ -1234,7 +1244,7 @@ DLL_PUBLIC SYMBOL_WEAK E_GOP_API_Result MApi_GOP_GWIN_ResetPool(void);
 /// @param enPowerState\b IN power status
 /// @return GOP_API_SUCCESS - Success
 //-------------------------------------------------------------------------------------------------
-DLL_PUBLIC E_GOP_API_Result MApi_GOP_SetPowerState(EN_POWER_MODE enPowerState);
+DLL_PUBLIC E_GOP_API_Result MApi_GOP_SetPowerState(EN_GOP_POWER_MODE enPowerState);
 //-----------------
 // GOP_OPTION
 //-----------------

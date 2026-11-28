@@ -194,14 +194,14 @@ int chk_cmd_lockdown(const char* command)
 const unsigned char *amzn_get_unlock_key(unsigned int *key_len)
 {
 	static const unsigned char unlock_key[] =
-#if (defined(SBOOT_abc123_BOARD)||defined(SBOOT_abc123_BOARD)||defined(SBOOT_abc123_BOARD))
+#if (defined(SBOOT_abc123_BOARD)||defined(SBOOT_GOLDFINCH_BOARD)||defined(SBOOT_LASSEN_BOARD))
 	{ MT9025_3P_UNLOCK_PUBKEY };
 #elif (defined(SBOOT_FLORIDA_BOARD))
 	{FLORIDA_UNLOCK_PUBKEY};
-#elif (defined(SBOOT_abc123EU_BOARD))
-	{abc123EU_UNLOCK_PUBKEY};
+#elif (defined(SBOOT_GINZAEU_BOARD))
+	{GINZAEU_UNLOCK_PUBKEY};
 #else
-	{abc123_UNLOCK_PUBKEY};
+	{GINZA_UNLOCK_PUBKEY};
 #endif
 
 	const int unlock_key_size = sizeof(unlock_key);
@@ -470,38 +470,48 @@ int amzn_yk_get_pub_key_list(const amzn_yk_pub_key_t **key_list)
 {
 	// keys must end with {NULL, NULL, 0}
 	static const amzn_yk_pub_key_t keys[] = {
-#if defined(UFBL_PROJ_abc123)
-		{YUBIKEY_PUB_KEY_TAG_abc123_GM, g_yubikey_unlock_public_key_abc123_gm,
-				sizeof(g_yubikey_unlock_public_key_abc123_gm)},
-		{YUBIKEY_PUB_KEY_TAG_abc123_DT, g_yubikey_unlock_public_key_abc123_dt,
-				sizeof(g_yubikey_unlock_public_key_abc123_dt)},
-		{YUBIKEY_PUB_KEY_TAG_abc123_OH, g_yubikey_unlock_public_key_abc123_oh,
-				sizeof(g_yubikey_unlock_public_key_abc123_oh)},
-		{YUBIKEY_PUB_KEY_TAG_abc123_GA, g_yubikey_unlock_public_key_abc123_ga,
-				sizeof(g_yubikey_unlock_public_key_abc123_ga)},
-		{YUBIKEY_PUB_KEY_TAG_abc123_HH, g_yubikey_unlock_public_key_abc123_hh,
-				sizeof(g_yubikey_unlock_public_key_abc123_hh)},
-		{YUBIKEY_PUB_KEY_TAG_abc123_HB_H, g_yubikey_unlock_public_key_abc123_hb_h,
-				sizeof(g_yubikey_unlock_public_key_abc123_hb_h)},
-		{YUBIKEY_PUB_KEY_TAG_abc123_HB_B, g_yubikey_unlock_public_key_abc123_hb_b,
-				sizeof(g_yubikey_unlock_public_key_abc123_hb_b)},
-		{YUBIKEY_PUB_KEY_TAG_abc123_HB_T, g_yubikey_unlock_public_key_abc123_hb_t,
-				sizeof(g_yubikey_unlock_public_key_abc123_hb_t)},
-		{YUBIKEY_PUB_KEY_TAG_abc123_HB_M, g_yubikey_unlock_public_key_abc123_hb_m,
-				sizeof(g_yubikey_unlock_public_key_abc123_hb_m)},
-#elif defined(UFBL_PROJ_abc123EU)
-		{YUBIKEY_PUB_KEY_TAG_abc123EU_GM, g_yubikey_unlock_public_key_abc123eu_gm,
-				sizeof(g_yubikey_unlock_public_key_abc123eu_gm)},
-		{YUBIKEY_PUB_KEY_TAG_abc123EU_SP, g_yubikey_unlock_public_key_abc123eu_sp,
-				sizeof(g_yubikey_unlock_public_key_abc123eu_sp)},
-		{YUBIKEY_PUB_KEY_TAG_abc123EU_MT, g_yubikey_unlock_public_key_abc123eu_mt,
-				sizeof(g_yubikey_unlock_public_key_abc123eu_mt)},
-		{YUBIKEY_PUB_KEY_TAG_abc123EU_NM, g_yubikey_unlock_public_key_abc123eu_nm,
-				sizeof(g_yubikey_unlock_public_key_abc123eu_nm)},
-		{YUBIKEY_PUB_KEY_TAG_abc123EU_BM, g_yubikey_unlock_public_key_abc123eu_bm,
-				sizeof(g_yubikey_unlock_public_key_abc123eu_bm)},
-		{YUBIKEY_PUB_KEY_TAG_abc123EU_SV, g_yubikey_unlock_public_key_abc123eu_sv,
-				sizeof(g_yubikey_unlock_public_key_abc123eu_sv)},
+#if defined(UFBL_PROJ_GINZA)
+		{YUBIKEY_PUB_KEY_TAG_GINZA_GM, g_yubikey_unlock_public_key_ginza_gm,
+				sizeof(g_yubikey_unlock_public_key_ginza_gm)},
+		{YUBIKEY_PUB_KEY_TAG_GINZA_DT, g_yubikey_unlock_public_key_ginza_dt,
+				sizeof(g_yubikey_unlock_public_key_ginza_dt)},
+		{YUBIKEY_PUB_KEY_TAG_GINZA_OH, g_yubikey_unlock_public_key_ginza_oh,
+				sizeof(g_yubikey_unlock_public_key_ginza_oh)},
+		{YUBIKEY_PUB_KEY_TAG_GINZA_GA, g_yubikey_unlock_public_key_ginza_ga,
+				sizeof(g_yubikey_unlock_public_key_ginza_ga)},
+		{YUBIKEY_PUB_KEY_TAG_GINZA_HH, g_yubikey_unlock_public_key_ginza_hh,
+				sizeof(g_yubikey_unlock_public_key_ginza_hh)},
+		{YUBIKEY_PUB_KEY_TAG_GINZA_PS, g_yubikey_unlock_public_key_ginza_ps,
+				sizeof(g_yubikey_unlock_public_key_ginza_ps)},
+		{YUBIKEY_PUB_KEY_TAG_GINZA_HB_H, g_yubikey_unlock_public_key_ginza_hb_h,
+				sizeof(g_yubikey_unlock_public_key_ginza_hb_h)},
+		{YUBIKEY_PUB_KEY_TAG_GINZA_HB_B, g_yubikey_unlock_public_key_ginza_hb_b,
+				sizeof(g_yubikey_unlock_public_key_ginza_hb_b)},
+		{YUBIKEY_PUB_KEY_TAG_GINZA_HB_T, g_yubikey_unlock_public_key_ginza_hb_t,
+				sizeof(g_yubikey_unlock_public_key_ginza_hb_t)},
+		{YUBIKEY_PUB_KEY_TAG_GINZA_HB_M, g_yubikey_unlock_public_key_ginza_hb_m,
+				sizeof(g_yubikey_unlock_public_key_ginza_hb_m)},
+#elif defined(UFBL_PROJ_GINZAEU)
+		{YUBIKEY_PUB_KEY_TAG_GINZAEU_GM, g_yubikey_unlock_public_key_ginzaeu_gm,
+				sizeof(g_yubikey_unlock_public_key_ginzaeu_gm)},
+		{YUBIKEY_PUB_KEY_TAG_GINZAEU_SP, g_yubikey_unlock_public_key_ginzaeu_sp,
+				sizeof(g_yubikey_unlock_public_key_ginzaeu_sp)},
+		{YUBIKEY_PUB_KEY_TAG_GINZAEU_MT, g_yubikey_unlock_public_key_ginzaeu_mt,
+				sizeof(g_yubikey_unlock_public_key_ginzaeu_mt)},
+		{YUBIKEY_PUB_KEY_TAG_GINZAEU_NM, g_yubikey_unlock_public_key_ginzaeu_nm,
+				sizeof(g_yubikey_unlock_public_key_ginzaeu_nm)},
+		{YUBIKEY_PUB_KEY_TAG_GINZAEU_BM, g_yubikey_unlock_public_key_ginzaeu_bm,
+				sizeof(g_yubikey_unlock_public_key_ginzaeu_bm)},
+		{YUBIKEY_PUB_KEY_TAG_GINZAEU_SV, g_yubikey_unlock_public_key_ginzaeu_sv,
+				sizeof(g_yubikey_unlock_public_key_ginzaeu_sv)},
+		{YUBIKEY_PUB_KEY_TAG_GINZAEU_VE, g_yubikey_unlock_public_key_ginzaeu_ve,
+				sizeof(g_yubikey_unlock_public_key_ginzaeu_ve)},
+		{YUBIKEY_PUB_KEY_TAG_GINZAEU_PS, g_yubikey_unlock_public_key_ginzaeu_ps,
+				sizeof(g_yubikey_unlock_public_key_ginzaeu_ps)},
+		{YUBIKEY_PUB_KEY_TAG_GINZAEUF_GE, g_yubikey_unlock_public_key_ginzaeuf_ge,
+				sizeof(g_yubikey_unlock_public_key_ginzaeuf_ge)},
+		{YUBIKEY_PUB_KEY_TAG_GINZAEUF_SL, g_yubikey_unlock_public_key_ginzaeuf_sl,
+				sizeof(g_yubikey_unlock_public_key_ginzaeuf_sl)},
 #elif defined(UFBL_PROJ_FLORIDA)
 		{YUBIKEY_PUB_KEY_TAG_FLORIDA_FF, g_yubikey_unlock_public_key_florida_ff,
 				sizeof(g_yubikey_unlock_public_key_florida_ff)},

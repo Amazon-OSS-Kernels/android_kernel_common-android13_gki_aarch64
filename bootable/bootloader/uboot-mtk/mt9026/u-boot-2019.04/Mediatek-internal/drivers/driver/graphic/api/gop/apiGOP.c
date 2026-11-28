@@ -8,7 +8,7 @@
 #if !defined(MSOS_TYPE_LINUX_KERNEL)
 #include <stdio.h>
 #include <string.h>
-#include <pthread.h>
+//#include <pthread.h>
 #else
 #include <linux/string.h>
 #include <linux/slab.h>
@@ -18,16 +18,16 @@
 #include "utopia.h"
 #include "MsTypes.h"
 #include "MsCommon.h"
-#include "MsVersion.h"
+//#include "MsVersion.h"
 #include "apiGOP.h"
 #include "apiGOP_priv.h"
 #include "util_symbol.h"
 #include "drvGOP.h"
-#include "MsOS.h"
+//#include "MsOS.h"
 
-#include "drvXC_IOPort.h"
-#include "apiXC.h"
-#include "apiXC_v2.h"
+//#include "drvXC_IOPort.h"
+//#include "apiXC.h"
+//#include "apiXC_v2.h"
 
 //-------------------------------------------------------------------------------------------------
 //  Local Compiler Options
@@ -67,7 +67,7 @@
 #endif
 
 //=============================================================
-#include "ULog.h"
+//#include "ULog.h"
 #include <debug_impl.h>
 MS_U32 u32GOPDbgLevel_api = 0;
 
@@ -177,7 +177,7 @@ MS_U32 u32GOPDbgLevel_api = 0;
 //GOP Lib Version Control
 static MSIF_Version _api_gop_version =
 {
-    .DDI = { GOP_API_VERSION },
+//    .DDI = { GOP_API_VERSION },
 };
 #endif
 
@@ -3080,7 +3080,7 @@ MS_U16 MApi_GOP_GWIN_Get32FBFmt(MS_U32 u32fbId)
 
     if (!MApi_GOP_GWIN_Is32FBExist(u32fbId))
     {
-        MS_DEBUG_MSG( GOP_ERR("MApi_GOP_GWIN_Get32FBFmt: u32fbId=%d is not in existence\n",u32fbId));
+        GOP_ERR("MApi_GOP_GWIN_Get32FBFmt: u32fbId=%d is not in existence\n", u32fbId);
         GOP_RETURN(GWIN_NO_AVAILABLE);
     }
     else
@@ -6523,7 +6523,7 @@ E_GOP_API_Result MApi_GOP_IsRegUpdated(MS_U8 u8GopType)
 /// set GOP power state
 /// @param enPowerState\b IN power status
 /******************************************************************************/
-E_GOP_API_Result MApi_GOP_SetPowerState(EN_POWER_MODE enPowerState)
+E_GOP_API_Result MApi_GOP_SetPowerState(EN_GOP_POWER_MODE enPowerState)
 {
 
     CheckGOPInstanceOpen();

@@ -54,6 +54,26 @@ config AMZ_ODMTVCONFIG_DTBO_OVERLAY
 	help
 	  Enabling this option will overlay dtbo from odmtvconfig partition
 
+config AMZN_FEATURE_QHB_BOOT
+    bool "Enable AMZ qhb mode"
+    default n
+    help
+      Enabling this option to open quiescent mode
+
+config SUPPORT_PL_MODE
+    bool "Support for Production-line mode feature"
+    default n
+    help
+      This enables support for Changing output interface type
+      Enabling this option will enable PL mode feature(Tconless -> Vby).
+
+config PNL_O2_PL_MODE
+    bool "Support for Production-line mode feature in O2"
+    default n
+    help
+      This enables support for Changing output interface type in O2
+      Enabling this option will enable PL mode feature(Tconless -> Vby).
+
 endmenu
 
     choice

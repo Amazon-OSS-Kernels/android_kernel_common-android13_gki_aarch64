@@ -27,29 +27,7 @@ int do_panel_pre_init(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[])
 
     UBOOT_TRACE("IN\n");
 
-#ifdef CONFIG_MTK_PANEL
     mtk_panel_init_device();
-#else
-    if (argc < 2)
-    {
-        ret = mtk_panel_init();
-    }
-    else
-    {
-        if(strncmp(argv[1], "-d", 2) == 0)
-        {
-            ret = mtk_panel_init();
-        }
-        else if (strncmp(argv[1], "-s", 2) == 0)
-        {
-            ;
-        }
-        else
-        {
-           cmd_usage(cmdtp);
-        }
-    }
-#endif
 
     UBOOT_TRACE("OK\n");
     return ret;
@@ -69,7 +47,6 @@ int do_panel_init(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[])
 
     UBOOT_TRACE("IN\n");
 
-#ifdef CONFIG_MTK_PANEL
     mtk_panel_init_device();
 
     if (mtk_is_panel_ready())
@@ -77,28 +54,6 @@ int do_panel_init(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[])
         UBOOT_DEBUG("do_panel_output_enable : enable\n");
         mtk_panel_enable(true);
     }
-#else
-    if (argc < 2)
-    {
-        ret = mtk_panel_init();
-    }
-    else
-    {
-        if(strncmp(argv[1], "-d", 2) == 0)
-        {
-            ret = mtk_panel_init();
-        }
-        else if (strncmp(argv[1], "-s", 2) == 0)
-        {
-            ;
-        }
-        else
-        {
-           cmd_usage(cmdtp);
-           return ret;
-        }
-    }
-#endif
 
     if(mtk_is_panel_ready())
     {

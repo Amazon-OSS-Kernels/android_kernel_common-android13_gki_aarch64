@@ -6,23 +6,24 @@
 //-------------------------------------------------------------------------------------------------
 //  Include Files
 //-------------------------------------------------------------------------------------------------
+#include <common.h>
 #include "MsCommon.h"
 #ifndef MSOS_TYPE_LINUX_KERNEL
 #include <string.h>
 #endif
 #include <vsprintf.h>
 #include "utopia.h"
-#include "utopia_dapi.h"
+//#include "utopia_dapi.h"
 #include "MsTypes.h"
 #include "drvGOP.h"
 #include "halGOP.h"
 #include "regGOP.h"
-#include "drvMMIO.h"
-#include "MsOS.h"
+//#include "drvMMIO.h"
+//#include "MsOS.h"
 #include "drvGFLIP.h"
-#include "halCHIP.h"
+//#include "halCHIP.h"
 #include "drvGOP_priv.h"
-#include "apiXC.h"
+//#include "apiXC.h"
 #include <dts_parser.h>
 
 #if defined(MSOS_TYPE_LINUX_KERNEL)
@@ -71,7 +72,7 @@ GFLIP_REGS_SAVE_AREA gstGOP_STRPrivate;
 
 //=============================================================
 // Debug Log
-#include "ULog.h"
+//#include "ULog.h"
 #include <debug_impl.h>
 MS_U32 u32GOPDbgLevel_drv;
 
@@ -272,6 +273,8 @@ MS_U32 u32GOPDbgLevel_drv;
 #define FRAMEPACKING_720P_GAP (30)
 
 #define GOP_ASSERT(x) {printf("\33[0;36m   error in %s:%d    \33[m \n",__FUNCTION__,__LINE__);}
+
+#define _phy_to_miu_offset(MiuSel, Offset, PhysAddr) {MiuSel = 0; Offset = PhysAddr;}
 
 //-------------------------------------------------------------------------------------------------
 //  Local Structures
@@ -972,7 +975,7 @@ void GOP_GWIN_TriggerRegWriteIn(GOP_CTX_DRV_LOCAL*pGOPDrvLocalCtx, E_GOP_TYPE u8
 				u16GopAck = HAL_GOP_GetGOPACK(&pGOPDrvLocalCtx->halCtxLocal,u8GopType);
 				if (0 != u32DelayTimems) {
 					#if GOP_VSYNC_WAIT_BYSLEEP
-					MsOS_DelayTask(u32DelayTimems); //delay 1 ms
+                    mdelay(u32DelayTimems); //delay 1 ms
 					#else
 					MsOS_YieldTask();
 					#endif
@@ -3198,7 +3201,7 @@ void MDrv_GOP_GWIN_UpdateRegWithMaskSync(MS_GOP_CTX_LOCAL*pGOPCtx, MS_U16 u16Gop
 				goptimeout++;
 				u16GopAck = HAL_GOP_GetGOPACK(&pGOPDrvLocalCtx->halCtxLocal,u16GopIdx);
 				if (0 != u32DelayTimems)
-					MsOS_DelayTask(u32DelayTimems); //delay 1 ms
+                    mdelay(u32DelayTimems); //delay 1 ms
 			} while ((!u16GopAck) && (goptimeout <= u32TimeoutCnt));
 
 

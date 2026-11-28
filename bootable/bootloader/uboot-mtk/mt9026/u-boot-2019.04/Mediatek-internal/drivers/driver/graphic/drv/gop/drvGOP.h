@@ -22,6 +22,7 @@ extern "C"
 #define getpid() pInstance
 #else
 #define getpid() 0UL
+#define MsOS_GetOSThreadID(args...) (-1)
 #endif
 
 #include "apiGOP.h"

@@ -5,7 +5,6 @@
 #include <idme.h>
 
 #include <MsTypes.h>
-#include <MsDebug.h>
 #include <fat.h>
 #include <string.h>
 #include <amzn_tv_common.h>
@@ -78,8 +77,11 @@ sbvc_result sboot_version_check(char *sboot_buf, int sboot_len, int partition_nu
 #if defined(SBOOT_abc123_BOARD)
 	const char *device_name = "abc123";
 	const unsigned short version_bump = 0;
-#elif defined(SBOOT_abc123_BOARD)
-	const char *device_name = "abc123";
+#elif defined(SBOOT_GOLDFINCH_BOARD)
+	const char *device_name = "GOLDFINCH";
+	const unsigned short version_bump = 0;
+#elif defined(SBOOT_LASSEN_BOARD)
+	const char *device_name = "LASSEN";
 	const unsigned short version_bump = 0;
 #elif defined(SBOOT_abc123_BOARD)
 	const char *device_name = "abc123";
@@ -90,25 +92,22 @@ sbvc_result sboot_version_check(char *sboot_buf, int sboot_len, int partition_nu
 #elif defined(SBOOT_abc123_BOARD)
 	const char *device_name = "abc123";
 	const unsigned short version_bump = 0;
-#elif defined(SBOOT_abc123_BOARD)
-	const char *device_name = "abc123";
+#elif defined(SBOOT_GROVE_BOARD)
+	const char *device_name = "GROVE";
 	const unsigned short version_bump = 0;
-#elif defined(SBOOT_abc123_BOARD)
-	const char *device_name = "abc123";
-	const unsigned short version_bump = 0;
-#elif defined(SBOOT_abc123EU_BOARD)
+#elif defined(SBOOT_GROVEEU_BOARD)
 	const char *device_name = "GREU";
 	const unsigned short version_bump = 0;
-#elif defined(SBOOT_abc123_BOARD)
-	const char *device_name = "abc123";
+#elif defined(SBOOT_GINZA_BOARD)
+	const char *device_name = "GINZA";
 	const unsigned short version_bump = 0x108;
 #elif defined(SBOOT_FLORIDA_BOARD)
 	const char *device_name = "FLORIDA";
 	const unsigned short version_bump = 0x109;
-#elif defined(SBOOT_abc123EU_BOARD)
+#elif defined(SBOOT_GINZAEU_BOARD)
 	const char *device_name = "GIEU";
 	const unsigned short version_bump = 0x10B;
-#elif defined(SBOOT_abc123LITE_BOARD)
+#elif defined(SBOOT_GINZALITE_BOARD)
 	const char *device_name = "GILT";
 	const unsigned short version_bump = 0x10C;
 #else

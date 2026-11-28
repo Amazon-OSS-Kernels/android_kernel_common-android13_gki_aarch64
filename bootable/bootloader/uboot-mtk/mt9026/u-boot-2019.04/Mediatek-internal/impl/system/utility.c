@@ -5,7 +5,7 @@
 
 #include <common.h>
 #include <fs.h>
-#include <drvSYS.h>
+//#include <drvSYS.h>
 #include <environment.h>
 #include <boot_impl.h>
 #include <system_impl.h>
@@ -584,9 +584,9 @@ int is_qhb_boot_mode(void)
         UBOOT_ERROR("EEPDTV_GetCfg fail.\n");
         return i4Ret;
     }
-    fgStateOn = rDtvCfg.u1Flags & DTVCFG_FLAG_SYSTEM_STATE_ON ? TRUE : FALSE;
+    fgStateOn = rDtvCfg.u1Flags & DTVCFG_FLAG_SYSTEM_STATE_ON ? true : false;
     UBOOT_DEBUG("flag:%d  fgStateOn:%d  bootreason:%d ->AC:%d\n",flag,fgStateOn,pm_get_boot_reason(),PM_BR_AC);
-    if((flag == FORCE_QHB_MODE_Linux_Control) || (flag == NORMAL_QHB_MODE_Linux_Control && fgStateOn == FALSE && pm_get_boot_reason()==PM_BR_AC))
+    if((flag == FORCE_QHB_MODE_Linux_Control) || (flag == NORMAL_QHB_MODE_Linux_Control && fgStateOn == false && pm_get_boot_reason()==PM_BR_AC))
     {
         UBOOT_INFO("[QHB] Prepare to enter the QHB. -> qhb_mode:%d\n",flag);
         rDtvCfg.u1Flags4 |= (unsigned char)DTVCFG_FLAG4_QUIET_HOT_BOOT;
@@ -632,7 +632,7 @@ int pm_check_back_ground_active(void)
 #if defined(CONFIG_ENABLE_QHB)
     if (is_qhb_boot_mode() != 0)
 #else
-    if (is_qhb_boot_mode() == TRUE)
+    if (is_qhb_boot_mode() == 1)
 #endif
     {
         printf("Active Standby Mode TRUE: QHB disable backlight  =====\n");
@@ -1469,7 +1469,7 @@ int is_update_rollback_index_needed(bool* b_update_rollback_index_needed)
 #if (CONFIG_AB_SIDELOAD == 1)
     *b_update_rollback_index_needed = is_delay_ab_version_update_disabled();
 #else
-    *b_update_rollback_index_needed = TRUE;
+    *b_update_rollback_index_needed = true;
 #endif
 
 #if (CONFIG_ROLLBACK_INDEX_IN_RPMB == 1)
@@ -1479,7 +1479,7 @@ int is_update_rollback_index_needed(bool* b_update_rollback_index_needed)
     {
         if (!rpmb_enabling_bit){
 #if (CONFIG_ROLLBACK_INDEX_IN_EFUSE == 1)
-            if (*b_update_rollback_index_needed == TRUE)
+            if (*b_update_rollback_index_needed == true)
             {
                //for CONFIG_ROLLBACK_INDEX_IN_EFUSE, it programs all versions to RPMB regarding rollback enabling bit.
                unsigned int enabling_bit = 1; //rollback feature is enabled by default
@@ -1487,16 +1487,16 @@ int is_update_rollback_index_needed(bool* b_update_rollback_index_needed)
                 if (ret == AVB_IO_RESULT_OK)
                 {
                     //it overrides the flag when efuse enabling bit is unset
-                   *b_update_rollback_index_needed = (enabling_bit ? TRUE:FALSE);
+                   *b_update_rollback_index_needed = (enabling_bit ? true:false);
                 }
             }
 #else
-            *b_update_rollback_index_needed = FALSE;
+            *b_update_rollback_index_needed = false;
 #endif
         }
     }
 #elif (CONFIG_ROLLBACK_INDEX_IN_EFUSE == 1)
-    if (*b_update_rollback_index_needed == TRUE)
+    if (*b_update_rollback_index_needed == true)
     {
         //for CONFIG_ROLLBACK_INDEX_IN_EFUSE, it programs all versions to RPMB regarding rollback enabling bit.
         unsigned int enabling_bit = 1; //rollback feature is enabled by default
@@ -1504,7 +1504,7 @@ int is_update_rollback_index_needed(bool* b_update_rollback_index_needed)
         if (ret == AVB_IO_RESULT_OK)
         {
             //it overrides the flag when efuse enabling bit is unset
-            *b_update_rollback_index_needed = (enabling_bit ? TRUE:FALSE);
+            *b_update_rollback_index_needed = (enabling_bit ? true:false);
         }
     }
 #endif

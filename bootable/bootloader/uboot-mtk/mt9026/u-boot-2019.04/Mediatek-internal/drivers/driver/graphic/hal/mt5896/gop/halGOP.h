@@ -83,7 +83,7 @@
 #define HAL_GOP_BankOffset(pGOPHalLocal)        ((pGOPHalLocal)->bank_offset)
 
 #ifndef GOP_MIU0_LENGTH
-#define GOP_MIU0_LENGTH                         HAL_MIU1_BASE
+#define GOP_MIU0_LENGTH                         0xFFFFFFFFFFFFFFFFUL
 #endif
 
 #define GOP_PD_T3D                          (0x0UL)

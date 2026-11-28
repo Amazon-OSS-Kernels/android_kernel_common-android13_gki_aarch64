@@ -10,6 +10,9 @@
 #include <iniutility.h>
 #include <debug_impl.h>
 #include <standby_mode.h>
+#ifdef CONFIG_DATA_SEPARATION
+#include <mtk_dataindex.h>
+#endif
 #if defined(CONFIG_MTK_PM)
 #include <mtk-pm.h>
 #endif
@@ -871,3 +874,187 @@ EXIT:
 
     return ret;
 }
+
+#ifdef CONFIG_SUPPORT_PL_MODE
+#define PLMODE_SECTION  "panel"
+#define PLMODE_KEK      "PLmodePathName"
+#endif
+
+#ifdef CONFIG_SUPPORT_PL_MODE
+int get_PLmode_info(struct panel_plmode_info *pl_info)
+{
+    int ret = -1;
+#ifdef CONFIG_DATA_SEPARATION
+    const char *relpath = NULL;
+    char partition[STRING_BUFFER_SIZE] = {0};
+    char filepath[FILE_PATH_SIZE] = {0};
+    loff_t size;
+    unsigned char *file_buf;
+    iniparser_handle_t ini_handle = NULL;
+    struct section *section_entry;
+    char *section_name = "PLmode";
+    char *PLmode_type = "PLmode_type";
+    char *PLmode_gpio_num = "PLmode_gpio_num";
+    char *PLmode_gpio_status = "PLmode_gpio_status";
+    char *PLmode_file_name = "PLmode_file_name";
+    char *PLmode_document_content = "PLmode_document_content";
+    char *PLmode_panel = "PLmode_panel";
+    char *PLmode_ctrl_gpio_en = "PLmode_ctrl_gpio_en";
+    char *PLmode_ctrl_gpio_num = "PLmode_ctrl_gpio_num";
+    char *PLmode_ctrl_gpio_high_low = "PLmode_ctrl_gpio_high_low";
+
+    ret = dataindex_get_key(filepath, FILE_PATH_SIZE, PLMODE_SECTION, PLMODE_KEK, NULL);
+    if (ret != 0)
+    {
+        UBOOT_ERROR("get filepath failure base on %s:%s\n", PLMODE_SECTION, PLMODE_KEK);
+        goto EXIT;
+    }
+    else
+    {
+        UBOOT_DEBUG("success get PLmode_ini file path: %s\n", filepath);
+    }
+
+    ret = dataindex_resolve_path(partition, STRING_BUFFER_SIZE, &relpath, filepath);
+    if (ret != 0)
+    {
+        UBOOT_ERROR("[DATA_SEPARATION] get partition, relpath failure base on filepath:%s.\n", filepath);
+        goto EXIT;
+    }
+    else
+    {
+        UBOOT_DEBUG("success get PLmode_ini file partition[%s], relpath[%s]\n", partition, relpath);
+    }
+
+    file_buf = read_storage_file_to_memory(partition, (char *)relpath, &size);
+    if (file_buf == NULL)
+    {
+        UBOOT_ERROR("Error: %s/%s parse error occur\n", partition, relpath);
+        ret = -1;
+        goto EXIT;
+    }
+
+    ret = iniparser_create(file_buf, size, &ini_handle);
+    free(file_buf);
+    if (ret < 0)
+    {
+        UBOOT_ERROR("Parser ini [%s] failure\n", relpath);
+        goto EXIT;
+    }
+
+    ret = iniparser_get_section(ini_handle, section_name, &section_entry);
+    if (ret < 0)
+    {
+        UBOOT_ERROR("Get ini section[%s] failure\n", section_name);
+        goto EXIT;
+    }
+
+    ret = iniparser_getint(section_entry, PLmode_type, 0, &pl_info->pl_mode_type);
+    if (ret < 0)
+    {
+        UBOOT_ERROR("Get ini [%s] failure\n", PLmode_type);
+        goto EXIT;
+    }
+    else
+    {
+        UBOOT_DEBUG("success get [%s] = %d\n", PLmode_type, pl_info->pl_mode_type);
+    }
+
+    ret = iniparser_getint(section_entry, PLmode_gpio_num, 0, &pl_info->pl_mode_gpio_num);
+    if (ret < 0)
+    {
+        UBOOT_ERROR("Get ini [%s] failure\n", PLmode_gpio_num);
+        goto EXIT;
+    }
+    else
+    {
+        UBOOT_DEBUG("success get [%s] = %d\n", PLmode_gpio_num, pl_info->pl_mode_gpio_num);
+    }
+
+    ret = iniparser_getint(section_entry, PLmode_gpio_status, 0, &pl_info->pl_mode_gpio_status);
+    if (ret < 0)
+    {
+        UBOOT_ERROR("Get ini [%s] failure\n", PLmode_gpio_status);
+        goto EXIT;
+    }
+    else
+    {
+        UBOOT_DEBUG("success get [%s] = %d\n", PLmode_gpio_status, pl_info->pl_mode_gpio_status);
+    }
+
+    ret = iniparser_getstring(section_entry, PLmode_file_name, "", pl_info->pl_mode_file_name, INI_INFO_SIZE);
+    if (ret < 0)
+    {
+        UBOOT_ERROR("Get ini [%s] failure\n", PLmode_file_name);
+        goto EXIT;
+    }
+    else
+    {
+        UBOOT_DEBUG("success get [%s] = %s\n", PLmode_file_name, pl_info->pl_mode_file_name);
+    }
+
+    ret = iniparser_getstring(section_entry, PLmode_document_content, "", pl_info->pl_mode_document_content, INI_INFO_SIZE);
+    if (ret < 0)
+    {
+        UBOOT_ERROR("Get ini [%s] failure\n", PLmode_document_content);
+        goto EXIT;
+    }
+    else
+    {
+        UBOOT_DEBUG("success get [%s] = %s\n", PLmode_document_content, pl_info->pl_mode_document_content);
+    }
+
+    ret = iniparser_getstring(section_entry, PLmode_panel, "", pl_info->pl_mode_panel, INI_INFO_SIZE);
+    if (ret < 0)
+    {
+        UBOOT_ERROR("Get ini [%s] failure\n", PLmode_panel);
+        goto EXIT;
+    }
+    else
+    {
+        UBOOT_DEBUG("success get [%s] = %s\n", PLmode_panel, pl_info->pl_mode_panel);
+    }
+
+    if (iniparser_getint(section_entry, PLmode_ctrl_gpio_en, 0, &pl_info->pl_mode_ctrl_gpio_en) < 0)
+    {
+        UBOOT_ERROR("Get ini [%s] failure\n", PLmode_ctrl_gpio_en);
+        goto EXIT;
+    }
+    else
+    {
+        UBOOT_DEBUG("success get [%s] = %d\n", PLmode_ctrl_gpio_en, pl_info->pl_mode_ctrl_gpio_en);
+    }
+
+    if (iniparser_getint(section_entry, PLmode_ctrl_gpio_num, 0, &pl_info->pl_mode_ctrl_gpio_num) < 0)
+    {
+        UBOOT_ERROR("Get ini [%s] failure\n", PLmode_ctrl_gpio_num);
+        goto EXIT;
+    }
+    else
+    {
+        UBOOT_DEBUG("success get [%s] = %d\n", PLmode_ctrl_gpio_num, pl_info->pl_mode_ctrl_gpio_num);
+    }
+
+    if (iniparser_getint(section_entry, PLmode_ctrl_gpio_high_low, 0, &pl_info->pl_mode_ctrl_gpio_high_low) < 0)
+    {
+        UBOOT_ERROR("Get ini [%s] failure\n", PLmode_ctrl_gpio_high_low);
+        goto EXIT;
+    }
+    else
+    {
+        UBOOT_DEBUG("success get [%s] = %d\n", PLmode_ctrl_gpio_high_low, pl_info->pl_mode_ctrl_gpio_high_low);
+    }
+
+EXIT:
+    iniparser_destroy(ini_handle);
+#endif /* CONFIG_DATA_SEPARATION */
+    if (ret < 0)
+    {
+        UBOOT_ERROR("run failed, ret = %d\n", ret);
+    }
+    else
+    {
+        UBOOT_DEBUG("run successfully\n");
+    }
+    return ret;
+}
+#endif /* CONFIG_SUPPORT_PL_MODE */

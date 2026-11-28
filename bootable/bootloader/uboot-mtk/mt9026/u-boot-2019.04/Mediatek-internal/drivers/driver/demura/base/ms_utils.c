@@ -12,8 +12,9 @@
 #include "debug_impl.h"
 #include <linux/types.h>
 #include <asm/byteorder.h>
-#include "drvMIU.h"
-#include "drvBDMA.h"
+//#include "drvMIU.h"
+//#include "drvBDMA.h"
+#include "MsTypes.h"
 #include "spi.h"
 #include "demura_config.h"
 #include "ms_utils.h"

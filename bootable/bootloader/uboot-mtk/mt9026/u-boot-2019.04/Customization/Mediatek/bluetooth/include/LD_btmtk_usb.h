@@ -53,9 +53,9 @@
 #define PATCH_PHASE3 3
 #define PATCH_LEN_ILM (192 * 1024)
 
-#define abc123_CHIP_ID 0x70010200
-#define abc123_FLAVOR 0x70010020
-#define abc123_FW_VERSION 0x80021004
+#define BUZZARD_CHIP_ID 0x70010200
+#define BUZZARD_FLAVOR 0x70010020
+#define BUZZARD_FW_VERSION 0x80021004
 
 
 #define BT_DOWNLOAD	1
@@ -138,10 +138,10 @@
  * 2:
  * patch download is complete, BT driver no need to download patch
  */
-#define abc123_PATCH_ERR -1
-#define abc123_PATCH_NEED_DOWNLOAD 0
-#define abc123_PATCH_IS_DOWNLOAD_BY_OTHER 1
-#define abc123_PATCH_READY 2
+#define BUZZARD_PATCH_ERR -1
+#define BUZZARD_PATCH_NEED_DOWNLOAD 0
+#define BUZZARD_PATCH_IS_DOWNLOAD_BY_OTHER 1
+#define BUZZARD_PATCH_READY 2
 
 /* 0:
  * using legacy wmt cmd/evt to download fw patch, usb/sdio just support 0 now

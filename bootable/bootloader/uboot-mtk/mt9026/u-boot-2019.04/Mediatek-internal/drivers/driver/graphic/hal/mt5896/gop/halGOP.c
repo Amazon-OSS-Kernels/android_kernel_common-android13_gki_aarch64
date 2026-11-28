@@ -12,8 +12,8 @@
 #include "MsTypes.h"
 #include "halGOP.h"
 #include "regGOP.h"
-#include "halCHIP.h"
-#include "drvSYS.h"
+//#include "halCHIP.h"
+//#include "drvSYS.h"
 #include <dts_parser.h>
 #include "drv_efuse.h"
 #include <utility.h>
@@ -31,7 +31,7 @@
 //------------------------------------------------------------------------------
 
 // Debug Log
-#include "ULog.h"
+//#include "ULog.h"
 #include <debug_impl.h>
 MS_U32 u32GOPDbgLevel_hal = 0;
 MS_U32 u32ChipVersion = 0;

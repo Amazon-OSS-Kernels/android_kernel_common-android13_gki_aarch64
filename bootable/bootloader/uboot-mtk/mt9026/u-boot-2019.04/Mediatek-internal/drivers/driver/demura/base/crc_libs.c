@@ -6,12 +6,11 @@
 #include <common.h>
 #include <command.h>
 #include <MsTypes.h>
-#include <drvBDMA.h>
-#include <MsOS.h>
+//#include <drvBDMA.h>
+//#include <MsOS.h>
 #include <debug_impl.h>
 #include <linux/types.h>
 //#include <drvMIU.h>
-#include <drvMIU.h>
 #include <demura_config.h>
 #include <apiDemura.h>
 //define DEBUG_HW_CRC 1

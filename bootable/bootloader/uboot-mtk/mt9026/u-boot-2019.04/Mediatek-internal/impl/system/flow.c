@@ -53,19 +53,23 @@ int do_basic_command_register(void)
     mtk_add_command_table("keypadlongdetect", 0, AFTER_UBOOT_INIT);
     mtk_add_command_table("resetkeylongdetect",0,AFTER_UBOOT_INIT);
 
-    mtk_add_command_table("panel_pre_init", 0, BEFORE_CONSOLE_INPUT);
-#ifndef CONFIG_MULTICORES_PLATFORM
-#ifdef CONFIG_MTK_PANEL
-    mtk_add_command_table("panel_mute 1", 0, BEFORE_CONSOLE_INPUT);
-    mtk_add_command_table("panel_enable 1", 0, BEFORE_CONSOLE_INPUT);
-#endif
-#endif
-
 #ifdef CONFIG_MULTICORES_PLATFORM
 #if !defined(CONFIG_BOOTPMU_EARLY)
 #if defined(CONFIG_MTK_PMU)
     mtk_add_command_table("boot_pmu", 0, BEFORE_CONSOLE_INPUT);
 #endif
+#endif
+#endif
+
+#ifdef CONFIG_SECOND_STANDBY
+    mtk_add_command_table("standby", 0, BEFORE_CONSOLE_INPUT);
+#endif
+
+    mtk_add_command_table("panel_pre_init", 0, BEFORE_CONSOLE_INPUT);
+#ifndef CONFIG_MULTICORES_PLATFORM
+#ifdef CONFIG_MTK_PANEL
+    mtk_add_command_table("panel_mute 1", 0, BEFORE_CONSOLE_INPUT);
+    mtk_add_command_table("panel_enable 1", 0, BEFORE_CONSOLE_INPUT);
 #endif
 #endif
 
@@ -100,10 +104,6 @@ int do_basic_command_register(void)
     }
 #endif
 #endif
-#endif
-
-#ifdef CONFIG_SECOND_STANDBY
-    mtk_add_command_table("standby", 0, BEFORE_CONSOLE_INPUT);
 #endif
 
     mtk_add_command_table("boot_dramc", 0, BEFORE_BOOT_KERNEL);

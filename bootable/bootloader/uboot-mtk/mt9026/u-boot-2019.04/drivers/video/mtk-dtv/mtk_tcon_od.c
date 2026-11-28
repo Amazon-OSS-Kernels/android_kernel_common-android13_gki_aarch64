@@ -1016,16 +1016,16 @@ void _overdriver_set_od_dnr(uint32_t pnl_lib_version, bool bEnable)
 						REG_0084_OD_DNR_BKA339,
 						1,
 						REG_0084_OD_DNR_BKA339_REG_F2_DNR_CORE_EN_0084);
-				W2BYTEMSK(
-						REG_0080_OD_1ST_BKA336_V004,
-						bEnable,
-						REG_0080_OD_1ST_BKA336_V004_REG_OD_NR_EN_0080);
+				//W2BYTEMSK(
+				//		REG_0080_OD_1ST_BKA336_V004,
+				//		bEnable,
+				//		REG_0080_OD_1ST_BKA336_V004_REG_OD_NR_EN_0080);
 			} else {
 				TCON_ERROR("VAC scaling is %d, do not enable DNR\n", bIsVacScalingEn);
-				W2BYTEMSK(
-						REG_0080_OD_1ST_BKA336_V004,
-						0,
-						REG_0080_OD_1ST_BKA336_V004_REG_OD_NR_EN_0080);
+				//W2BYTEMSK(
+				//		REG_0080_OD_1ST_BKA336_V004,
+				//		0,
+				//		REG_0080_OD_1ST_BKA336_V004_REG_OD_NR_EN_0080);
 				W2BYTEMSK(
 						REG_0084_OD_DNR_BKA339,
 						0,

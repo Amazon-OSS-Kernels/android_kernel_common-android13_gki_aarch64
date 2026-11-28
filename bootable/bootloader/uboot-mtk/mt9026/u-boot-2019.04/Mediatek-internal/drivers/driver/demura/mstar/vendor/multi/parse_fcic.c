@@ -18,7 +18,7 @@
 #include <CommonDataType.h>
 #include <convert_entry.h>
 
-#include <apiPNL.h>
+//#include <apiPNL.h>
 #include <MDrvDemura.h>
 #include <halDemura.h>
 #include "vendor.h"

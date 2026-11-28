@@ -410,6 +410,7 @@ typedef struct
     MS_U8         *lut_buffer;
     MS_U32        lut_offset;
     MS_U32        lut_length;
+    MS_U16        Param;
 }CHOT_Demura_Header;
 
 typedef struct
@@ -850,7 +851,7 @@ MS_BOOL load_vendor_header_csot_himax(CSOT_Himax_Demura_Header *phdr);
 MS_BOOL load_vendor_header_sdc(SDC_Demura_Header *phdr);
 MS_BOOL fetch_decode_info_inx(INX_Demura_Header *phdr, Vendor2Mstar_Info *pv2m);
 MS_BOOL parse_vendor_header(AUO_Demura_Header *phdr);
-MS_BOOL parse_vendor_header_chot(CHOT_Demura_Header *phdr);
+MS_BOOL parse_vendor_header_chot(CHOT_Demura_Header *phdr, MS_U8 crc_param);
 MS_BOOL parse_vendor_header_csot_hisilicon(CSOT_Hisilicon_Demura_Header *phdr);
 MS_BOOL parse_vendor_header_csot_himax(CSOT_Himax_Demura_Header *phdr);
 MS_BOOL parse_vendor_header_sdc(SDC_Demura_Header *phdr);

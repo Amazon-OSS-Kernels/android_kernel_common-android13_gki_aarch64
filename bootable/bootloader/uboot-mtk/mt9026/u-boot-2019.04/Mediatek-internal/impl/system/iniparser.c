@@ -12,11 +12,7 @@
 #include <debug_impl.h>
 #include "iniparser.h"
 
-#ifdef CONFIG_AMZ_ODMTVCONFIG_DTBO_OVERLAY
 #define MAX_LINE_LENGTH        256
-#else
-#define MAX_LINE_LENGTH        128
-#endif
 
 int iniparser_create(const unsigned char *rawdata, const unsigned int length,
 					 iniparser_handle_t *out_handle)

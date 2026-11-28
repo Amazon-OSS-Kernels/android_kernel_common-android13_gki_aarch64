@@ -162,7 +162,9 @@ typedef struct
     MS_U8           PLANE06_LV_L;
     MS_U8           PLANE07_LV_H;
     MS_U8           PLANE07_LV_L;
-    MS_U8           dummy3[14];
+    MS_U8           dummy3[6];
+    MS_U8           Param_H;
+    MS_U8           Param_L;
 } __attribute__((packed)) CHOT_BIN_Header;
 
 typedef struct

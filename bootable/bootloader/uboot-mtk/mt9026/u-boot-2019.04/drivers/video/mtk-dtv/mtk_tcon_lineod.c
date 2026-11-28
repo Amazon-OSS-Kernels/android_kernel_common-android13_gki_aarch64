@@ -2359,6 +2359,7 @@ bool _lineod_table_setting_proc(uint8_t* pu8TconTab)
     PST_LINE_OD_SUB_HEADER pstLineODSubHdr = NULL;
     bool bRetLut = TRUE, bChannelSeparate = FALSE, bTableSeparate = FALSE;
     uint16_t u16TableSize;
+    const int LineODVer2 = 2;
 
     TCON_FUNC_ENTER();
     TCON_CHECK_PARAMETER_NULL(pu8TconTab);
@@ -2366,6 +2367,13 @@ bool _lineod_table_setting_proc(uint8_t* pu8TconTab)
     pstLineODSubHdr = (PST_LINE_OD_SUB_HEADER)pu8TconTab;
     bChannelSeparate = pstLineODSubHdr->u8SeparateFlag & BIT(0);
     bTableSeparate = (pstLineODSubHdr->u8SeparateFlag & BIT(1)) >> 1;
+
+	if (pstLineODSubHdr->u16Version == LineODVer2 && pstLineODSubHdr->u8TableBit == 1) {
+		TCON_ERROR("Unsupport TCON LineOD Binary File\n");
+		TCON_ERROR("Version=%d, Bit Format:12Bit\n", pstLineODSubHdr->u16Version);
+		bRetLut = FALSE;
+		return bRetLut;
+	}
 
     TCON_DEBUG("\nVersion=%d LineOD_en=%d\n" \
             "channel seperate=%d, table separate=%d\n" \
@@ -2394,20 +2402,17 @@ bool _lineod_table_setting_proc(uint8_t* pu8TconTab)
     u16TableSize = (pstLineODSubHdr->u8TableMatrix ? LINE_OD_TABLE_SIZE_17X17 : LINE_OD_TABLE_SIZE_19X19);
     TCON_DEBUG("table size=%d\n", u16TableSize);
 
-	if (pstLineODSubHdr->u16Version > 2)
+	if (pstLineODSubHdr->u16Version > 1)
     {
         bRetLut &= _lineod_table_setting_ver2(
                                     pstLineODSubHdr,
                                     pu8TconTab,
                                     bChannelSeparate, bTableSeparate, u16TableSize);
-    }
-    else
-    {
-        bRetLut &= _lineod_table_setting_ver1(
-                                    pstLineODSubHdr,
-                                    pu8TconTab,
-                                    bChannelSeparate, bTableSeparate, u16TableSize);
-    }
+    } else {
+		TCON_ERROR("Unsupport TCON LineOD Version:%d\n", pstLineODSubHdr->u16Version);
+		bRetLut = false;
+	}
+	//remove the _lineod_table_setting_ver1
 
     TCON_FUNC_EXIT(bRetLut);
 

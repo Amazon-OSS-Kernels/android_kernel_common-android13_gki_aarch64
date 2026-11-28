@@ -131,9 +131,9 @@
 //#define MAX_BITMAP                  127
 
 #include "MsTypes.h"
-#include "MsDevice.h"
+//#include "MsDevice.h"
 #include "MsCommon.h"
-#include "UFO.h"
+//#include "UFO.h"
 
 #ifdef __cplusplus
 extern "C"
@@ -154,6 +154,7 @@ extern "C"
 #define MSIF_GFX_BUILDNUM               {'1','9' }    //Build Number
 #define MSIF_GFX_CHANGELIST             {'0','0','6','1','8','4','6','4'} //P4 ChangeList Number
 
+#if 0
 #define GFX_DRV_VERSION                 /* Character String for DRV/API version             */  \
     MSIF_TAG,                           /* 'MSIF'                                           */  \
     MSIF_CLASS,                         /* '00'                                             */  \
@@ -166,6 +167,7 @@ extern "C"
     MSIF_GFX_BUILDNUM,                  /* 00 ~ 99                                          */  \
     MSIF_GFX_CHANGELIST,                /* CL#                                              */  \
     MSIF_OS
+#endif
 
 //GE return code
 /// GFX API return value
@@ -1362,6 +1364,14 @@ typedef enum
     E_GFX_TLB_SRC_DST = 0x0003,
 }EN_GFX_TLB_Mode;
 
+typedef enum
+{
+    E_GFX_POWER_SUSPEND     = 1,
+    E_GFX_POWER_RESUME      = 2,
+    E_GFX_POWER_MECHANICAL  = 3,
+    E_GFX_POWER_SOFT_OFF    = 4,
+} EN_GFX_POWER_MODE;
+
 #ifdef MSOS_TYPE_OPTEE
 DLL_PUBLIC void MApi_GFX_Init(GFX_Config *geConfig);
 DLL_PUBLIC GFX_Result MApi_GFX_WaitForTAGID(MS_U16 tagID);
@@ -1850,7 +1860,7 @@ DLL_PUBLIC extern GFX_Result MApi_GFX_PowerOff(void);
 /// @return GFX_SUCCESS         - Success
 /// @return GFX_FAIL            - Failure
 //-------------------------------------------------------------------------------------------------
-DLL_PUBLIC extern MS_U32     MApi_GFX_SetPowerState(EN_POWER_MODE u16PowerState);
+DLL_PUBLIC extern MS_U32     MApi_GFX_SetPowerState(EN_GFX_POWER_MODE u16PowerState);
 
 //-----------------
 // GFX_WRITE_PROTECT

@@ -4,6 +4,7 @@
 //
 
 #include <MsTypes.h>
+#include <panel_impl.h>
 
 ///////////////////////////////////////////////////////
 // Gamma table for panel

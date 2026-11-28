@@ -6,11 +6,11 @@
 #include <common.h>
 #include <MsTypes.h>
 #include <fs.h>
-#include <apiPNL.h>
+//#include <apiPNL.h>
 #include <panel_impl.h>
 #include "ms_utils.h"
 ////#include <ShareType.h>
-#include <MsOS.h>
+//#include <MsOS.h>
 //#include <MsBoot.h>
 //#include <MsSystem.h>
 ////#include <MsStr.h>
@@ -18,7 +18,7 @@
 //#include <MsSystem.h>
 //#include <MsMmap.h>
 #include "dts_parser.h"
-#include <drvMIU.h>
+//#include <drvMIU.h>
 #include "demura_config.h"
 #include "apiDemura.h"
 #include "mstar/URSA/CommonDataType.h"
