@@ -116,7 +116,7 @@ function download_repo {
 
 function download_kernel_source() {
     pushd "${PLATFORM_EXTRACT_DIR}" || exit 1
-    if "${REPO_BIN}/repo" init -u "${KERNEL_MANIFEST}" -b "${KERNEL_BRANCH}" --depth=1; then
+    if "${REPO_BIN}/repo" init -u "${KERNEL_MANIFEST}" -b "${KERNEL_BRANCH}"; then
         "${REPO_BIN}/repo" sync -v $PARALLEL_EXECUTION;
     else
         echo "ERROR: repo could not be initialized"
