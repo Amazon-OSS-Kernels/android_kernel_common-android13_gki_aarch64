@@ -121,10 +121,7 @@ function extract_tarball {
 
 function exec_build_uboot {
     local CCOMPILE="${TOOLCHAIN_DIR}/$TOOLCHAIN_NAME/bin/${TOOLCHAIN_PREFIX}"
-    local INC="-I${PLATFORM_EXTRACT_DIR}/external/libtomcrypt/src/headers"
-    local MAKE_ARGS="${MAKE_ARGS} O=${UBOOT_OUT_DIR} CROSS_COMPILE=${CCOMPILE} INC=${INC}"
-
-    echo ${MAKE_ARGS}
+    local MAKE_ARGS="${MAKE_ARGS} O=${UBOOT_OUT_DIR} CROSS_COMPILE=${CCOMPILE}"
 
     pushd "${PLATFORM_EXTRACT_DIR}/${UBOOT_SUBPATH}" || exit 1
 
