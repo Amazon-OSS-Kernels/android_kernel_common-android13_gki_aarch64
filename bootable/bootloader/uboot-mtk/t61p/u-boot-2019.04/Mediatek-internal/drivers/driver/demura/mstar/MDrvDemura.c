@@ -1,65 +1,17 @@
-/* SPDX-License-Identifier: GPL-2.0-only OR BSD-3-Clause */
-/******************************************************************************
- *
- * This file is provided under a dual license.  When you use or
- * distribute this software, you may choose to be licensed under
- * version 2 of the GNU General Public License ("GPLv2 License")
- * or BSD License.
- *
- * GPLv2 License
- *
- * Copyright(C) 2019 MediaTek Inc.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of version 2 of the GNU General Public License as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See http://www.gnu.org/licenses/gpl-2.0.html for more details.
- *
- * BSD LICENSE
- *
- * Copyright(C) 2019 MediaTek Inc.
- * All rights reserved.
- *
- * Redistribution and use in source and binary forms, with or without
- * modification, are permitted provided that the following conditions
- * are met:
- *
- *  * Redistributions of source code must retain the above copyright
- *    notice, this list of conditions and the following disclaimer.
- *  * Redistributions in binary form must reproduce the above copyright
- *    notice, this list of conditions and the following disclaimer in
- *    the documentation and/or other materials provided with the
- *    distribution.
- *  * Neither the name of the copyright holder nor the names of its
- *    contributors may be used to endorse or promote products derived
- *    from this software without specific prior written permission.
- *
- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
- * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
- * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
- * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
- * HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
- * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
- * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
- * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
- * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- *
- *****************************************************************************/
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
+/*
+ * Copyright (c) 2023 MediaTek Inc.
+ */
+
 #include <common.h>
 #include <MsCommon.h>
 #include <debug_impl.h>
-#include <apiPNL.h>
+//#include <apiPNL.h>
 #include <linux/string.h>
 #include <ms_utils.h>
 #include <MDrvDemura.h>
 #include <halDemura.h>
-#include <drvMMIO.h>
+//#include <drvMMIO.h>
 #include <halRegOp.h>
 #include <crc_libs.h>
 #include "apiDemura.h"
@@ -67,6 +19,7 @@
 #include "CommonDataType.h"
 #include "demura.h"
 #include "demuraDll.h"
+#include "halDemura.h"
 
 #ifdef ALIGN
 #undef ALIGN
@@ -77,6 +30,7 @@
 
 MS_BOOL MDrv_DEMURA_SetIOMapBase(void)
 {
+#ifndef CONFIG_DEMURA_MT5896
     MS_VIRT  NonPM_Addr = 0;
     MS_PHY  NonPM_Size = 0;
 
@@ -85,7 +39,6 @@ MS_BOOL MDrv_DEMURA_SetIOMapBase(void)
         return FALSE;
     }
     UBOOT_DEBUG("Get IOMAP ID:%u Base:%lx!\n", MS_MODULE_BDMA, (ulong)NonPM_Addr);
-#ifndef CONFIG_DEMURA_MT5896
     HAL_DEMURA_SetIOMapBase(NonPM_Addr);
 #endif
     return TRUE;
@@ -710,7 +663,7 @@ MS_BOOL MDrv_DEMURA_RegisterTableLoad(MS_U8* pHdrBuf, MS_U32 RegDataBuf)
     MS_U32 u32RegisterAddress;
     MS_U8  u8Value;
     MS_U8  u8Mask;
-#ifndef CONFIG_TARGET_MT5896 //bank*0x200+addr*4
+#if (!CONFIG_TARGET_MT5896_DEMURA) //bank*0x200+addr*4
     MS_U32 base_addr = 0;
 #endif
     MS_U8 *pu8RegDataBuf = (MS_U8 *)((uintptr_t)RegDataBuf);
@@ -726,7 +679,7 @@ MS_BOOL MDrv_DEMURA_RegisterTableLoad(MS_U8* pHdrBuf, MS_U32 RegDataBuf)
     for (u32Counter = 0; u32Counter < pHdr->u32RegDataCount; u32Counter++)
     {
         // Littele Endian
-#ifdef CONFIG_TARGET_MT5896 //bank*0x200+addr*4
+#if CONFIG_TARGET_MT5896_DEMURA //bank*0x200+addr*4
         u32RegisterAddress = (((MS_U32)pu8RegDataBuf[2] << 16)
             |((MS_U32)pu8RegDataBuf[1] << 8) | pu8RegDataBuf[0]) + DEMURA_BKA377;
         u8Value = (pu8RegDataBuf[3]);
@@ -799,3 +752,14 @@ void MDrv_DEMURA_TurnOn(MS_BOOL bOnOff)
     DEBUG_DEMURA("OK\n");
 }
 
+void MDrv_DEMURA_BYPASS(MS_BOOL bOnOff)
+{
+#if defined(CONFIG_DEMURA_VENDOR_MULTI)
+#else
+    if (MDrv_DEMURA_SetIOMapBase() == FALSE)
+    {
+        DEBUG_DEMURA("MDrv_DEMURA_SetIOMapBase init fail\n");
+    }
+#endif
+    HAL_DEMURA_EnableDemuraBypass(bOnOff);
+}

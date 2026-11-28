@@ -7,6 +7,7 @@
 
 #include <common.h>
 #include <utility.h>
+#include <environment.h>
 #include "mtk_pnl_cust.h"
 #include <i2c.h>
 #include <asm/gpio.h>
@@ -18,6 +19,7 @@
 #include <display.h>
 #include <mtk_panel.h>
 #include <ms_utils.h>
+#include <mtk-pm.h>
 
 #ifndef TRUE
 #define TRUE                        1
@@ -36,14 +38,20 @@
 
 #define CUST_IC_PRINT_LEN           (16)
 
-#define H_K_C_FORMAT_TYPE_LEN         31
+#define H_K_C_FORMAT_TYPE_LEN       3
+#define H_K_C_FORMAT_TYPE2_LEN      31
+#define H_K_C_FORMAT_TYPE3_LEN      31
 #define COST_FORMAT_TYPE1_LEN       42  //use CS602
 #define COST_FORMAT_TYPE2_LEN       48
 #define COST_FORMAT_TYPE3_LEN       48
+#define CHOT_FORMAT_TYPE_LEN        25
+#define CHOT_FORMAT_TYPE2_LEN       29
 
 #define COST_GAMMA_DATA_ADDR1       0xFF000
 #define COST_GAMMA_DATA_ADDR2       0xFE000
 #define COST_GAMMA_DATA_ADDR3       0x0F00
+#define COST_GAMMA_DATA_ADDR4       0x1FE000 //16M flash
+
 
 #define HKC_GAMMA_DATA_ADDR         0x00
 #define CSOT_AUTOPGAMMA_EEPROM_ADDR 0xA0
@@ -70,6 +78,9 @@
 #define USIT_GAMMA_ADDR                   (0xFF000 + 0x30)
 #define USIT_GAMMA_DATA_SIZE              (14)
 #define USIT_GAMMA_TOTAL_SIZE             (16)
+#define CSPI_GAMMA_1_ADDR                 (0x1FF000 + 0x30)
+#define CSPI_GAMMA_1_DATA_SIZE            (14)
+#define CSPI_GAMMA_1_TOTAL_SIZE           (16)
 
 #define CS602_GLD0_ADDR                    (0x0A) /* [4:0] */
 #define CS602_GAMMA_ADDR_START             (0x10)
@@ -79,6 +90,215 @@
 #define CS602_VCOM2_ADDR_START             (0x26)
 #define CS602_VCOM2_ADDR_END               (0x27)
 
+#define CS602C_GLD0_ADDR                   (0x0B) /* [4:0] */
+#define CS602C_GAMMA_ADDR_START            (0x11)
+#define CS602C_GAMMA_ADDR_END              (0x1F)
+#define CS602C_VCOM1_ADDR_START            (0x25)
+#define CS602C_VCOM1_ADDR_END              (0x26)
+#define CS602C_VCOM2_ADDR_START            (0x26)
+#define CS602C_VCOM2_ADDR_END              (0x26)
+
+#define CS602C_GAMMA_ADDR_11               (CS602C_GAMMA_ADDR_START)
+#define CS602C_GAMMA_ADDR_12               (CS602C_GAMMA_ADDR_START+1)
+#define CS602C_GAMMA_ADDR_13               (CS602C_GAMMA_ADDR_START+2)
+#define CS602C_GAMMA_ADDR_14               (CS602C_GAMMA_ADDR_START+3)
+#define CS602C_GAMMA_ADDR_15               (CS602C_GAMMA_ADDR_START+4)
+#define CS602C_GAMMA_ADDR_16               (CS602C_GAMMA_ADDR_START+5)
+#define CS602C_GAMMA_ADDR_17               (CS602C_GAMMA_ADDR_START+6)
+#define CS602C_GAMMA_ADDR_18               (CS602C_GAMMA_ADDR_START+7)
+#define CS602C_GAMMA_ADDR_19               (CS602C_GAMMA_ADDR_START+8)
+#define CS602C_GAMMA_ADDR_1A               (CS602C_GAMMA_ADDR_START+9)
+#define CS602C_GAMMA_ADDR_1B               (CS602C_GAMMA_ADDR_START+10)
+#define CS602C_GAMMA_ADDR_1C               (CS602C_GAMMA_ADDR_START+11)
+#define CS602C_GAMMA_ADDR_1D               (CS602C_GAMMA_ADDR_START+12)
+#define CS602C_GAMMA_ADDR_1E               (CS602C_GAMMA_ADDR_START+13)
+#define CS602C_GAMMA_ADDR_1F               (CS602C_GAMMA_ADDR_START+14)
+
+#define CHOT_GAMMA_ADDR_START             (0x00)
+#define CHOT_GAMMA_ADDR_END               (0x14)
+#define CHOT_VCOM1_ADDR_START             (0x15)
+#define CHOT_VCOM1_ADDR_END               (0x16)
+
+#define CHOT_TYPE2_GAMMA_ADDR_START       (0x05)
+#define CHOT_TYPE2_GAMMA_ADDR_END         (0x19)
+#define CHOT_TYPE2_VCOM_ADDR_START        (0x00)
+#define CHOT_TYPE2_VCOM_ADDR_END          (0x04)
+#define CHOT_TYPE2_VCOM_MAX_ADDR          (0x00)
+#define CHOT_TYPE2_VCOM_MIN_ADDR          (0x01)
+#define CHOT_TYPE2_VCOM1_ADDR             (0x02)
+#define CHOT_TYPE2_AVDD_ADDR              (0x1C)
+
+#define HKC_GAMMA_ADDR_START             (0x03)
+#define HKC_GAMMA_ADDR_END               (0x1E)
+#define HKC_VCOM_ADDR             (0x02)
+#define HKC_VCOM_MAX    7500 //7.80V
+#define HKC_VCOM_MIN    5000 //5.00V
+
+#define HKC_TYPE3_REG_GAMMA_START           (0x13)
+#define HKC_TYPE3_REG_GAMMA_END             (0x27)
+
+// Defined by the register map in the TC901 data sheet. These are the
+// GAMMA and VCOM locations in the PMIC. These are used for the overrides
+// of the auto pgamma that is stored in the panel memory's EERPOM.
+#define TC901_AVDD_REG     0x09 //[5:0]
+#define TC901_VCOM_MAX_REG 0x0E //[6:0]
+#define TC901_VCOM_MIN_REG 0x0F //[6:0]
+#define TC901_VCOM1_REG    0x10 //[6:0]
+#define TC901_VCOM2_REG    0x11 //[6:0]
+#define TC901_GAMMA_REGS   0x13 //from 0x13 to 0x27, 21 bytes for 14 GAMMAs
+#define TC901_GAMMA_SIZE   21
+
+// G2734B same register map as TC901
+#define G2734B_AVDD_REG     TC901_AVDD_REG //[5:0]
+#define G2734B_VCOM_MAX_REG TC901_VCOM_MAX_REG //[6:0]
+#define G2734B_VCOM_MIN_REG TC901_VCOM_MIN_REG //[6:0]
+#define G2734B_VCOM1_REG    TC901_VCOM1_REG //[6:0]
+#define G2734B_VCOM2_REG    TC901_VCOM2_REG //[6:0]
+#define G2734B_GAMMA_REGS   TC901_GAMMA_REGS //from 0x13 to 0x27, 21 bytes for 14 GAMMAs
+#define G2734B_GAMMA_SIZE   TC901_GAMMA_SIZE
+
+// G2734B regist map same as TC901 , it can reuse it directly
+// define the mapping data of G2734B GAMMA register map for transfer use
+// use case: CSOT only has 10 GAMMAs not include all GAMMA, need use these define
+#define G2734B_GAMMA_REGS_D0  (TC901_GAMMA_REGS)
+#define G2734B_GAMMA_REGS_D1  (TC901_GAMMA_REGS+1)
+#define G2734B_GAMMA_REGS_D2  (TC901_GAMMA_REGS+2)
+#define G2734B_GAMMA_REGS_D3  (TC901_GAMMA_REGS+3)
+#define G2734B_GAMMA_REGS_D4  (TC901_GAMMA_REGS+4)
+#define G2734B_GAMMA_REGS_D5  (TC901_GAMMA_REGS+5)
+#define G2734B_GAMMA_REGS_D6  (TC901_GAMMA_REGS+6)
+#define G2734B_GAMMA_REGS_D7  (TC901_GAMMA_REGS+7)
+#define G2734B_GAMMA_REGS_D8  (TC901_GAMMA_REGS+8)
+#define G2734B_GAMMA_REGS_D9  (TC901_GAMMA_REGS+9)
+#define G2734B_GAMMA_REGS_D10 (TC901_GAMMA_REGS+10)
+#define G2734B_GAMMA_REGS_D11 (TC901_GAMMA_REGS+11)
+#define G2734B_GAMMA_REGS_D12 (TC901_GAMMA_REGS+12)
+#define G2734B_GAMMA_REGS_D13 (TC901_GAMMA_REGS+13)
+#define G2734B_GAMMA_REGS_D14 (TC901_GAMMA_REGS+14)
+#define G2734B_GAMMA_REGS_D15 (TC901_GAMMA_REGS+15)
+#define G2734B_GAMMA_REGS_D16 (TC901_GAMMA_REGS+16)
+#define G2734B_GAMMA_REGS_D17 (TC901_GAMMA_REGS+17)
+#define G2734B_GAMMA_REGS_D18 (TC901_GAMMA_REGS+18)
+#define G2734B_GAMMA_REGS_D19 (TC901_GAMMA_REGS+19)
+#define G2734B_GAMMA_REGS_D20 (TC901_GAMMA_REGS+20)
+
+// G2730 same register map as TC901 in vcom part
+#define G2730_AVDD_REG     TC901_AVDD_REG //[5:0]
+#define G2730_VCOM_MAX_REG TC901_VCOM_MAX_REG //[6:0]
+#define G2730_VCOM_MIN_REG TC901_VCOM_MIN_REG //[6:0]
+#define G2730_VCOM1_REG    TC901_VCOM1_REG //[6:0]
+#define G2730_VCOM2_REG    TC901_VCOM2_REG //[6:0]
+
+// Defined by the register map in the IML_1946 data sheet. These are the
+// GAMMA and VCOM locations in the PMIC. These are used for the overrides
+// of the auto pgamma that is stored in the panel memory's EERPOM.
+#define CSOT_PGAMMA_GLDO_SET        0x0A
+#define CSOT_PGAMMA_ADDR_START      0x10
+#define CSOT_PGAMMA_ADDR_END        0x24
+#define CSOT_CFVCOM_ADDR_START      0x25
+#define CSOT_VCOM2_ADDR_START       0x26
+#define IML_PGAMMA_ADDR_START       0x10
+#define IML_PGAMMA_ADDR_END         0x24
+#define IML_PGAMMA_VCOM2_SET        0x26
+#define IML_PGAMMA_VCOM3_SET        0x2A
+#define IML_VCOM_STEP               200
+#define IML_VCOM_BASE               13000
+#define IML_VCOM_RES                1024
+#define IML_CSOT_VCOM_THRESHOLD     0x19
+#define IML_CSOT_VCOM_STEP          2
+#define IML_CSOT_VCOM_BASE          130
+#define IML_CSOT_VCOM_UPPER         180
+// Defined by the register map in the CS602A data sheet. These are the
+// GAMMA and VCOM locations in the PMIC. These are used for the overrides
+// of the auto pgamma that is stored in the panel memory's EERPOM.
+//The position of CS602C GLDO in Flash: 0xFE00B[5:0], and the corresponding GLDO voltage calculation formula is: 10.8 + 0.2 * DEC(0xFE00B[5:0]).
+#define CS602_CSOT_FLASH_GLDO_SET         0x0B
+#define CS602_CSOT_PGAMMA_GLDO_SET        0x0A
+#define CS602_CSOT_PGAMMA_ADDR_START      0x10
+#define CS602_CSOT_PGAMMA_ADDR_END        0x24
+#define CS602_CSOT_VCOM1_ADDR_START       0x25
+#define CS602_PGAMMA_ADDR_START           0x10
+#define CS602_PGAMMA_ADDR_END             0x24
+#define CS602_PGAMMA_VCOM1_SET            0x25
+#define CS602_PGAMMA_VCOM2_SET            0x26
+#define CS602_PGAMMA_VCOM3_SET            0x2A
+#define CS602_VCOM_STEP                   200
+#define CS602_VCOM_BASE                   13000
+#define CS602_VCOM_RES                    1024
+#define CS602_CSOT_VCOM_THRESHOLD         0x25
+#define CS602_CSOT_VCOM_STEP              2
+#define CS602_CSOT_VCOM_BASE              108
+#define CS602_CSOT_VCOM_PMIC_BASE         130
+#define CS602_CSOT_VCOM_UPPER             168
+// Defined by the register map in the SM4813 data sheet. These are the
+// GAMMA and VCOM locations in the PMIC. These are used for the overrides
+// of the auto pgamma that is stored in the panel memory's EERPOM.
+#define SM_CSOT_GLDO                166
+#define SM_CSOT_PGAMMA_ADDR_START   0x11
+#define SM_CSOT_PGAMMA_ADDR_END     0x1F
+#define SM_CSOT_CFVCOM_ADDR_START   0x25
+#define SM_CSOT_CFVCOM_ADDR_END     0x26
+#define SM_VCOM_BASE                135
+#define SM_VCOM_UPPER               198
+#define SM_VCOM_THRESHOLD           0X3F
+#define SM_VCOM_STEP                1
+#define SM_PGAMMA_GLDO_SET          0x09
+#define SM_PGAMMA_VCOM_MAX_SET      0x0E
+#define SM_PGAMMA_VCOM_MIN_SET      0x0F
+#define SM_PGAMMA_VCOM1_SET         0x10
+#define SM_PGAMMA_VCOM2_SET         0x11
+#define SM_PGAMMA_ADDR_START        0X13
+#define SM_PGAMMA_ADDR_END          0X27
+// Panel flash address 0x11~0x1F for 10 Gammas mapping to GM1,3,4,5,7,8,10,11,12,14
+#define SM_CSOT_PGAMMA_ADDR_11      (SM_CSOT_PGAMMA_ADDR_START)     //0x11  Gamma1[9:4]
+#define SM_CSOT_PGAMMA_ADDR_12      (SM_CSOT_PGAMMA_ADDR_START+1)   //0x12  Gamma1[3:0]+Gamma3[9:8]
+#define SM_CSOT_PGAMMA_ADDR_13      (SM_CSOT_PGAMMA_ADDR_START+2)   //0x13  Gamma3[7:0]
+#define SM_CSOT_PGAMMA_ADDR_14      (SM_CSOT_PGAMMA_ADDR_START+3)   //0x14  Gamma4[9:4]
+#define SM_CSOT_PGAMMA_ADDR_15      (SM_CSOT_PGAMMA_ADDR_START+4)   //0x15  Gamma4[3:0]+Gamma5[9:8]
+#define SM_CSOT_PGAMMA_ADDR_16      (SM_CSOT_PGAMMA_ADDR_START+5)   //0x16  Gamma5[7:0]
+#define SM_CSOT_PGAMMA_ADDR_17      (SM_CSOT_PGAMMA_ADDR_START+6)   //0x17  Gamma7[9:4]
+#define SM_CSOT_PGAMMA_ADDR_18      (SM_CSOT_PGAMMA_ADDR_START+7)   //0x18  Gamma7[3:0]+Gamma8[9:8]
+#define SM_CSOT_PGAMMA_ADDR_19      (SM_CSOT_PGAMMA_ADDR_START+8)   //0x19  Gamma8[7:0]
+#define SM_CSOT_PGAMMA_ADDR_1A      (SM_CSOT_PGAMMA_ADDR_START+9)   //0x1A  Gamma10[9:4]
+#define SM_CSOT_PGAMMA_ADDR_1B      (SM_CSOT_PGAMMA_ADDR_START+10)  //0x1B  Gamma10[3:0]+Gamma11[9:8]
+#define SM_CSOT_PGAMMA_ADDR_1C      (SM_CSOT_PGAMMA_ADDR_START+11)  //0x1C  Gamma11[7:0]
+#define SM_CSOT_PGAMMA_ADDR_1D      (SM_CSOT_PGAMMA_ADDR_START+12)  //0x1D  Gamma12[9:4]
+#define SM_CSOT_PGAMMA_ADDR_1E      (SM_CSOT_PGAMMA_ADDR_START+13)  //0x1E  Gamma12[3:0]+Gamma14[9:8]
+#define SM_CSOT_PGAMMA_ADDR_1F      (SM_CSOT_PGAMMA_ADDR_START+14)  //0x1F  Gamma14[7:0]
+// SM4813 flash address 0x13~0x27
+#define SM_PGAMMA_ADDR_13           (SM_PGAMMA_ADDR_START)          //0x13  [5:0]Gamma1 Data(9:4)
+#define SM_PGAMMA_ADDR_14           (SM_PGAMMA_ADDR_START+1)        //0x14  [7:4]Gamma1 Data(3:0)   + [1:0]Gamma2 Data(9:8) 
+#define SM_PGAMMA_ADDR_15           (SM_PGAMMA_ADDR_START+2)        //0x15  [7:0]Gamma2 Data(7:0)
+#define SM_PGAMMA_ADDR_16           (SM_PGAMMA_ADDR_START+3)        //0x16  [5:0]Gamma3 Data(9:4)
+#define SM_PGAMMA_ADDR_17           (SM_PGAMMA_ADDR_START+4)        //0x17  [7:4]Gamma3 Data(3:0)   + [1:0]Gamma4 Data(9:8)
+#define SM_PGAMMA_ADDR_18           (SM_PGAMMA_ADDR_START+5)        //0x18  [7:0]Gamma4 Data(7:0)
+#define SM_PGAMMA_ADDR_19           (SM_PGAMMA_ADDR_START+6)        //0x19  [5:0]Gamma5 Data(9:4) 
+#define SM_PGAMMA_ADDR_1A           (SM_PGAMMA_ADDR_START+7)        //0x1A  [7:4]Gamma5 Data(3:0)   + [1:0]Gamma6 Data(9:8) 
+#define SM_PGAMMA_ADDR_1B           (SM_PGAMMA_ADDR_START+8)        //0x1B  [7:0]Gamma6 Data(7:0)
+#define SM_PGAMMA_ADDR_1C           (SM_PGAMMA_ADDR_START+9)        //0x1C  [5:0]Gamma7 Data(9:4)
+#define SM_PGAMMA_ADDR_1D           (SM_PGAMMA_ADDR_START+10)       //0x1D  [7:4]Gamma7 Data(3:0)   + [1:0]Gamma8 Data(9:8)
+#define SM_PGAMMA_ADDR_1E           (SM_PGAMMA_ADDR_START+11)       //0x1E  [7:0]Gamma8 Data(7:0)
+#define SM_PGAMMA_ADDR_1F           (SM_PGAMMA_ADDR_START+12)       //0x1F  [5:0]Gamma9 Data(9:4)
+#define SM_PGAMMA_ADDR_20           (SM_PGAMMA_ADDR_START+13)       //0x20  [7:4]Gamma9 Data(3:0)   + [1:0]Gamma10 Data(9:8)
+#define SM_PGAMMA_ADDR_21           (SM_PGAMMA_ADDR_START+14)       //0x21  [7:0]Gamma10 Data(7:0) 
+#define SM_PGAMMA_ADDR_22           (SM_PGAMMA_ADDR_START+15)       //0x22  [5:0]Gamma11 Data(9:4) 
+#define SM_PGAMMA_ADDR_23           (SM_PGAMMA_ADDR_START+16)       //0x23  [7:4]Gamma11 Data(3:0)  + [1:0]Gamma12 Data(9:8) 
+#define SM_PGAMMA_ADDR_24           (SM_PGAMMA_ADDR_START+17)       //0x24  [7:0]Gamma12 Data(7:0) 
+#define SM_PGAMMA_ADDR_25           (SM_PGAMMA_ADDR_START+18)       //0x25  [5:0]Gamma13 Data(9:4)
+#define SM_PGAMMA_ADDR_26           (SM_PGAMMA_ADDR_START+19)       //0x26  [7:4]Gamma13 Data(3:0)  + [1:0]Gamma14 Data(9:8)
+#define SM_PGAMMA_ADDR_27           (SM_PGAMMA_ADDR_START+20)       //0x27  [7:0]Gamma14 Data(7:0) 
+
+#define CS602A_GLDO_ADDR            0x0A
+#define CS602A_GLDO_THRESHOLD       0x19
+#define CS602A_GLDO_STEP            2
+#define CS602A_GLDO_BASE            130
+#define CS602A_GLDO_UPPER           180
+
+#define CS602C_GLDO_ADDR            0x0B
+#define CS602C_GLDO_THRESHOLD       0x25
+#define CS602C_GLDO_STEP            2
+#define CS602C_GLDO_BASE            108
+#define CS602C_GLDO_UPPER           182
 
 static unsigned char *pmic_bin_buf          = NULL;
 static unsigned char *pmic_sub_bin_buf      = NULL;
@@ -100,6 +320,14 @@ static unsigned short vcomic_sub_size       = 0;
 
 static unsigned int iic_bus = 0;
 static struct udevice *i2c_cur_dev = NULL;
+
+unsigned int g_TCONLESS_FORCE_RESET_FLAG = 0;
+
+#define UBOOT_DUMP_FORCE(addr, size)\
+    do{\
+        printf("\033[0;34m[DUMP] %s:%d:\033[0m\n",__FUNCTION__,__LINE__);\
+        _dump(addr,size);\
+    }while(0)
 
 //G(x) = X16 + X15 + X2 + 1
 //CRC16 G(x): 0x8005
@@ -133,6 +361,38 @@ static MS_U16 CSOT_Cal_CRC16(MS_U8 *pData,MS_U32 len)
     }
 
     return crcData;
+}
+
+static MS_U16 HKC_Cal_CRC16(MS_U8 *pData,MS_U32 len)
+{
+    unsigned int i=0, j=0;
+    unsigned short crc = 0x0000;
+    unsigned short crc_temp_1=0,crc_temp_2=0,crc_temp_3=0;
+    unsigned char data_buffer=0;
+    unsigned int checksum = 0;
+
+    while(len--){
+        data_buffer = pData[i++];
+        checksum += data_buffer;
+        crc_temp_1 = 0;
+        crc_temp_2 = 0;
+        crc_temp_3 = 0;
+
+        for(j=0;j<8;j++){
+            crc_temp_1 = ((crc>>15)^data_buffer)&0x0001; // result 1 CRC MSB[15] ^ DATA BIT0
+            crc_temp_2 = ((crc>>1)^crc_temp_1)&0x0001; // result 2 --> CRC[1] ^ result 1
+            crc_temp_3 = ((crc>>14)^crc_temp_1)&0x0001; // result 3 --> CRC[14] ^ result 1
+            crc = crc <<1;
+            crc &= 0x7FFA; // Clear CRC[0]/[2]/[15]
+            crc |= crc_temp_1; // Load result 1 to CRC[0]
+            crc |= (crc_temp_2<<2); // Load result 2 to CRC[2]
+            crc |= (crc_temp_3<<15); // Load result 3 to CRC[15]
+            data_buffer >>= 1;
+        }
+    }
+    UBOOT_DEBUG("crc=0x%x\n", crc&0xFFFF);
+    UBOOT_DEBUG("checksum=0x%x\n", checksum&0xFFFF);
+    return (crc&0xFFFF);
 }
 
 static int _mtk_pnl_gpio_set_high(unsigned int gpio)
@@ -260,26 +520,26 @@ static int _mtk_pnl_cust_iic_read(unsigned char  u8SlaveCfg, unsigned long uAddr
 
     if(_mtk_pnl_cust_iic_set_bus_num(iic_bus) != 0)
     {
-        UBOOT_DEBUG("i2c_get_cur_bus_chip fail\n");
+        UBOOT_ERROR("i2c_get_cur_bus_chip fail\n");
         return -EPERM;
     }
 
     if(_mtk_pnl_cust_iic_get_cur_bus_chip(u8SlaveCfg, &dev) != 0)
     {
-        UBOOT_DEBUG("i2c_get_cur_bus_chip fail\n");
+        UBOOT_ERROR("i2c_get_cur_bus_chip fail\n");
         return -EPERM;
     }
 
     if(i2c_set_chip_offset_len(dev, uAddrCnt) != 0)
     {
-        UBOOT_DEBUG("i2c_set_chip_offset_len fail\n");
+        UBOOT_ERROR("i2c_set_chip_offset_len fail\n");
         return -EPERM;
     }
 
     ret=dm_i2c_read(dev, addr, pData, uSize);
     if(ret != 0)
     {
-        UBOOT_DEBUG("dm_i2c_read fail,%d\n",ret);
+        UBOOT_ERROR("dm_i2c_read fail,%d\n",ret);
         return -EPERM;
     }
 
@@ -501,15 +761,100 @@ static bool _mtk_pnl_cust_set_auto_gamma_addr_length(EN_AUTOPGAMMA_TYPE etype,
         *gamma_address = COST_GAMMA_DATA_ADDR2;
         *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
     }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE7)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CHOT_TYPE)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = CHOT_FORMAT_TYPE_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_H_K_C_TYPE2)
+    {
+        *gamma_address = HKC_GAMMA_DATA_ADDR;
+        *auto_gamma_data_len = H_K_C_FORMAT_TYPE2_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_H_K_C_TYPE3)
+    {
+        *gamma_address = HKC_GAMMA_DATA_ADDR;
+        *auto_gamma_data_len = H_K_C_FORMAT_TYPE3_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE8)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE9)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE10)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CHOT_TYPE2)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = CHOT_FORMAT_TYPE2_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE11)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE12)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE13)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else  if (etype == EN_AUTOPGAMMA_H_K_C_TYPE4)
+    {
+        *gamma_address = HKC_GAMMA_DATA_ADDR;
+        *auto_gamma_data_len = H_K_C_FORMAT_TYPE_LEN;
+    }
+    else  if (etype == EN_AUTOPGAMMA_H_K_C_TYPE5)
+    {
+        *gamma_address = HKC_GAMMA_DATA_ADDR;
+        *auto_gamma_data_len = H_K_C_FORMAT_TYPE_LEN;
+    }
+    else  if (etype == EN_AUTOPGAMMA_H_K_C_TYPE6)
+    {
+        *gamma_address = HKC_GAMMA_DATA_ADDR;
+        *auto_gamma_data_len = H_K_C_FORMAT_TYPE_LEN;
+    }
+    else  if (etype == EN_AUTOPGAMMA_H_K_C_TYPE7)
+    {
+        *gamma_address = HKC_GAMMA_DATA_ADDR;
+        *auto_gamma_data_len = H_K_C_FORMAT_TYPE_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE15)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR2;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
+    else if (etype == EN_AUTOPGAMMA_CSOT_TYPE16)
+    {
+        *gamma_address = COST_GAMMA_DATA_ADDR4;
+        *auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;
+    }
     else
     {
         UBOOT_DEBUG("Not support Auto-Pgamma [%d]\n",  etype);
         return false;
     }
-	return true;
+    return true;
 }
 
-static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char *bin_buf, unsigned short size)
+static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char *bin_buf, unsigned short size, unsigned char *r_data)
 {
     EN_AUTOPGAMMA_TYPE etype    = EN_AUTOPGAMMA_TYPE_NULL;
     MS_U16  auto_gamma_data_len = COST_FORMAT_TYPE1_LEN;  //default length is 42, full data
@@ -522,11 +867,14 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
     MS_U32  u32TempSum1 = 0, u32TempSum2 = 0;
     MS_U8   bRetE = 0;
     MS_U16  u16BusID = 0;
+    MS_U8   u8CheckSum = 0;
+    MS_U8   u8VcomCode = 0;
+    MS_U16  u16VcomVolt = 0;
 
     MS_U16 i = 0;
 
     // step 1: mapping and getting valid data from external storage
-    if ((bin_buf == NULL) || (cust_ic == NULL))
+    if ((bin_buf == NULL) || (cust_ic == NULL) || (r_data == NULL))
     {
         return -EINVAL;
     }
@@ -535,13 +883,13 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
 
     if (!_mtk_pnl_cust_set_auto_gamma_addr_length(etype, &gamma_address, &auto_gamma_data_len))
     {
-        UBOOT_DEBUG("Not support Auto-Pgamma [%d]\n",  etype);
+        UBOOT_ERROR("Not support Auto-Pgamma [%d]\n",  etype);
         return -EINVAL;
     }
 
     if (size < auto_gamma_data_len)
     {
-        UBOOT_DEBUG("Auto Pgamma fail. bin size=%d read size=%d!!! \n", size, auto_gamma_data_len);
+        UBOOT_ERROR("Auto Pgamma fail. bin size=%d read size=%d!!! \n", size, auto_gamma_data_len);
         return -EINVAL;
     }
     UBOOT_DEBUG("[Get]Auto P-gamma Offset=0x%lx data_len=%d type=%d \n", gamma_address, auto_gamma_data_len, etype);
@@ -553,17 +901,34 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
         case EN_AUTOPGAMMA_CSOT_TYPE4:
         case EN_AUTOPGAMMA_CSOT_TYPE5:
         case EN_AUTOPGAMMA_CSOT_TYPE6:
+        case EN_AUTOPGAMMA_CSOT_TYPE7:
+        case EN_AUTOPGAMMA_CHOT_TYPE:
+        case EN_AUTOPGAMMA_H_K_C_TYPE2:
+        case EN_AUTOPGAMMA_H_K_C_TYPE3:
+        case EN_AUTOPGAMMA_CSOT_TYPE8:
+        case EN_AUTOPGAMMA_CSOT_TYPE9:
+        case EN_AUTOPGAMMA_CSOT_TYPE10:
+        case EN_AUTOPGAMMA_CHOT_TYPE2:
+        case EN_AUTOPGAMMA_CSOT_TYPE11:
+        case EN_AUTOPGAMMA_CSOT_TYPE12:
+        case EN_AUTOPGAMMA_CSOT_TYPE13:
+        case EN_AUTOPGAMMA_H_K_C_TYPE4:
+        case EN_AUTOPGAMMA_H_K_C_TYPE5:
+        case EN_AUTOPGAMMA_H_K_C_TYPE6:
+        case EN_AUTOPGAMMA_H_K_C_TYPE7:
+        case EN_AUTOPGAMMA_CSOT_TYPE15:
+        case EN_AUTOPGAMMA_CSOT_TYPE16:
         {
             #if CONFIG_SPI_FLASH
             if (init_spi_flash() != TRUE)
             {
-                UBOOT_DEBUG("init_spi_flash error!\n");
+                UBOOT_ERROR("init_spi_flash error!\n");
                 return -ENXIO;
             }
             read_spi_flash(rd_buffer, gamma_address, auto_gamma_data_len);
             UBOOT_DUMP(rd_buffer, auto_gamma_data_len);
             #else
-            UBOOT_DEBUG("need CONFIG_SPI_FLASH!\n");
+            UBOOT_ERROR("need CONFIG_SPI_FLASH!\n");
                 return -ENXIO;
             #endif
             UBOOT_DEBUG("Auto P-gamma data read from SPI flash!!!\n");
@@ -575,13 +940,13 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
             UBOOT_DEBUG("read MultiByte BusID %d, SlaveID 0x%02x, Offset=0x%lx, Size=%d\n ", u16BusID, CSOT_AUTOPGAMMA_EEPROM_ADDR, gamma_address, auto_gamma_data_len);
             bRetE = _mtk_pnl_cust_eeprom_pageRead(gamma_address, rd_buffer, auto_gamma_data_len, (MS_U8)u16BusID);
             if (bRetE)
-                UBOOT_DEBUG("Auto P-gamma data read from eeprom fail!!! \n");
+                UBOOT_ERROR("Auto P-gamma data read from eeprom fail!!! \n");
             else
                 UBOOT_DEBUG("Auto P-gamma data read from eeprom success!! \n");
         }
         break;
         default:
-              UBOOT_DEBUG("Not support Auto-Pgamma=%d\n", etype);
+              UBOOT_ERROR("Not support Auto-Pgamma=%d\n", etype);
         break;
     }
 
@@ -593,16 +958,29 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
     }
     if ((u32TempSum1 == 0) || (u32TempSum2 == auto_gamma_data_len * 0xFF))
     {
-        UBOOT_DEBUG("Read invalid values !!! \n");
+        UBOOT_ERROR("Read invalid values !!! \n");
         return -EINVAL;
     }
 
     switch (etype)
     {
         case EN_AUTOPGAMMA_H_K_C_TYPE:
+        case EN_AUTOPGAMMA_H_K_C_TYPE4:
+        case EN_AUTOPGAMMA_H_K_C_TYPE5:
+        case EN_AUTOPGAMMA_H_K_C_TYPE6:
+        case EN_AUTOPGAMMA_H_K_C_TYPE7:
         {
-            UBOOT_DEBUG("Get auto gamma data success!!! \n");
-            memcpy(wr_buffer, rd_buffer, auto_gamma_data_len);
+            u8CheckSum = (rd_buffer[1] + rd_buffer[2]) & 0xFF;
+            if(u8CheckSum == rd_buffer[0])
+            {
+                UBOOT_DEBUG("Auto P-gamma checksum is correct!!! \n");
+                memcpy(wr_buffer, rd_buffer, auto_gamma_data_len);
+            }
+            else
+            {
+                UBOOT_ERROR("Auto P-gamma checksum data is invalid!!! \n");
+                return -EINVAL;
+            }
         }
         break;
         case EN_AUTOPGAMMA_CSOT_TYPE1:
@@ -611,12 +989,22 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
         case EN_AUTOPGAMMA_CSOT_TYPE4:
         case EN_AUTOPGAMMA_CSOT_TYPE5:
         case EN_AUTOPGAMMA_CSOT_TYPE6:
+        case EN_AUTOPGAMMA_CSOT_TYPE7:
+        case EN_AUTOPGAMMA_CHOT_TYPE:
+        case EN_AUTOPGAMMA_CSOT_TYPE8:
+        case EN_AUTOPGAMMA_CSOT_TYPE9:
+        case EN_AUTOPGAMMA_CSOT_TYPE10:
+        case EN_AUTOPGAMMA_CSOT_TYPE11:
+        case EN_AUTOPGAMMA_CSOT_TYPE12:
+        case EN_AUTOPGAMMA_CSOT_TYPE13:
+        case EN_AUTOPGAMMA_CSOT_TYPE15:
+        case EN_AUTOPGAMMA_CSOT_TYPE16:
         {
             crc_high_address = auto_gamma_data_len - 2;
             crc_low_address  = auto_gamma_data_len - 1;
             if ((crc_high_address >= AUTOPGAMMA_BUFFER_SIZE) || (crc_low_address >= AUTOPGAMMA_BUFFER_SIZE))
             {
-                UBOOT_DEBUG("Auto Pgamma crc address is invalid!!! \n");
+                UBOOT_ERROR("Auto Pgamma crc address is invalid!!! \n");
                 return -EINVAL;
             }
             sample_crc16 = (((MS_U16)rd_buffer[crc_high_address]) << 8) + rd_buffer[crc_low_address];
@@ -624,18 +1012,81 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
             UBOOT_DEBUG("sample_crc16=0x%x   cal_crc16=0x%x \n",sample_crc16, cal_crc16);
             if (sample_crc16 == cal_crc16)
             {
-                UBOOT_DEBUG("Get auto gamma data success!!! \n");
+                UBOOT_DEBUG("Auto P-gamma CRC is correct!!! \n");
                 memcpy(wr_buffer, rd_buffer, auto_gamma_data_len);
             }
             else
             {
-                UBOOT_DEBUG("Auto Pgamma data is invalid!!! \n");
+                UBOOT_ERROR("Auto P-gamma CRC is invalid!!! \n");
                 return -EINVAL;
             }
         }
         break;
+        case EN_AUTOPGAMMA_CHOT_TYPE2:
+        {
+            //0xFE000~0xFE004: VCOM
+            //0xFE005~0xFE019: Gamma
+            //0xFE01A~0xFE01B: CRC
+            //0xFE01C: AVDD
+            //CRC are the calculate result of data 0xFE000~0xFE019 & 0xFE01C
+            MS_U16 avdd_address = auto_gamma_data_len - 1;
+            // use temp_buffer to store VCOM/Gamma/AVDD data for calculate CRC check use
+            MS_U8  temp_buffer[AUTOPGAMMA_BUFFER_SIZE] = {0};
+            MS_U16 auto_gamma_data_no_CRC_Data_len = (auto_gamma_data_len - 2); // (data length) - (CRC 2 bytes)
+            MS_U16 temp_buffer_last_addr = auto_gamma_data_no_CRC_Data_len - 1;
+            if ((avdd_address >= AUTOPGAMMA_BUFFER_SIZE) || ( temp_buffer_last_addr >= AUTOPGAMMA_BUFFER_SIZE))
+            {
+                UBOOT_ERROR("Auto Pgamma address is invalid!!! \n");
+                return -EINVAL;
+            }
+            memcpy(temp_buffer, rd_buffer, auto_gamma_data_no_CRC_Data_len);
+            // replace the data value of the last address to be AVDD (0xFE01C) data to do CRC calculate check
+            temp_buffer[temp_buffer_last_addr] = rd_buffer[avdd_address];
+            UBOOT_DEBUG("temp buffer avdd data=0x%x   temp buffer length=0x%x \n",temp_buffer[temp_buffer_last_addr], auto_gamma_data_no_CRC_Data_len);
+
+            crc_high_address = auto_gamma_data_len - 3;
+            crc_low_address  = auto_gamma_data_len - 2;
+            sample_crc16 = (((MS_U16)rd_buffer[crc_high_address]) << 8) + rd_buffer[crc_low_address];
+            cal_crc16 = CSOT_Cal_CRC16(temp_buffer, auto_gamma_data_no_CRC_Data_len);
+            UBOOT_DEBUG("sample_crc16=0x%x   cal_crc16=0x%x \n",sample_crc16, cal_crc16);
+            if (sample_crc16 == cal_crc16)
+            {
+                UBOOT_DEBUG("Auto P-gamma CRC is correct!!! \n");
+                memcpy(wr_buffer, rd_buffer, auto_gamma_data_len);
+            }
+            else
+            {
+                UBOOT_ERROR("Auto P-gamma CRC is invalid!!! \n");
+                return -EINVAL;
+            }
+        }
+        break;
+        case EN_AUTOPGAMMA_H_K_C_TYPE2:
+        {
+            crc_high_address = 0;
+            crc_low_address  = 1;
+            sample_crc16 = (((MS_U16)rd_buffer[crc_high_address]) << 8) + rd_buffer[crc_low_address];
+            cal_crc16 = HKC_Cal_CRC16(&rd_buffer[2], (HKC_GAMMA_ADDR_END-HKC_VCOM_ADDR+1));
+            if (sample_crc16 == cal_crc16)
+            {
+                UBOOT_DEBUG("Auto P-gamma CRC is correct!!! \n");
+                memcpy(wr_buffer, rd_buffer, auto_gamma_data_len);
+            }
+            else
+            {
+                UBOOT_ERROR("Auto P-gamma CRC is invalid!!! \n");
+                return -EINVAL;
+            }
+        }
+        break;
+        case EN_AUTOPGAMMA_H_K_C_TYPE3:
+        {
+            UBOOT_DEBUG("Auto P-gamma no need to calculate CRC, get auto gamma data success!!! \n");
+            memcpy(wr_buffer, rd_buffer, auto_gamma_data_len);
+        }
+        break;
         default:
-            UBOOT_DEBUG("Not support Auto-Pgamma=%d\n", etype);
+            UBOOT_ERROR("Not support Auto-Pgamma=%d\n", etype);
         break;
     }
 
@@ -643,6 +1094,40 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
     switch(etype)
     {
         case EN_AUTOPGAMMA_H_K_C_TYPE:
+        {
+            //Convert to CS602 format
+            #define VCOM_CODE_MAX   127  //according to spec
+            #define VCOM_VOLT_MAX   7541  //Max x1000
+            #define VCOM_VOLT_MIN   5873  //Min x1000
+            #define VCOM_VOLT_DIFF  (VCOM_VOLT_MAX - VCOM_VOLT_MIN)  //(Max - Min)
+
+            MS_U8  u8CS602_GLDO_CODE = 0;
+            MS_U16 u16CS602_GLDO_Volt = 0;
+            MS_U16 u16CS602_VCOM_CODE = 0;
+
+            u8VcomCode = wr_buffer[2];
+            u8VcomCode = u8VcomCode >> 1; //bit0 is invalid
+            u16VcomVolt = (VCOM_VOLT_DIFF * u8VcomCode) / VCOM_CODE_MAX + VCOM_VOLT_MIN;
+            UBOOT_DEBUG("u8VcomCode = 0x%02x, u16VcomVolt = %d.\n", u8VcomCode << 1, u16VcomVolt);
+
+            u8CS602_GLDO_CODE = bin_buf[0x0A] & 0x1F;
+            u16CS602_GLDO_Volt = 13000 + (bin_buf[0x0A] & 0x1F) * 200;
+            UBOOT_DEBUG("u8CS602_GLDO_CODE = 0x%02x, u16CS602_GLDO_Volt = %d.\n",
+                u8CS602_GLDO_CODE, u16CS602_GLDO_Volt);
+
+            u16CS602_VCOM_CODE = ((u16VcomVolt * 1024) / u16CS602_GLDO_Volt) - 1;
+            UBOOT_DEBUG("u16CS602_VCOM_CODE = 0x%x.\n", u16CS602_VCOM_CODE);
+
+            bin_buf[CS602_VCOM1_ADDR_START] = (bin_buf[CS602_VCOM1_ADDR_START] & 0xC0) +
+                ((u16CS602_VCOM_CODE >> 4) & 0x3F);
+            bin_buf[CS602_VCOM1_ADDR_END]   = (bin_buf[CS602_VCOM1_ADDR_END] & 0x0F) +
+                ((u16CS602_VCOM_CODE & 0x0F) << 4);
+            UBOOT_DEBUG("bin_buf[0x%02x] = 0x%02x.\n",CS602_VCOM1_ADDR_START,
+                bin_buf[CS602_VCOM1_ADDR_START]);
+            UBOOT_DEBUG("bin_buf[0x%02x] = 0x%02x.\n",CS602_VCOM1_ADDR_END,
+                bin_buf[CS602_VCOM1_ADDR_END]);
+        }
+        break;
         case EN_AUTOPGAMMA_CSOT_TYPE1:
         case EN_AUTOPGAMMA_CSOT_TYPE2:
         case EN_AUTOPGAMMA_CSOT_TYPE3:
@@ -667,7 +1152,8 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
             {
                 bin_buf[i] = wr_buffer[i];
             }
-            bin_buf[CS602_GLD0_ADDR] = wr_buffer[CS602_GLD0_ADDR];
+            //only need to apply GLD0[4:0], the rest use original value.
+            bin_buf[CS602_GLD0_ADDR] = (bin_buf[CS602_GLD0_ADDR]&0xE0) | (wr_buffer[CS602_GLD0_ADDR]&0x1F);
         }
         break;
         case EN_AUTOPGAMMA_CSOT_TYPE6:
@@ -688,8 +1174,983 @@ static int _mtk_pnl_cust_ic_auto_p_gamma(st_cust_ic_info *cust_ic, unsigned char
             bin_buf[0x1E] = wr_buffer[0x12];
         }
         break;
+        case EN_AUTOPGAMMA_CSOT_TYPE7:
+        case EN_AUTOPGAMMA_CHOT_TYPE:
+        {
+            unsigned long long GLDO_Vx100000 = 0;
+            unsigned long long AVDD_Vx100000 = 0;
+            unsigned i;
+            unsigned int gamma_n1;
+            unsigned int gamma_n2;
+
+            unsigned char vcom1 = 0;
+            unsigned long long vcom_max_Vx100000 = 0;
+            unsigned long long vcom_min_Vx100000 = 0;
+            unsigned short eeprom_vcom1 = 0;
+            unsigned long long vcom1_Vx100000 = 0;
+
+            unsigned char gamma_start = 0;
+            unsigned char gamma_size = 0;
+            unsigned char vcom_start = 0;
+            unsigned char vcom_end = 0;
+            int ret = -1;
+
+            // Transform GAMMA/VCOM value from spi EEPROM to TC901
+            // All voltage below are multiply by 100000 to avoid losing precise during division
+
+            // EEPROM value for gamma/vcom voltage need to be calculate by gldo store on EEPROM
+            // gldo voltage = 13.0V + (0.2 * gldo)
+            if (etype == EN_AUTOPGAMMA_CSOT_TYPE7){
+                GLDO_Vx100000 = 1300000 + ((wr_buffer[CS602_GLD0_ADDR] & 0x1F) * 20000);
+                gamma_start = CS602_GAMMA_ADDR_START;
+                gamma_size = ((CS602_GAMMA_ADDR_END-CS602_GAMMA_ADDR_START)+1);
+                vcom_start = CS602_VCOM1_ADDR_START;
+                vcom_end = CS602_VCOM1_ADDR_END;
+            }else if (etype == EN_AUTOPGAMMA_CHOT_TYPE){
+                GLDO_Vx100000 = 1500000;
+                gamma_start = CHOT_GAMMA_ADDR_START;
+                gamma_size = ((CHOT_GAMMA_ADDR_END-CHOT_GAMMA_ADDR_START)+1);
+                vcom_start = CHOT_VCOM1_ADDR_START;
+                vcom_end = CHOT_VCOM1_ADDR_END;
+            }
+
+            // gamma/vcom voltage set to TC901 need to be calculate by avdd voltage on TC901
+            // avdd voltage = 13.5V + (0.1 * avdd)
+            AVDD_Vx100000 = 1350000 + ((bin_buf[TC901_AVDD_REG] & 0x3F) * 10000);
+
+            UBOOT_DEBUG("avdd=%llu.%05lluV(0x%x) gldo=%llu.%05lluV(0x%x)\n",
+            (AVDD_Vx100000 / 100000), (AVDD_Vx100000 % 100000), (bin_buf[TC901_AVDD_REG] & 0x3F),
+            (GLDO_Vx100000 / 100000), (GLDO_Vx100000 % 100000), (wr_buffer[CS602_GLD0_ADDR] & 0x1F));
+
+            for (i = 0; i < (gamma_size / 3); i++) {
+                // For every 3 bytes, contains 2 gamma value by below allocation
+                // EEPROM     bits    data types      bits
+                // gamma[x+0] [5:0] | eeprom_gamma_n1 [9:4]
+                // gamma[x+1] [4:7] | eeprom_gamma_n1 [3:0]
+                //            [1:0] | eeprom_gamma_n2 [9:8]
+                // gamma[x+2] [7:0] | eeprom_gamma_n2 [7:0]
+                unsigned int offset = gamma_start + (i * 3);
+                unsigned short eeprom_gamma_n1 = ((wr_buffer[offset] & 0x3F) << 4) + ((wr_buffer[(offset + 1)] & 0xF0) >> 4);
+                unsigned short eeprom_gamma_n2 = ((wr_buffer[(offset + 1)] & 0x03) << 8) + wr_buffer[(offset + 2)];
+
+                // gamma voltage = (eeprom_gamma + 1) * avdd_V / 1024
+                unsigned long long gamma_n1_Vx100000 = ((eeprom_gamma_n1 + 1) * GLDO_Vx100000) / 1024;
+                unsigned long long gamma_n2_Vx100000 = ((eeprom_gamma_n2 + 1) * GLDO_Vx100000) / 1024;
+
+                // res4_V = AVDD_V / 1024
+                // GAMMAn1 = GAMMA_n1_V / res4_V = (GAMMA_n1_V) * 1024 / AVDD_V
+                gamma_n1 = (unsigned int)(gamma_n1_Vx100000 * 1024 / AVDD_Vx100000);
+                gamma_n2 = (unsigned int)(gamma_n2_Vx100000 * 1024 / AVDD_Vx100000);
+
+                UBOOT_DEBUG("GAMMA%02d=%02llu.%05lluV(eeprom:0x%03x tc901:0x%03x)\n",
+                ((i * 2) + 1), (gamma_n1_Vx100000 / 100000), (gamma_n1_Vx100000 % 100000) , eeprom_gamma_n1, gamma_n1);
+                UBOOT_DEBUG("GAMMA%02d=%02llu.%05lluV(eeprom:0x%03x tc901:0x%03x)\n",
+                ((i * 2) + 2), (gamma_n2_Vx100000 / 100000), (gamma_n2_Vx100000 % 100000) , eeprom_gamma_n2, gamma_n2);
+
+                // remap 2 gamma setting back to 3 bytes
+                wr_buffer[offset]       = ((gamma_n1 & 0x3F0) >> 4);
+                wr_buffer[(offset + 1)] = ((gamma_n1 & 0x00F) << 4) + ((gamma_n2 & 0x300) >> 8);
+                wr_buffer[(offset + 2)] =  (gamma_n2 & 0x0FF);
+            }
+
+            //compare TC901 i2c eeprom and SPI flash transfer format data
+            ret = memcmp(&r_data[TC901_GAMMA_REGS], &wr_buffer[gamma_start], sizeof(unsigned char)*gamma_size);
+            memcpy(&bin_buf[TC901_GAMMA_REGS], &wr_buffer[gamma_start], sizeof(unsigned char)*gamma_size);
+            UBOOT_DEBUG("TC901 gamma data is : %s\n", (ret==0) ? "same": "different");
+
+            // vcom_max voltage = VCOM_MAX * avdd_V / 128
+            vcom_max_Vx100000 = ((bin_buf[TC901_VCOM_MAX_REG] & 0x7F) + 1) * AVDD_Vx100000 / 128;
+            // vcom_min voltage = VCOM_MIN * avdd_V / 128
+            vcom_min_Vx100000 = (bin_buf[TC901_VCOM_MIN_REG] & 0x7F) * AVDD_Vx100000 / 128;
+
+            // EEPROM   bits    data types    bits
+            // vcom[0]  [5:0] | eeprom_vcom1  [9:4]
+            // vcom[1]  [4:7] | eeprom_vcom1  [3:0]
+            eeprom_vcom1 = ((wr_buffer[vcom_start] & 0x3F) << 4) + ((wr_buffer[vcom_end] & 0xF0) >> 4);
+            // vcom voltage = (eeprom_vcom + 1) * avdd_V / 1024
+            vcom1_Vx100000 = ((eeprom_vcom1 + 1) * GLDO_Vx100000) / 1024;
+
+            // res1_V = (vcom_max_V - vcom_min_V) / 127
+            // vcom1 = (vcom1_Vx100000 - vcom_min_V) / res1_V = (vcom1_Vx100000 - vcom_min_V) * 127 / (vcom_max_V - vcom_min_V)
+            vcom1 = (unsigned char)((vcom1_Vx100000 - vcom_min_Vx100000) * 127 / (vcom_max_Vx100000 - vcom_min_Vx100000));
+
+            UBOOT_DEBUG("vcom_max=%llu.%05lluV(0x%x) vcom_min=%llu.%05lluV(0x%x) vcom1=%llu.%05lluV(0x%x) eeprom_vcom1=0x%x\n",
+            (vcom_max_Vx100000 / 100000), (vcom_max_Vx100000 % 100000), (bin_buf[TC901_VCOM_MAX_REG] & 0x7F),
+            (vcom_min_Vx100000 / 100000), (vcom_min_Vx100000 % 100000), (bin_buf[TC901_VCOM_MIN_REG] & 0x7F),
+            (vcom1_Vx100000    / 100000), (vcom1_Vx100000    % 100000), vcom1, eeprom_vcom1);
+
+            //compare TC901 i2c eeprom and SPI flash transfer format data
+            bin_buf[TC901_VCOM1_REG] = vcom1;
+            UBOOT_DEBUG("TC901 vcom data is : %s\n", (vcom1 == r_data[TC901_VCOM1_REG]) ? "same": "different");
+        }
+        break;
+        case EN_AUTOPGAMMA_CSOT_TYPE10:
+        {
+            unsigned long long  GLDO_Vx100000 = 0;
+            unsigned long long  AVDD_Vx100000 = 0;
+            unsigned i;
+            unsigned int  gamma_n1;
+            unsigned int  gamma_n2;
+
+            unsigned char vcom1 = 0;
+            unsigned long long  vcom_max_Vx100000 = 0;
+            unsigned long long  vcom_min_Vx100000 = 0;
+            unsigned short eeprom_vcom1 = 0;
+            unsigned long long  vcom1_Vx100000 = 0;
+
+            unsigned char gamma_start = 0;
+            unsigned char gamma_size = 0;
+            unsigned char vcom_start = 0;
+            unsigned char vcom_end = 0;
+            int ret = -1;
+
+            // Transform GAMMA/VCOM value from spi EEPROM to TC901/G2734B
+            // All voltage below are multiply by 100000 to avoid losing precise during division
+
+            // EEPROM value for gamma/vcom voltage need to be calculate by gldo store on EEPROM
+            // gldo voltage = GLDO + (0.2 * gldo) // GLOD provided by Panel vender,
+            // EN_AUTOPGAMMA_CSOT_TYPE10 case: GLDO 17.0V
+            GLDO_Vx100000 = 1080000 + ((wr_buffer[CS602C_GLD0_ADDR] & 0x1F) * 20000);
+            gamma_start = CS602C_GAMMA_ADDR_START;
+            gamma_size = ((CS602C_GAMMA_ADDR_END-CS602C_GAMMA_ADDR_START)+1);
+            vcom_start = CS602C_VCOM1_ADDR_START;
+            vcom_end = CS602C_VCOM1_ADDR_END;
+
+            // gamma/vcom voltage set to TC901/G2734B need to be calculate by avdd voltage on TC901/G2734B
+            // avdd voltage = 13.5V + (0.1 * avdd)
+            AVDD_Vx100000 = 1350000 + ((bin_buf[G2734B_AVDD_REG] & 0x3F) * 10000);
+
+            UBOOT_DEBUG("avdd=%llu.%05lluV(0x%x) gldo=%llu.%05lluV(0x%x)\n",
+            (AVDD_Vx100000 / 100000), (AVDD_Vx100000 % 100000), (bin_buf[G2734B_AVDD_REG] & 0x3F),
+            (GLDO_Vx100000 / 100000), (GLDO_Vx100000 % 100000), (wr_buffer[CS602_GLD0_ADDR] & 0x1F));
+
+            for (i = 0; i < (gamma_size / 3); i++) {
+                // For every 3 bytes, contains 2 gamma value by below allocation
+                // EEPROM     bits    data types      bits
+                // gamma[x+0] [5:0] | eeprom_gamma_n1 [9:4]
+                // gamma[x+1] [4:7] | eeprom_gamma_n1 [3:0]
+                //            [1:0] | eeprom_gamma_n2 [9:8]
+                // gamma[x+2] [7:0] | eeprom_gamma_n2 [7:0]
+                unsigned int offset = gamma_start + (i * 3);
+                unsigned short eeprom_gamma_n1 = ((wr_buffer[offset] & 0x3F) << 4) + ((wr_buffer[(offset + 1)] & 0xF0) >> 4);
+                unsigned short eeprom_gamma_n2 = ((wr_buffer[(offset + 1)] & 0x03) << 8) + wr_buffer[(offset + 2)];
+
+                // gamma voltage = (eeprom_gamma + 1) * avdd_V / 1024
+                unsigned long long  gamma_n1_Vx100000 = ((eeprom_gamma_n1 + 1) * GLDO_Vx100000) / 1024;
+                unsigned long long  gamma_n2_Vx100000 = ((eeprom_gamma_n2 + 1) * GLDO_Vx100000) / 1024;
+
+                // res4_V = AVDD_V / 1024
+                // GAMMAn1 = GAMMA_n1_V / res4_V = (GAMMA_n1_V) * 1024 / AVDD_V
+                gamma_n1 = (unsigned int)(gamma_n1_Vx100000 * 1024 / AVDD_Vx100000);
+                gamma_n2 = (unsigned int)(gamma_n2_Vx100000 * 1024 / AVDD_Vx100000);
+
+                UBOOT_DEBUG("GAMMA%02d=%02llu.%05llu(eeprom:0x%03x G2734B:0x%03x)\n",
+                ((i * 2) + 1), (gamma_n1_Vx100000 / 100000), (gamma_n1_Vx100000 % 100000) , eeprom_gamma_n1, gamma_n1);
+                UBOOT_DEBUG("GAMMA%02d=%02llu.%05lluV(eeprom:0x%03x G2734B:0x%03x)\n",
+                ((i * 2) + 2), (gamma_n2_Vx100000 / 100000), (gamma_n2_Vx100000 % 100000) , eeprom_gamma_n2, gamma_n2);
+
+                // remap 2 gamma setting back to 3 bytes
+                wr_buffer[offset]       = ((gamma_n1 & 0x3F0) >> 4);
+                wr_buffer[(offset + 1)] = ((gamma_n1 & 0x00F) << 4) + ((gamma_n2 & 0x300) >> 8);
+                wr_buffer[(offset + 2)] =  (gamma_n2 & 0x0FF);
+            }
+
+            //DATA MAPPING
+            {
+                /************************************************************************************************
+                * G2734B case
+                * G2734B_GAMMA_REGS_D0(=TC901_GAMMA_REGS) from 0x13 to 0x27, 21 bytes for 14 GAMMAs (GM1~GM14)
+                * Panel flash Gamma only has 10 GAMMAS mapping to GM1,3,4,5,7,8,10,11,12,14 for 10 GAMMAS
+                * GM2,GM6,GM9,GM13 default values are 0
+                * +=======PMIC DATA==========================+==+====PANEL DATA===========================================+
+                * |PMIC GAMMA DATA                           |  | PANEL GAMMA DATA (no GM2,6,9,13)                        |
+                * |PMIC_GM1~GM14              Total:14 GM    |  | PANEL_GM1,3,4,5,7,8,10,11,12,14  Total:10 GM            |
+                * +==========================================+  +=========================================================+
+                * |D2        | D1                |  D0       |  |D2  offset 0x13   | D1  offset 0x12   |  D0  offset 0x11 |
+                * |----------|-------------------|-----------|  |------------------|-------------------|------------------|
+                * |G2[7:0]   | G1[3:0] : G2[9:8] |  G1[9:4]  |  |G3[7:0]           | G1[3:0] : G3[9:8] |  G1[9:4]         |
+                * |1111:1111 | 1111    : 0011    |  0011:1111|  |1111:1111         | 1111    : 0011    |  0011:1111       |
+                * |==========|===================|===========|  |==================|===================|==================|
+                * |D5        | D4                |  D3       |  |D5  offset ox16   | D4  offset 0x15   |  D3  offset 0x14 |
+                * |----------|-------------------|-----------|  |------------------|-------------------|------------------|
+                * |G4[7:0]   | G3[3:0] : G4[9:8] |  G3[9:4]  |  |G5[7:0]           | G4[3:0] : G5[9:8] |  G4[9:4]         |
+                * |1111:1111 | 1111    : 0011    |  0011:1111|  |1111:1111         | 1111    : 0011    |  0011:1111       |
+                * |==========|===================|===========|  |==================|===================|==================|
+                * |D8        | D7                |  D6       |  |D8  offset 0x19   | D7  offset 0x18   |  D6  offset 0x17 |
+                * |----------|-------------------|-----------|  |------------------|-------------------|------------------|
+                * |G6[7:0]   | G5[3:0] : G6[9:8] |  G5[9:4]  |  |G8[7:0]           | G7[3:0] : G8[9:8] |  G7[9:4]         |
+                * |1111:1111 | 1111    : 0011    |  0011:1111|  |1111:1111         | 1111    : 0011    |  0011:1111       |
+                * |==========|===================|===========|  |==================|===================|==================|
+                * |D11       | D10               |  D9       |  |D11  offset 0x1C  | D10  offset 0x1B  |  D9  offset 0x1A |
+                * |----------|-------------------|-----------|  |------------------|-------------------|------------------|
+                * |G8[7:0]   | G7[3:0] : G8[9:8] |  G7[9:4]  |  |G11[7:0]          | G10[3:0]: G11[9:8]|  G10[9:4]        |
+                * |1111:1111 | 1111    : 0011    |  0011:1111|  |1111:1111         | 1111    : 0011    |  0011:1111       |
+                * |==========|===================|===========|  |==================|===================|==================|
+                * |D14       | D13               |  D12      |  |D14  offset 0x1F  | D13  offset 0x1E  |  D12 offset 0x1D |
+                * |----------|-------------------|-----------|  |------------------|-------------------|------------------|
+                * |G10[7:0]  | G9[3:0] : G10[9:8]|  G9[9:4]  |  |G14[7:0]          | G12[3:0]: G14[9:8]|  G12[9:4]        |
+                * |1111:1111 | 1111    : 0011    |  0011:1111|  |1111:1111         | 1111    : 0011    |  0011:1111       |
+                * |==========|===================|===========|  +==================|===================|==================+
+                * |D17       | D16               |  D15      |
+                * |----------|-------------------|-----------|
+                * |G12[7:0]  | G11[3:0]: G12[9:8]|  G11[9:4] |
+                * |1111:1111 | 1111    : 0011    |  0011:1111|
+                * |==========|===================|===========|
+                * |D20       | D19               |  D18      |
+                * |----------|-------------------|-----------|
+                * |G14[7:0]  | G13[3:0]: G14[9:8]|  G13[9:4] |
+                * |1111:1111 | 1111    : 0011    |  0011:1111|
+                * +==========================================+
+                *
+                * +========================================  Data Transfer calculate  ===============================================++
+                * ||    PMIC eeprom  bin                               || PNL flash                                                  ||
+                * |+-----------------------------------------------------------------------------------------------------------------||
+                * ||Data | PMIC offset| PMIC Data                      || PANEL Data offset                                          ||
+                * ||     | (reg addr) |                                ||                                                            ||
+                * |+=================================================================================================================+|
+                * ||                  | high byte      |      low byte || high byte                    | low byte                    ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D0  | 0x13       |           PMIC_GM1[9:4]        ||                       PANAL_GM1[9:4](offset 0x11)          ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D1  | 0x14       | PMIC_GM1[3:0]  | PMIC_GM2[9:8] || PANEL_GM1[3:0] (offset 0x12) | PMIC_GM2[9:8]               ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D2  | 0x15       |           PMIC_GM2[7:0]        ||                       PMIC_GM2[7:0]                        ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D3  | 0x16       |           PMIC_GM3[9:4]  |     || PANEL_GM3[9:8] (offset 0x12) | PANEL_GM3[7:4](offset 0x13) ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D4  | 0x17       | PMIC_GM3[3:0]  | PMIC_GM4[9:8] || PANEL_GM3[3:0] (offset 0x13) | PANEL_GM4[9:8](offset 0x14) ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D5  | 0x18       |           PMIC_GM4[7:0]  |     || PANEL_GM4[7:4] (offset 0x14) | PANEL_GM4[3:0](offset 0x15) ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D6  | 0x19       |           PMIC_GM5[9:4]  |     || PANEL_GM5[9:8] (offset 0x15) | PANEL_GM5[7:4](offset 0x16) ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D7  | 0x1A       | PMIC_GM5[3:0]  | PMIC_GM6[9:8] || PANEL_GM5[3:0] (offset 0x16) | PMIC_GM6[9:8]               ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D8  | 0x1B       |           PMIC_GM6[7:0]  |     ||                       PMIC_GM6[7:0]                        ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D9  | 0x1C       |           PMIC_GM7[9:4]  |     ||                       PANEL_GM7[9:4](offset 0x17)          ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D10 | 0x1D       | PMIC_GM7[3:0]  | PMIC_GM8[9:8] || PANEL_GM7[3:0] (offset 0x18) | PANEL_GM8[9:8](offset 0x18) ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D11 | 0x1E       |           PMIC_GM8[7:0]  |     ||               PANEL_GM8[7:0](offset 0x19)                  ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D12 | 0x1F       |           PMIC_GM9[9:4]  |     ||                       PMIC_GM9[9:4]                        ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D13 | 0x20       | PMIC_GM9[3:0]  | PMIC_GM10[9:8]|| PMIC_GM9[3:0]                | PANEL_GM10[9:8](offset 0x1A)||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D14 | 0x21       |           PMIC_GM10[7:0] |     || PANEL_GM10[7:4](offset 0x1A) | PANEL_GM10[3:0](offset 0x1B)||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D15 | 0x22       |           PMIC_GM11[9:4] |     || PANEL_GM11[9:8](offset 0x1B) | PANEL_GM10[7:4](offset 0x1C)||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D16 | 0x23       | PMIC_GM11[3:0] | PMIC_GM12[9:8]|| PANEL_GM11[3:0](offset 0x1C) | PANEL_GM12[9:8](offset 0x1D)||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D17 | 0x24       |           PMIC_GM12[7:0] |     || PANEL_GM12[7:4](offset 0x1D) | PANEL_GM12[3:0](offset 0x1E)||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D18 | 0x25       |           PMIC_GM13[9:4] |     ||                       PMIC_GM13[9:4]                       ||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D19 | 0x26       | PMIC_GM13[3:0] | PMIC_GM14[9:8]|| PMIC_GM13[3:0]               | PANEL_GM14[9:8](offset 0x1E)||
+                * |+-----------------------------------------------------------------------------------------------------------------+|
+                * || D20 | 0x27       |           PMIC_GM14[7:0] |     ||                       PANEL_GM14[7:0](offset 0x1F)         ||
+                * |+=================================================================================================================+|
+                ************************************************************************************************/
+                bin_buf[G2734B_GAMMA_REGS_D0]  = wr_buffer[CS602C_GAMMA_ADDR_11];
+                bin_buf[G2734B_GAMMA_REGS_D1]  = (wr_buffer[CS602C_GAMMA_ADDR_12] & 0xF0); //Low byte GM2 default value ares 0
+                bin_buf[G2734B_GAMMA_REGS_D2]  = (bin_buf[G2734B_GAMMA_REGS_D2] & 0x00); //GM2 default values are 0
+                bin_buf[G2734B_GAMMA_REGS_D3]  = ((wr_buffer[CS602C_GAMMA_ADDR_12] & 0x03) << 4) + ((wr_buffer[CS602C_GAMMA_ADDR_13] & 0xF0) >> 4);
+                bin_buf[G2734B_GAMMA_REGS_D4]  = ((wr_buffer[CS602C_GAMMA_ADDR_13] & 0x0F) << 4) + ((wr_buffer[CS602C_GAMMA_ADDR_14] & 0x30) >> 4);
+                bin_buf[G2734B_GAMMA_REGS_D5]  = ((wr_buffer[CS602C_GAMMA_ADDR_14] & 0x0F) << 4) + ((wr_buffer[CS602C_GAMMA_ADDR_15] & 0xF0) >> 4);
+                bin_buf[G2734B_GAMMA_REGS_D6]  = ((wr_buffer[CS602C_GAMMA_ADDR_15] & 0x03) << 4) + ((wr_buffer[CS602C_GAMMA_ADDR_16] & 0xF0) >> 4);
+                bin_buf[G2734B_GAMMA_REGS_D7]  = ((wr_buffer[CS602C_GAMMA_ADDR_16] & 0x0F) << 4) + (bin_buf[G2734B_GAMMA_REGS_D7] & 0x00); //Low byte GM6 default value ares 0
+                bin_buf[G2734B_GAMMA_REGS_D8]  = (bin_buf[G2734B_GAMMA_REGS_D8] & 0x00); //GM6 default values are 0
+                bin_buf[G2734B_GAMMA_REGS_D9]  = wr_buffer[CS602C_GAMMA_ADDR_17];
+                bin_buf[G2734B_GAMMA_REGS_D10] = wr_buffer[CS602C_GAMMA_ADDR_18];
+                bin_buf[G2734B_GAMMA_REGS_D11] = wr_buffer[CS602C_GAMMA_ADDR_19];
+                bin_buf[G2734B_GAMMA_REGS_D12] = (bin_buf[G2734B_GAMMA_REGS_D12] & 0x00); //GM9 default values are 0
+                bin_buf[G2734B_GAMMA_REGS_D13] = ((bin_buf[G2734B_GAMMA_REGS_D13] & 0x00) << 4)  + ((wr_buffer[CS602C_GAMMA_ADDR_1A] & 0x30) >> 4); //High byte G19 default values are 0
+                bin_buf[G2734B_GAMMA_REGS_D14] = ((wr_buffer[CS602C_GAMMA_ADDR_1A] & 0x0F) << 4) + ((wr_buffer[CS602C_GAMMA_ADDR_1B] & 0xF0) >> 4);
+                bin_buf[G2734B_GAMMA_REGS_D15] = ((wr_buffer[CS602C_GAMMA_ADDR_1B] & 0x03) << 4) + ((wr_buffer[CS602C_GAMMA_ADDR_1C] & 0xF0) >> 4);
+                bin_buf[G2734B_GAMMA_REGS_D16] = ((wr_buffer[CS602C_GAMMA_ADDR_1C] & 0x0F) << 4) + ((wr_buffer[CS602C_GAMMA_ADDR_1D] & 0x30) >> 4);
+                bin_buf[G2734B_GAMMA_REGS_D17] = ((wr_buffer[CS602C_GAMMA_ADDR_1D] & 0x0F) << 4) + ((wr_buffer[CS602C_GAMMA_ADDR_1E] & 0xF0) >> 4);
+                bin_buf[G2734B_GAMMA_REGS_D18] = (bin_buf[G2734B_GAMMA_REGS_D18] & 0x00); //G13 default values are 0
+                bin_buf[G2734B_GAMMA_REGS_D19] = ((bin_buf[G2734B_GAMMA_REGS_D19] & 0x00) << 4)  + (wr_buffer[CS602C_GAMMA_ADDR_1E]& 0x03); //High byte G13 default values are 0
+                bin_buf[G2734B_GAMMA_REGS_D20] = wr_buffer[CS602C_GAMMA_ADDR_1F];
+
+                //compare G2734B the result of transfer format data from SPI flash and original i2c eeprom data
+                ret = memcmp(&bin_buf[G2734B_GAMMA_REGS_D0], &r_data[G2734B_GAMMA_REGS_D0], sizeof(unsigned char)*gamma_size);
+                UBOOT_DEBUG("G2734B gamma data is : %s\n", (ret==0) ? "same": "different");
+            }
+
+            // vcom_max voltage = VCOM_MAX * avdd_V / 128
+            vcom_max_Vx100000 = ((bin_buf[G2734B_VCOM_MAX_REG] & 0x7F) + 1) * AVDD_Vx100000 / 128;
+            // vcom_min voltage = VCOM_MIN * avdd_V / 128
+            vcom_min_Vx100000 = (bin_buf[G2734B_VCOM_MIN_REG] & 0x7F) * AVDD_Vx100000 / 128;
+
+            // EEPROM   bits    data types    bits
+            // vcom[0]  [5:0] | eeprom_vcom1  [9:4]
+            // vcom[1]  [4:7] | eeprom_vcom1  [3:0]
+            eeprom_vcom1 = ((wr_buffer[vcom_start] & 0x3F) << 4) + ((wr_buffer[vcom_end] & 0xF0) >> 4);
+            // vcom voltage = (eeprom_vcom + 1) * avdd_V / 1024
+            vcom1_Vx100000 = ((eeprom_vcom1 + 1) * GLDO_Vx100000) / 1024;
+
+            // res1_V = (vcom_max_V - vcom_min_V) / 127
+            // vcom1 = (vcom1_Vx100000 - vcom_min_V) / res1_V = (vcom1_Vx100000 - vcom_min_V) * 127 / (vcom_max_V - vcom_min_V)
+            vcom1 = (unsigned char)((vcom1_Vx100000 - vcom_min_Vx100000) * 127 / (vcom_max_Vx100000 - vcom_min_Vx100000));
+
+            UBOOT_DEBUG("vcom_max=%llu.%05lluV(0x%x) vcom_min=%llu.%05lluV(0x%x) vcom1=%llu.%05lluV(0x%x) eeprom_vcom1=0x%x\n",
+            (vcom_max_Vx100000 / 100000), (vcom_max_Vx100000 % 100000), (bin_buf[G2734B_VCOM_MAX_REG] & 0x7F),
+            (vcom_min_Vx100000 / 100000), (vcom_min_Vx100000 % 100000), (bin_buf[G2734B_VCOM_MIN_REG] & 0x7F),
+            (vcom1_Vx100000    / 100000), (vcom1_Vx100000    % 100000), vcom1, eeprom_vcom1);
+
+            //compare G2734B i2c eeprom and SPI flash transfer format data
+            bin_buf[G2734B_VCOM1_REG] = vcom1;
+            UBOOT_DEBUG("G2734B vcom data is : %s\n", (vcom1 == r_data[G2734B_VCOM1_REG]) ? "same": "different");
+        }
+        break;
+        case EN_AUTOPGAMMA_CHOT_TYPE2:
+        {
+            unsigned long long AVDD_Vx100000 = 0;
+            unsigned long long G2734B_AVDD_Vx100000 = 0;
+            unsigned i;
+            unsigned long long  gamma_n1;
+            unsigned long long  gamma_n2;
+
+            unsigned long long vcom1_Vx100000 = 0;
+            unsigned char G2734B_vcom1 = 0;
+            unsigned long long vcom_max_Vx100000 = 0;
+            unsigned long long vcom_min_Vx100000 = 0;
+            unsigned short eeprom_vcom1 = 0;
+
+            unsigned char gamma_start = 0;
+            unsigned char gamma_size = 0;
+            int ret = -1;
+            unsigned long long denominator_check = 0;
+
+            // Transform GAMMA/VCOM value from TC901 format to G2734B
+            // All voltage below are multiply by 100000 to avoid losing precise during division
+            gamma_start = CHOT_TYPE2_GAMMA_ADDR_START;
+            gamma_size = ((CHOT_TYPE2_GAMMA_ADDR_END-CHOT_TYPE2_GAMMA_ADDR_START)+1);
+
+            // for TC901 format cal use
+            // gamma/vcom voltage set to TC901 need to be calculate by avdd voltage on TC901
+            // avdd voltage = 13.5V + (0.1 * avdd)
+            AVDD_Vx100000 = 1350000 + ((wr_buffer[CHOT_TYPE2_AVDD_ADDR] & 0x3F) * 10000);
+
+            UBOOT_DEBUG("avdd=%llu.%05lluV(0x%x) \n",
+            (AVDD_Vx100000 / 100000), (AVDD_Vx100000 % 100000), (wr_buffer[CHOT_TYPE2_AVDD_ADDR] & 0x3F));
+
+            // for G2734B format transfer use
+            // gamma/vcom voltage set to G2734B need to be calculate by avdd voltage on G2734B
+            // avdd voltage = 13.5V + (0.1 * avdd)
+            G2734B_AVDD_Vx100000 = 1350000 + ((bin_buf[G2734B_AVDD_REG] & 0x3F) * 10000);
+
+            UBOOT_DEBUG("G2734B avdd=%llu.%05lluV(0x%x) \n",
+            (G2734B_AVDD_Vx100000 / 100000), (G2734B_AVDD_Vx100000 % 100000), (bin_buf[G2734B_AVDD_REG] & 0x3F));
+
+
+            for (i = 0; i < (gamma_size / 3); i++) {
+                // For every 3 bytes, contains 2 gamma value by below allocation
+                // EEPROM     bits    data types      bits
+                // gamma[x+0] [5:0] | eeprom_gamma_n1 [9:4]
+                // gamma[x+1] [4:7] | eeprom_gamma_n1 [3:0]
+                //            [1:0] | eeprom_gamma_n2 [9:8]
+                // gamma[x+2] [7:0] | eeprom_gamma_n2 [7:0]
+                unsigned int offset = gamma_start + (i * 3);
+                unsigned short eeprom_gamma_n1 = ((wr_buffer[offset] & 0x3F) << 4) + ((wr_buffer[(offset + 1)] & 0xF0) >> 4);
+                unsigned short eeprom_gamma_n2 = ((wr_buffer[(offset + 1)] & 0x03) << 8) + wr_buffer[(offset + 2)];
+
+                // 1. do TC901 format calculate
+                // res4_V = AVDD_V / 1024
+                // GM1~14 = Res4*GM_CODE, GM_CODE=eeprom_gamma_nX
+                unsigned long long gamma_n1_Vx100000 = (AVDD_Vx100000/1024) * eeprom_gamma_n1;
+                unsigned long long gamma_n2_Vx100000 = (AVDD_Vx100000/1024) * eeprom_gamma_n2;
+
+                UBOOT_DEBUG("GM_CODE%02d=%02d (HEX:0x%03x tc901 voltage:%02llu.%05lluV\n",
+                ((i * 2) + 1), eeprom_gamma_n1 , eeprom_gamma_n1, (gamma_n1_Vx100000 / 100000),(gamma_n1_Vx100000 % 100000));
+                UBOOT_DEBUG("GM_CODE%02d=%02d (HEX:0x%03x tc901 voltage:%02llu.%05lluV)\n",
+                ((i * 2) + 2), eeprom_gamma_n2 , eeprom_gamma_n2, (gamma_n2_Vx100000 / 100000),(gamma_n2_Vx100000 % 100000));
+
+                // 2. do G2734B format calculate based on TC901 result
+                // LSB = AVDD/1024
+                // GMA = LSB * GMA_CODE = (AVDD/1024)*GMA_CODE
+                // GMA_CODE = GMA/LSB
+                // remap 2 gamma setting back to 3 bytes
+                gamma_n1 = (gamma_n1_Vx100000 * 1024 / G2734B_AVDD_Vx100000);
+                gamma_n2 = (gamma_n2_Vx100000 * 1024 / G2734B_AVDD_Vx100000);
+
+                UBOOT_DEBUG("G2734B GAMMA_CODE%02d=%02llu(HEX:0x%03llx)\n", ((i * 2) + 1), gamma_n1, gamma_n1);
+                UBOOT_DEBUG("G2734B GAMMA_CODE%02d=%02llu(HEX:0x%03llx)\n", ((i * 2) + 2), gamma_n2, gamma_n2);
+
+                wr_buffer[offset]       = ((gamma_n1 & 0x3F0) >> 4);
+                wr_buffer[(offset + 1)] = ((gamma_n1 & 0x00F) << 4) + ((gamma_n2 & 0x300) >> 8);
+                wr_buffer[(offset + 2)] =  (gamma_n2 & 0x0FF);
+
+                UBOOT_DEBUG("G2734B 0x%04x=0x%04x)\n", offset, wr_buffer[offset]);
+                UBOOT_DEBUG("G2734B 0x%04x=0x%04x)\n", (offset+1), wr_buffer[(offset+1)]);
+                UBOOT_DEBUG("G2734B 0x%04x=0x%04x)\n", (offset+2), wr_buffer[(offset+2)]);
+            }
+
+            //compare G2734B i2c eeprom and SPI flash transfer format data
+            ret = memcmp(&r_data[G2734B_GAMMA_REGS], &wr_buffer[gamma_start], sizeof(unsigned char)*gamma_size);
+            memcpy(&bin_buf[G2734B_GAMMA_REGS], &wr_buffer[gamma_start], sizeof(unsigned char)*gamma_size);
+            UBOOT_DEBUG("G2734B gamma data is : %s\n", (ret==0) ? "same": "different");
+
+            // VCOM_MAX/VCOM_MIN TC901 format
+            // vcom_max voltage = VCOM_MAX * avdd_V / 128
+            vcom_max_Vx100000 = ((wr_buffer[CHOT_TYPE2_VCOM_MAX_ADDR] & 0x7F) + 1) * AVDD_Vx100000 / 128;
+            // vcom_min voltage = VCOM_MIN * avdd_V / 128
+            vcom_min_Vx100000 = (wr_buffer[CHOT_TYPE2_VCOM_MIN_ADDR] & 0x7F) * AVDD_Vx100000 / 128;
+
+            // VCOM1 TC901 format
+            eeprom_vcom1 = (wr_buffer[CHOT_TYPE2_VCOM1_ADDR] & 0x7F);
+            // res1_V = (vcom_max_V - vcom_min_V) / 127
+            // vcom1 = vcom1  * ((vcom_max - vcom_min)/127) + vcom_min
+            denominator_check = (vcom_max_Vx100000 - vcom_min_Vx100000)/127;
+            if(denominator_check <= 0)
+            {
+                UBOOT_ERROR("Auto P-gamma division 0 error!!! \n");
+                return -EINVAL;
+            }
+            vcom1_Vx100000 = eeprom_vcom1 * ((vcom_max_Vx100000 - vcom_min_Vx100000)/127) + vcom_min_Vx100000;
+
+            UBOOT_DEBUG("vcom_max=%llu.%05lluV(0x%x) vcom_min=%llu.%05lluV(0x%x) vcom1=%llu.%05lluV eeprom_vcom1=0x%x\n",
+            (vcom_max_Vx100000 / 100000), (vcom_max_Vx100000 % 100000), (wr_buffer[CHOT_TYPE2_VCOM_MAX_ADDR] & 0x7F),
+            (vcom_min_Vx100000 / 100000), (vcom_min_Vx100000 % 100000), (wr_buffer[CHOT_TYPE2_VCOM_MIN_ADDR] & 0x7F),
+            (vcom1_Vx100000 / 100000)   , (vcom1_Vx100000 % 100000)   , eeprom_vcom1);
+
+            // VCOM_MAX/VCOM_MIN GT2734B format
+            // vcom_max voltage = VCOM_MAX * avdd_V / 128
+            vcom_max_Vx100000 = ((bin_buf[G2734B_VCOM_MAX_REG] & 0x7F) + 1) * G2734B_AVDD_Vx100000 / 128;
+            // vcom_min voltage = VCOM_MIN * avdd_V / 128
+            vcom_min_Vx100000 = (bin_buf[G2734B_VCOM_MIN_REG] & 0x7F) * G2734B_AVDD_Vx100000 / 128;
+
+            // VCOM1 GT2734B format
+            // res1_V = (vcom_max_V - vcom_min_V) / 127
+            // (VCOM1 = Res1*DECVCOM1_CODE+VCOM_MIN)
+            // use TC901 fomrat vcom1 to do the calculate to get GT2734B G2734B_vcom1
+            // DECVCOM1_CODE= VCOM1-VCOM_MIN)/Res1, DECVCOM1_CODE=G2734B_vcom1, VCOM1= TC901 format vcom1
+            // G2734B_vcom1 = (vcom1 - vcon_min) / Res1
+            // vcom1 = vcom1  * ((vcom_max - vcom_min)/127) + vcom_min
+            denominator_check = (vcom_max_Vx100000 - vcom_min_Vx100000)/127;
+            if(denominator_check <= 0)
+            {
+                UBOOT_ERROR("Auto P-gamma division 0 error!!! \n");
+                return -EINVAL;
+            }
+            G2734B_vcom1 = (unsigned char)((vcom1_Vx100000 - vcom_min_Vx100000)/((vcom_max_Vx100000 - vcom_min_Vx100000)/127));
+
+            UBOOT_DEBUG("G2734B vcom_max=%llu.%05lluV(0x%x) vcom_min=%llu.%05lluV(0x%x) G2734B_vcom1 data=0x%x\n",
+            (vcom_max_Vx100000 / 100000), (vcom_max_Vx100000 % 100000), (bin_buf[G2734B_VCOM_MAX_REG] & 0x7F),
+            (vcom_min_Vx100000 / 100000), (vcom_min_Vx100000 % 100000), (bin_buf[G2734B_VCOM_MIN_REG] & 0x7F),
+            G2734B_vcom1);
+
+            //compare G2734B i2c eeprom and transfer format data
+            bin_buf[G2734B_VCOM1_REG] = (G2734B_vcom1 & 0x03F); //bit6-bit0
+            UBOOT_DEBUG("G2734B vcom data is : 0x%x\n", bin_buf[G2734B_VCOM1_REG]);
+            UBOOT_DEBUG("G2734B vcom data is : %s\n", (bin_buf[G2734B_VCOM1_REG] == r_data[G2734B_VCOM1_REG]) ? "same": "different");
+        }
+        break;
+        case EN_AUTOPGAMMA_H_K_C_TYPE2:
+        {
+            unsigned int GLDO_Vx1000 = 15580;
+            unsigned int AVDD_Vx1000 = 0;
+            unsigned i;
+            unsigned int gamma_n1;
+            unsigned int gamma_n2;
+
+            unsigned char vcom1 = 0;
+            unsigned int vcom_max_Vx1000 = 0;
+            unsigned int vcom_min_Vx1000 = 0;
+            unsigned short eeprom_vcom1 = 0;
+            unsigned int vcom1_Vx1000 = 0;
+
+            unsigned char gamma_start = HKC_GAMMA_ADDR_START;
+            unsigned char gamma_size = HKC_GAMMA_ADDR_END-HKC_GAMMA_ADDR_START+1;
+            int ret = -1;
+
+            // Transform GAMMA/VCOM value from spi EEPROM to TC901
+            // All voltage below are multiply by 1000 to avoid losing precise during division
+
+            // EEPROM value for gamma/vcom voltage need to be calculate by gldo store on EEPROM
+            // gldo voltage = 15.58V
+
+            // gamma/vcom voltage set to TC901 need to be calculate by avdd voltage on TC901
+            // avdd voltage = 13.5V + (0.1 * avdd)
+            AVDD_Vx1000 = 13500 + ((bin_buf[TC901_AVDD_REG] & 0x3F) * 100);
+
+            UBOOT_DEBUG("avdd=%d.%03dV(0x%x) gldo=%d.%03dV\n",
+            (AVDD_Vx1000 / 1000), (AVDD_Vx1000 % 1000), (bin_buf[TC901_AVDD_REG] & 0x3F),
+            (GLDO_Vx1000 / 1000), (GLDO_Vx1000 % 1000));
+
+            for (i = 0; i < (gamma_size / 4); i++) {
+                // For every 3 bytes, contains 2 gamma value by below allocation
+                // EEPROM     bits    data types      bits
+                // gamma[x+0] [5:0] | eeprom_gamma_n1 [15:8]
+                // gamma[x+1] [4:7] | eeprom_gamma_n1 [7:0]
+                //            [1:0] | eeprom_gamma_n2 [15:8]
+                // gamma[x+2] [7:0] | eeprom_gamma_n2 [7:0]
+                unsigned int offset = gamma_start + (i * 4);
+                unsigned short eeprom_gamma_n1 = (wr_buffer[offset] << 8) + wr_buffer[(offset + 1)];
+                unsigned short eeprom_gamma_n2 = (wr_buffer[(offset + 2)] << 8) + wr_buffer[(offset + 3)];
+
+                // gamma voltage = VREF / 1023 * eeprom_gamma
+                unsigned int gamma_n1_Vx1000 =  ((GLDO_Vx1000*1000) / 1023 * eeprom_gamma_n1)/1000;
+                unsigned int gamma_n2_Vx1000 = ((GLDO_Vx1000*1000) / 1023 * eeprom_gamma_n2)/1000;
+
+                // res4_V = AVDD_V / 1024
+                // GAMMAn1 = GAMMA_n1_V / res4_V = (GAMMA_n1_V) * 1024 / AVDD_V
+                gamma_n1 = (gamma_n1_Vx1000 * 1024 / AVDD_Vx1000);
+                gamma_n2 = (gamma_n2_Vx1000 * 1024 / AVDD_Vx1000);
+
+                UBOOT_DEBUG("GAMMA%02d=%02d.%03dV(eeprom:0x%03x tc901:0x%03x)\n",
+                ((i * 2) + 1), (gamma_n1_Vx1000 / 1000), (gamma_n1_Vx1000 % 1000) , eeprom_gamma_n1, gamma_n1);
+                UBOOT_DEBUG("GAMMA%02d=%02d.%03dV(eeprom:0x%03x tc901:0x%03x)\n",
+                ((i * 2) + 2), (gamma_n2_Vx1000 / 1000), (gamma_n2_Vx1000 % 1000) , eeprom_gamma_n2, gamma_n2);
+
+                // remap 2 gamma setting back to 3 bytes
+                offset = gamma_start + (i * 3);
+                wr_buffer[offset]       = ((gamma_n1 & 0x3F0) >> 4);
+                wr_buffer[(offset + 1)] = ((gamma_n1 & 0x00F) << 4) + ((gamma_n2 & 0x300) >> 8);
+                wr_buffer[(offset + 2)] =  (gamma_n2 & 0x0FF);
+            }
+
+            //compare TC901 i2c eeprom and SPI flash transfer format data
+            ret = memcmp(&r_data[TC901_GAMMA_REGS], &wr_buffer[gamma_start], sizeof(unsigned char)*TC901_GAMMA_SIZE);
+            memcpy(&bin_buf[TC901_GAMMA_REGS], &wr_buffer[gamma_start], sizeof(unsigned char)*TC901_GAMMA_SIZE);
+            UBOOT_DEBUG("TC901 gamma data is : %s\n", (ret==0) ? "same": "different");
+
+            // vcom_max voltage = VCOM_MAX * avdd_V / 128
+            vcom_max_Vx1000 = ((bin_buf[TC901_VCOM_MAX_REG] & 0x7F) + 1) * AVDD_Vx1000 / 128;
+            // vcom_min voltage = VCOM_MIN * avdd_V / 128
+            vcom_min_Vx1000 = (bin_buf[TC901_VCOM_MIN_REG] & 0x7F) * AVDD_Vx1000 / 128;
+
+            eeprom_vcom1 = wr_buffer[HKC_VCOM_ADDR];
+            // vcom voltage = (VCOM_MAX-VCOM_MIN)/127 * eeprom_vcom1 + VCOM_MIN = (7.8-5.0)/127 * eeprom_vcom1 + 5.0
+            vcom1_Vx1000 = (HKC_VCOM_MAX-HKC_VCOM_MIN)/127 * eeprom_vcom1 + HKC_VCOM_MIN;
+
+            // res1_V = (vcom_max_V - vcom_min_V) / 127
+            // vcom1 = (vcom1_Vx1000 - vcom_min_V) / res1_V = (vcom1_Vx1000 - vcom_min_V) * 127 / (vcom_max_V - vcom_min_V)
+            vcom1 = (unsigned char)((vcom1_Vx1000 - vcom_min_Vx1000) * 127 / (vcom_max_Vx1000 - vcom_min_Vx1000));
+
+            UBOOT_DEBUG("vcom_max=%d.%03dV(0x%x) vcom_min=%d.%03dV(0x%x) vcom1=%d.%03dV(0x%x) eeprom_vcom1=0x%x\n",
+            (vcom_max_Vx1000 / 1000), (vcom_max_Vx1000 % 1000), (bin_buf[TC901_VCOM_MAX_REG] & 0x7F),
+            (vcom_min_Vx1000 / 1000), (vcom_min_Vx1000 % 1000), (bin_buf[TC901_VCOM_MIN_REG] & 0x7F),
+            (vcom1_Vx1000    / 1000), (vcom1_Vx1000    % 1000), vcom1, eeprom_vcom1);
+
+            //compare TC901 i2c eeprom and SPI flash transfer format data
+            bin_buf[TC901_VCOM1_REG] = vcom1;
+            UBOOT_DEBUG("TC901 vcom data is : %s\n", (vcom1 == r_data[TC901_VCOM1_REG]) ? "same": "different");
+        }
+        break;
+        case EN_AUTOPGAMMA_H_K_C_TYPE3:
+        {
+            MS_U16 j = 0;
+            for (i = HKC_TYPE3_REG_GAMMA_START, j=HKC_GAMMA_ADDR_START; i < HKC_TYPE3_REG_GAMMA_END;)
+            {
+                bin_buf[i] = ((wr_buffer[j]&0x0F)<<4) | ((wr_buffer[j+1]&0xF0)>>4);
+                bin_buf[i+1] = ((wr_buffer[j+1]&0x0F)<<4) | ((wr_buffer[j+2]&0x0F));
+                bin_buf[i+2] = wr_buffer[j+3];
+                i+=3;
+                j+=4;
+            }
+        }
+        break;
+        case EN_AUTOPGAMMA_H_K_C_TYPE4:
+        case EN_AUTOPGAMMA_H_K_C_TYPE5:
+        case EN_AUTOPGAMMA_H_K_C_TYPE6:
+        case EN_AUTOPGAMMA_H_K_C_TYPE7:
+        {
+            MS_U8 u8VcomCode = 0;
+            MS_U32 vcom_numerator = 0;
+            MS_U32 vcom_denominator = 0;
+            MS_U32 vcom_result = 0;
+            MS_U8 vcom_final = 0;
+            MS_U8 shifted_vcom_code = 0;
+
+            // Read VCOM code from flash offset 0x2
+            u8VcomCode = wr_buffer[2];
+            shifted_vcom_code = u8VcomCode >> 1;
+            UBOOT_TRACE("Read u8VcomCode from wr_buffer[2] = 0x%02x (%d), shifted = %d\n",
+                       u8VcomCode, u8VcomCode, shifted_vcom_code);
+
+            // Calculate VCOM based on different types with 32-bit arithmetic
+            switch(etype)
+            {
+                case EN_AUTOPGAMMA_H_K_C_TYPE4:
+                    // vcom = (19875*(u8VcomCode>>1) + 348530) / 52101
+                    vcom_numerator = 19875UL * shifted_vcom_code + 348530UL;
+                    vcom_denominator = 52101UL;
+                    UBOOT_TRACE("TYPE4: numerator=%u, denominator=%u\n", vcom_numerator, vcom_denominator);
+                    break;
+                case EN_AUTOPGAMMA_H_K_C_TYPE5:
+                    // vcom = (29335*(u8VcomCode>>1) + 540757) / 55781
+                    vcom_numerator = 29335UL * shifted_vcom_code + 540757UL;
+                    vcom_denominator = 55781UL;
+                    UBOOT_TRACE("TYPE5: numerator=%u, denominator=%u\n", vcom_numerator, vcom_denominator);
+                    break;
+                case EN_AUTOPGAMMA_H_K_C_TYPE6:
+                    // vcom = (19818*(u8VcomCode>>1) - 117225) / 81015
+                    vcom_numerator = 19818UL * shifted_vcom_code - 117225UL;
+                    vcom_denominator = 81015UL;
+                    UBOOT_TRACE("TYPE6: numerator=%u, denominator=%u\n", vcom_numerator, vcom_denominator);
+                    break;
+                case EN_AUTOPGAMMA_H_K_C_TYPE7:
+                    // vcom = (23056*(u8VcomCode>>1) + 1911050) / 57750
+                    vcom_numerator = 23056UL * shifted_vcom_code + 1911050UL;
+                    vcom_denominator = 57750UL;
+                    UBOOT_TRACE("TYPE7: numerator=%u, denominator=%u\n", vcom_numerator, vcom_denominator);
+                    break;
+                default:
+                    UBOOT_ERROR("Unsupported HKC type: %d\n", etype);
+                    return -EINVAL;
+            }
+
+            // Perform division with rounding (add denominator>>1 for rounding)
+            vcom_result = (vcom_numerator + (vcom_denominator >> 1)) / vcom_denominator;
+
+            // Print original value before update
+            MS_U8 original_value = bin_buf[G2730_VCOM1_REG];
+            UBOOT_TRACE("Original bin_buf[G2730_VCOM1_REG] = 0x%02x\n", original_value);
+
+            UBOOT_TRACE("VCOM calculation: u8VcomCode=0x%02x, result=%u\n", u8VcomCode, vcom_result);
+
+            // Check if result fits in 7 bits (0-127)
+            if (vcom_result > 127) {
+                UBOOT_TRACE("VCOM result %u exceeds 7-bit range, keeping original value\n", vcom_result);
+                // Keep original value unchanged when calculation exceeds maximum voltage
+                UBOOT_TRACE("Keeping bin_buf[G2730_VCOM1_REG] = 0x%02x (unchanged)\n", original_value);
+            } else {
+                vcom_final = (MS_U8)(vcom_result & 0x7F);
+                UBOOT_TRACE("VCOM final value = 0x%02x\n", vcom_final);
+
+                // Update bin_buf[G2730_VCOM1_REG] with new VCOM value (bit[6:0])
+                bin_buf[G2730_VCOM1_REG] = (bin_buf[G2730_VCOM1_REG] & 0x80) | vcom_final;
+
+                // Print updated value after update
+                UBOOT_TRACE("Updated bin_buf[G2730_VCOM1_REG] = 0x%02x (bit[6:0] = 0x%02x)\n",
+                           bin_buf[G2730_VCOM1_REG], vcom_final);
+
+                // Check existing vcom env and update only if empty or mismatched
+                const char *existing_vcom = env_get("vcom");
+                char vcom_env[32];
+                snprintf(vcom_env, sizeof(vcom_env), "0x%02x,0x%02x", u8VcomCode, vcom_final);
+                
+                if (!existing_vcom || strcmp(existing_vcom, vcom_env) != 0) {
+                    env_set("vcom", vcom_env);
+                    env_save();
+                    UBOOT_TRACE("Set env vcom=%s (was: %s)\n", vcom_env, existing_vcom ? existing_vcom : "empty");
+                } else {
+                    UBOOT_TRACE("Env vcom=%s already matches, skip update\n", vcom_env);
+                }
+            }
+        }
+        break;
+        case EN_AUTOPGAMMA_CSOT_TYPE8:
+        {
+            MS_U32 gldo_data_iml = 0, gldo_data_csot = 0;
+            MS_U16 temp_data1 = 0, temp_data2 = 0;
+            //STEP1: cal gldo setting
+            gldo_data_iml = bin_buf[CSOT_PGAMMA_GLDO_SET] & 0x1F;
+            if(gldo_data_iml >= IML_CSOT_VCOM_THRESHOLD)
+            {
+                gldo_data_iml = IML_CSOT_VCOM_UPPER;
+            }
+            else
+            {
+                gldo_data_iml = IML_CSOT_VCOM_BASE + 2 * gldo_data_iml; 
+            }
+            gldo_data_csot = wr_buffer[CSOT_PGAMMA_GLDO_SET] & 0x1F;
+            if(gldo_data_csot >= IML_CSOT_VCOM_THRESHOLD)
+            {
+                gldo_data_csot = IML_CSOT_VCOM_UPPER;
+            }
+            else
+            {
+                gldo_data_csot = IML_CSOT_VCOM_BASE + 2 * gldo_data_csot; 
+            }
+            //STEP2: 14 gamma voltage cal to IML 14 gamma
+            for(i = IML_PGAMMA_ADDR_START; i <= IML_PGAMMA_ADDR_END; i += 3)
+            {
+                temp_data1 = gldo_data_csot * ((((wr_buffer[i] & 0x3F) << 4) | ((wr_buffer[i+1] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+                temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+                temp_data2 = gldo_data_csot * ((((wr_buffer[i+1] & 0x03) << 8) | (wr_buffer[i+2] & 0xFF)) + 1) / gldo_data_iml;
+                temp_data2 = temp_data2 >= 1 ? (temp_data2 - 1) : 0x0;
+                bin_buf[i] = (temp_data1 >> 4) & 0x3F;
+                bin_buf[i+1] = ((temp_data1 & 0x00F) << 4) | ((temp_data2 >> 8) & 0x03);
+                bin_buf[i+2] = temp_data2 & 0x0FF;
+            }
+
+            //STEP3: vcom2 voltage cal to IML VCOM2
+            temp_data1 = gldo_data_csot * ((((wr_buffer[CSOT_VCOM2_ADDR_START] & 0x03) << 8) | (wr_buffer[CSOT_VCOM2_ADDR_START+1] & 0xFF)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            bin_buf[IML_PGAMMA_VCOM2_SET] = (temp_data1 >> 8) & 0x03;
+            bin_buf[IML_PGAMMA_VCOM2_SET+1] = temp_data1 & 0x0FF;
+
+            //STEP4: cfcom voltage cal to IML VCOM3
+            temp_data1 = gldo_data_csot * ((((wr_buffer[CSOT_CFVCOM_ADDR_START] & 0x3F) << 4) | ((wr_buffer[CSOT_CFVCOM_ADDR_START+1] >> 4) & 0x0F)) + 1) / gldo_data_iml;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            bin_buf[IML_PGAMMA_VCOM3_SET] = (temp_data1 >> 8) & 0x03;
+            bin_buf[IML_PGAMMA_VCOM3_SET+1] = temp_data1 & 0x0FF;
+            UBOOT_TRACE("[%d], [flash gldo]=[%d], [bin gldo]=[%d]\n", __LINE__, gldo_data_csot, gldo_data_iml);
+            UBOOT_DUMP(bin_buf + IML_PGAMMA_ADDR_START, IML_PGAMMA_VCOM3_SET - IML_PGAMMA_ADDR_START + 2);
+        }
+        break;
+        case EN_AUTOPGAMMA_CSOT_TYPE9:
+        {
+            MS_U32 gldo_data_sm = 0, gldo_data_csot = 0;
+            MS_U16 temp_data1 = 0, temp_data2 = 0;
+            //STEP1: cal gldo setting
+            gldo_data_csot = SM_CSOT_GLDO;
+            gldo_data_sm = bin_buf[SM_PGAMMA_GLDO_SET] & 0x3F;
+            if (gldo_data_sm >= SM_VCOM_THRESHOLD)
+            {
+                gldo_data_sm = SM_VCOM_UPPER;
+            }
+            else
+            {
+                gldo_data_sm = SM_VCOM_BASE + gldo_data_sm;
+            }
+            //STEP2: 14 gamma voltage cal to SM4813 14 gamma
+            //1
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_11] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_12] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_13] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_14] = ((temp_data1 & 0x0F) << 4) | (bin_buf[SM_PGAMMA_ADDR_14] & 0x00);
+            bin_buf[SM_PGAMMA_ADDR_15] = bin_buf[SM_PGAMMA_ADDR_15] & 0x00;
+
+            //3,4
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_12] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_13] & 0xFF)) + 1) / gldo_data_sm;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_14] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_15] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_16] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_17] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_18] = temp_data2 & 0xFF;
+
+            //5
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_15] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_16] & 0xFF)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_19] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_1A] = ((temp_data1 & 0x0F) << 4) | (bin_buf[SM_PGAMMA_ADDR_1A] & 0x00);
+            bin_buf[SM_PGAMMA_ADDR_1B] = bin_buf[SM_PGAMMA_ADDR_1B] & 0x00;
+
+            //7,8
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_17] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_18] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_18] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_19] & 0xFF)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_1C] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_1D] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_1E] = temp_data2 & 0xFF;
+
+            //10
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1A] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_1B] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_1F] = bin_buf[SM_PGAMMA_ADDR_1F] & 0x00;
+            bin_buf[SM_PGAMMA_ADDR_20] = (bin_buf[SM_PGAMMA_ADDR_20] & 0x00) | ((temp_data1 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_21] = temp_data1 & 0xFF;
+
+            //11,12
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1B] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_1C] & 0xFF)) + 1) / gldo_data_sm;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1D] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_1E] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_22] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_23] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_24] = temp_data2 & 0xFF;
+
+            //14
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1E] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_1F] & 0xFF)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_25] = bin_buf[SM_PGAMMA_ADDR_25] & 0x00;
+            bin_buf[SM_PGAMMA_ADDR_26] = (bin_buf[SM_PGAMMA_ADDR_26] & 0x00) | ((temp_data1 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_27] = temp_data1 & 0xFF;
+
+            //STEP3: VCOM1 voltage cal to SM4813 VCOM_NT
+            temp_data1 =    (127 * (gldo_data_csot * ((((wr_buffer[SM_CSOT_CFVCOM_ADDR_START] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_CFVCOM_ADDR_END] >> 4) & 0x0F)) + 1) - 8 * gldo_data_sm * (bin_buf[SM_PGAMMA_VCOM_MIN_SET] & 0x7F))) / 
+                            (8 * gldo_data_sm * ((bin_buf[SM_PGAMMA_VCOM_MAX_SET] & 0x7F) - (bin_buf[SM_PGAMMA_VCOM_MIN_SET] & 0x7F) + 1));
+            bin_buf[SM_PGAMMA_VCOM1_SET] = temp_data1 & 0x7F;
+            UBOOT_TRACE("[%d], [flash gldo]=[%d], [bin gldo]=[%d]\n", __LINE__, gldo_data_csot, gldo_data_sm);
+            UBOOT_DUMP(bin_buf, COST_FORMAT_TYPE1_LEN);
+        }
+        break;
+        case EN_AUTOPGAMMA_CSOT_TYPE11:
+        {
+            MS_U32 gldo_data_sm = 0, gldo_data_csot = 0;
+            MS_U16 temp_data1 = 0, temp_data2 = 0;
+            //STEP1: cal gldo setting
+            gldo_data_csot = wr_buffer[CS602C_GLDO_ADDR] & 0x1F;
+            if (gldo_data_csot >= CS602C_GLDO_THRESHOLD)
+            {
+                gldo_data_csot = CS602C_GLDO_UPPER;
+            }
+            else
+            {
+                gldo_data_csot = CS602C_GLDO_BASE + gldo_data_csot * CS602C_GLDO_STEP;
+            }
+            gldo_data_sm = bin_buf[SM_PGAMMA_GLDO_SET] & 0x3F;
+            if (gldo_data_sm >= SM_VCOM_THRESHOLD)
+            {
+                gldo_data_sm = SM_VCOM_UPPER;
+            }
+            else
+            {
+                gldo_data_sm = SM_VCOM_BASE + gldo_data_sm;
+            }
+            //STEP2: 14 gamma voltage cal to SM4813 14 gamma
+            //1
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_11] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_12] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_13] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_14] = ((temp_data1 & 0x0F) << 4) | (bin_buf[SM_PGAMMA_ADDR_14] & 0x00);
+            bin_buf[SM_PGAMMA_ADDR_15] = bin_buf[SM_PGAMMA_ADDR_15] & 0x00;
+
+            //3,4
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_12] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_13] & 0xFF)) + 1) / gldo_data_sm;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_14] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_15] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_16] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_17] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_18] = temp_data2 & 0xFF;
+
+            //5
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_15] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_16] & 0xFF)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_19] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_1A] = ((temp_data1 & 0x0F) << 4) | (bin_buf[SM_PGAMMA_ADDR_1A] & 0x00);
+            bin_buf[SM_PGAMMA_ADDR_1B] = bin_buf[SM_PGAMMA_ADDR_1B] & 0x00;
+
+            //7,8
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_17] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_18] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_18] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_19] & 0xFF)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_1C] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_1D] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_1E] = temp_data2 & 0xFF;
+
+            //10
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1A] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_1B] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_1F] = bin_buf[SM_PGAMMA_ADDR_1F] & 0x00;
+            bin_buf[SM_PGAMMA_ADDR_20] = (bin_buf[SM_PGAMMA_ADDR_20] & 0x00) | ((temp_data1 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_21] = temp_data1 & 0xFF;
+
+            //11,12
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1B] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_1C] & 0xFF)) + 1) / gldo_data_sm;
+            temp_data2 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1D] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_PGAMMA_ADDR_1E] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_22] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[SM_PGAMMA_ADDR_23] = ((temp_data1 & 0x0F) << 4 ) | ((temp_data2 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_24] = temp_data2 & 0xFF;
+
+            //14
+            temp_data1 = gldo_data_csot * ((((wr_buffer[SM_CSOT_PGAMMA_ADDR_1E] & 0x03) << 8) | (wr_buffer[SM_CSOT_PGAMMA_ADDR_1F] & 0xFF)) + 1) / gldo_data_sm;
+            bin_buf[SM_PGAMMA_ADDR_25] = bin_buf[SM_PGAMMA_ADDR_25] & 0x00;
+            bin_buf[SM_PGAMMA_ADDR_26] = (bin_buf[SM_PGAMMA_ADDR_26] & 0x00) | ((temp_data1 >> 8) & 0x03);
+            bin_buf[SM_PGAMMA_ADDR_27] = temp_data1 & 0xFF;
+
+            //STEP3: VCOM1 voltage cal to SM4813 VCOM_NT
+            temp_data1 =    (127 * (gldo_data_csot * ((((wr_buffer[SM_CSOT_CFVCOM_ADDR_START] & 0x3F) << 4) | ((wr_buffer[SM_CSOT_CFVCOM_ADDR_END] >> 4) & 0x0F)) + 1) - 8 * gldo_data_sm * (bin_buf[SM_PGAMMA_VCOM_MIN_SET] & 0x7F))) / 
+                            (8 * gldo_data_sm * ((bin_buf[SM_PGAMMA_VCOM_MAX_SET] & 0x7F) - (bin_buf[SM_PGAMMA_VCOM_MIN_SET] & 0x7F) + 1));
+            bin_buf[SM_PGAMMA_VCOM1_SET] = temp_data1 & 0x7F;
+            UBOOT_TRACE("[%d], [flash gldo]=[%d], [bin gldo]=[%d]\n", __LINE__, gldo_data_csot, gldo_data_sm);
+            UBOOT_DUMP(bin_buf, COST_FORMAT_TYPE1_LEN);
+        }
+        break;
+        case EN_AUTOPGAMMA_CSOT_TYPE12:
+        {
+            MS_U32 gldo_data_sm = 0, gldo_data_csot = 0;
+            MS_U16 temp_data1 = 0, temp_data2 = 0;
+            //STEP1: cal gldo setting
+            gldo_data_csot = wr_buffer[CS602A_GLDO_ADDR] & 0x1F;
+            if (gldo_data_csot >= CS602A_GLDO_THRESHOLD)
+            {
+                gldo_data_csot = CS602A_GLDO_UPPER;
+            }
+            else
+            {
+                gldo_data_csot = CS602A_GLDO_BASE + gldo_data_csot * CS602A_GLDO_STEP;
+            }
+            gldo_data_sm = bin_buf[SM_PGAMMA_GLDO_SET] & 0x3F;
+            if (gldo_data_sm >= SM_VCOM_THRESHOLD)
+            {
+                gldo_data_sm = SM_VCOM_UPPER;
+            }
+            else
+            {
+                gldo_data_sm = SM_VCOM_BASE + gldo_data_sm;
+            }
+            UBOOT_TRACE("[%d], [flash gldo]=[%d], [bin gldo]=[%d]\n", __LINE__, gldo_data_csot, gldo_data_sm);
+            //STEP2: 14 gamma voltage cal to IML 14 gamma
+            for (i = CSOT_PGAMMA_ADDR_START; i < CSOT_PGAMMA_ADDR_END; i += 3)
+            {
+                temp_data1 = gldo_data_csot * ((((wr_buffer[i] & 0x3F) << 4) | ((wr_buffer[i+1] >> 4) & 0x0F)) + 1) / gldo_data_sm;
+                temp_data2 = gldo_data_csot * ((((wr_buffer[i+1] & 0x03) << 8) | (wr_buffer[i+2] & 0xFF)) + 1) / gldo_data_sm;
+                bin_buf[i+3] = (temp_data1 >> 4) & 0x3F;
+                bin_buf[i+4] = ((temp_data1 & 0x0F) << 4) | ((temp_data2 >> 8) & 0x03);
+                bin_buf[i+5] = temp_data2 & 0xFF;
+                UBOOT_TRACE("[%d], [temp_data1]=[%d], [temp_data2]=[%d]\n", __LINE__, temp_data1, temp_data2);
+            }
+            //STEP3: VCOM1/VCOM2 voltage cal to SM4813 VCOM_NT
+            temp_data1 =    (127 * (gldo_data_csot * ((((wr_buffer[CSOT_CFVCOM_ADDR_START] & 0x3F) << 4) | ((wr_buffer[CSOT_CFVCOM_ADDR_START+1] >> 4) & 0x0F)) + 1) - 8 * gldo_data_sm * (bin_buf[SM_PGAMMA_VCOM_MIN_SET] & 0x7F))) / 
+                            (8 * gldo_data_sm * ((bin_buf[SM_PGAMMA_VCOM_MAX_SET] & 0x7F) - (bin_buf[SM_PGAMMA_VCOM_MIN_SET] & 0x7F) + 1));
+            bin_buf[SM_PGAMMA_VCOM1_SET] = temp_data1 & 0x7F;
+
+            temp_data2 =    (127 * (gldo_data_csot * ((((wr_buffer[CSOT_VCOM2_ADDR_START] & 0x03) << 8) | (wr_buffer[CSOT_VCOM2_ADDR_START+1] & 0xFF)) + 1) - 8 * gldo_data_sm * (bin_buf[SM_PGAMMA_VCOM_MIN_SET] & 0x7F))) / 
+                            (8 * gldo_data_sm * ((bin_buf[SM_PGAMMA_VCOM_MAX_SET] & 0x7F) - (bin_buf[SM_PGAMMA_VCOM_MIN_SET] & 0x7F) + 1));
+            bin_buf[SM_PGAMMA_VCOM2_SET] = temp_data2 & 0x7F;
+            
+            UBOOT_TRACE("[%d], [VCOM1]=[%d], [VCOM2]=[%d]\n", __LINE__, temp_data1, temp_data2);
+            UBOOT_TRACE("[%d], [flash gldo]=[%d], [bin gldo]=[%d]\n", __LINE__, gldo_data_csot, gldo_data_sm);
+            UBOOT_DUMP(bin_buf, COST_FORMAT_TYPE1_LEN);
+        }
+        break;
+        case EN_AUTOPGAMMA_CSOT_TYPE13:
+        {
+            bin_buf[CS602_VCOM1_ADDR_START] = (wr_buffer[CS602_VCOM1_ADDR_START]&0x3F)|(bin_buf[CS602_VCOM1_ADDR_START]&0xC0);
+            bin_buf[CS602_VCOM1_ADDR_END]   = (wr_buffer[CS602_VCOM1_ADDR_END]&0xF0)|(bin_buf[CS602_VCOM1_ADDR_END]&0x0F); //Mask VCOM2 Value
+            UBOOT_DEBUG("Replace result:bin_buf[0x%02x] = 0x%02x.\n",CS602_VCOM1_ADDR_START,bin_buf[CS602_VCOM1_ADDR_START]);
+            UBOOT_DEBUG("Replace result:bin_buf[0x%02x] = 0x%02x.\n",CS602_VCOM1_ADDR_END,bin_buf[CS602_VCOM1_ADDR_END]);
+        }
+        break;
+        case EN_AUTOPGAMMA_CSOT_TYPE15:
+        case EN_AUTOPGAMMA_CSOT_TYPE16:
+        {
+            MS_U32 gldo_data_flash = 0, gldo_data_cs602 = 0;
+            MS_U16 temp_data1 = 0;
+            //STEP1: cal flash gldo setting
+            gldo_data_flash =wr_buffer[CS602_CSOT_FLASH_GLDO_SET] & 0x3F;
+            UBOOT_TRACE("[%d], [flash gldo]=[%d]\n", __LINE__, gldo_data_flash);
+            //get gldo from flash 0xFE00B[5:0]
+            if(gldo_data_flash >= CS602_CSOT_VCOM_THRESHOLD)
+            {
+                gldo_data_flash = CS602_CSOT_VCOM_UPPER;
+                UBOOT_TRACE("[%d], [flash gldo]=[%d]\n", __LINE__, gldo_data_flash);
+            }
+            else
+            {
+                //CS602_CSOT_FLASH_GLDO_SET =0X0B
+                gldo_data_flash = CS602_CSOT_VCOM_BASE + 2 * (wr_buffer[CS602_CSOT_FLASH_GLDO_SET] & 0x3F);
+                UBOOT_TRACE("[%d], [flash gldo]=[%d]\n", __LINE__, gldo_data_flash);
+            }
+            //pmic cs602 gldo 0xFE00A[4:0] CS602_CSOT_PGAMMA_GLDO_SET=0x0A
+            gldo_data_cs602 = bin_buf[CS602_CSOT_PGAMMA_GLDO_SET] & 0x1F;
+            if(gldo_data_cs602 >= CS602_CSOT_VCOM_THRESHOLD)
+            {
+                gldo_data_cs602 = CS602_CSOT_VCOM_UPPER;
+            }
+            else
+            {
+                gldo_data_cs602 = CS602_CSOT_VCOM_PMIC_BASE + 2 * (bin_buf[CS602_CSOT_PGAMMA_GLDO_SET] & 0x1F);
+            }
+            //STEP2: 14 gamma voltage cal to CS602 14 gamma no need
+            // for(i = CS602_PGAMMA_ADDR_START; i <= CS602_PGAMMA_ADDR_END; i += 3)
+            // {
+            //     temp_data1 = gldo_data_cs602 * ((((wr_buffer[j] & 0x3F) << 4) | ((wr_buffer[j+1] >> 4) & 0x0F)) + 1) / 1024;
+            //     temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            //     temp_data2 = gldo_data_cs602 * ((((wr_buffer[j+1] & 0x03) << 8) | (wr_buffer[j+2] & 0xFF)) + 1) / 1024;
+            //     temp_data2 = temp_data2 >= 1 ? (temp_data2 - 1) : 0x0;
+            //     bin_buf[i] = (temp_data1 >> 4) & 0x3F;
+            //     bin_buf[i+1] = ((temp_data1 & 0x00F) << 4) | ((temp_data2 >> 8) & 0x03);
+            //     bin_buf[i+2] = temp_data2 & 0x0FF;
+            // }
+            //STEP3: vcom1 voltage cal to CS602 VCOM1
+            temp_data1 = gldo_data_flash * ((((wr_buffer[CS602_CSOT_VCOM1_ADDR_START] & 0x3F) << 4) | ((wr_buffer[CS602_CSOT_VCOM1_ADDR_START+1] >> 4) & 0x0F)) + 1) / gldo_data_cs602 ;
+            temp_data1 = temp_data1 >= 1 ? (temp_data1 - 1) : 0x0;
+            bin_buf[CS602_PGAMMA_VCOM1_SET] = (temp_data1 >> 4) & 0x3F;
+            bin_buf[CS602_PGAMMA_VCOM1_SET+1] = (bin_buf[CS602_PGAMMA_VCOM1_SET+1] & 0x0F) | ((temp_data1 & 0x0F) << 4);
+            UBOOT_TRACE("[%s_%d], [gldo_pmic]=[%d]\n",__FUNCTION__,__LINE__, gldo_data_cs602);
+            UBOOT_TRACE("[%s_%d], [gldo_flash]=[%d]\n",__FUNCTION__,__LINE__, gldo_data_flash);
+            UBOOT_TRACE("[%s_%d], [flash vcom_bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, wr_buffer[CS602_CSOT_VCOM1_ADDR_START],wr_buffer[CS602_CSOT_VCOM1_ADDR_START+1]);
+            UBOOT_TRACE("[%s_%d], [pmic vcom_bin_buf]=[%x,%x]\n",__FUNCTION__,__LINE__, bin_buf[CS602_PGAMMA_VCOM1_SET],bin_buf[CS602_PGAMMA_VCOM1_SET+1]);
+            UBOOT_DUMP(bin_buf + CS602_PGAMMA_ADDR_START, CS602_PGAMMA_VCOM3_SET - CS602_PGAMMA_ADDR_START + 2);
+        }
+        break;
         default:
-            UBOOT_DEBUG("Not support Auto-Pgamma=%d\n", etype);
+            UBOOT_ERROR("Not support Auto-Pgamma=%d\n", etype);
         break;
     }
     return 0;
@@ -864,7 +2325,8 @@ static void _mtk_pnl_cust_ic_write(unsigned char *w_data, int w_size, st_cust_ic
     unsigned char reg_offset;
     unsigned long data_size;
     unsigned char *write_data;
-    int ret;
+    unsigned char write_mode;
+    int ret = 0, i;
     /******************************************************************************************************/
     // PNL_VCC on -> VCC delay(ms) -> Pre GPIO Operation -> Pre delay(ms) -> IC write (from bin) ->
     // Post GPIO Operation -> Post delay(ms)
@@ -911,18 +2373,31 @@ static void _mtk_pnl_cust_ic_write(unsigned char *w_data, int w_size, st_cust_ic
     reg_offset = cust_info->i2c_reg_offset;
     data_size = w_size;
     write_data = w_data;
+    write_mode = cust_info->write_mode;
 
     UBOOT_TRACE("I2C write MultiByte bus_id=%d, slave_id=0x%02x, reg_offset=%d, data_size=%ld\n ", bus_id, slave_id, reg_offset, data_size);
     _mtk_pnl_cust_iic_init(bus_id);
-    ret = _mtk_pnl_cust_iic_write(slave_id, addr_count, &reg_offset, data_size, write_data);
+    if(write_mode == 1) //write a byte at a time
+    {
+        for(i=0; i<data_size; i++)
+        {
+            ret |= _mtk_pnl_cust_iic_write(slave_id, addr_count, &reg_offset, 1, write_data);
+            reg_offset++;
+            write_data++;
+        }
+    }
+    else
+    {
+        ret = _mtk_pnl_cust_iic_write(slave_id, addr_count, &reg_offset, data_size, write_data);
+    }
     if(ret < 0)
-        UBOOT_DEBUG("write iic error!! bus_id=%d slave_id=0x%02x \n",bus_id, slave_id);
+        UBOOT_ERROR("write iic error!! bus_id=%d slave_id=0x%02x \n",bus_id, slave_id);
 
     if(cust_info->gpio_post_dly > 0) {
         mdelay(cust_info->gpio_post_dly);
     }
     if(cust_info->gpio_post_num > 0) {
-        switch(cust_info->gpio_post_num)
+        switch(cust_info->gpio_post_ops)
         {
             case 0:
             {
@@ -953,7 +2428,7 @@ static void _mtk_pnl_cust_ic_write_by_mask(unsigned char *w_data, int w_size, st
     return;
 }
 
-static void _mtk_pnl_cust_ic_read(unsigned char* r_data, int r_size, st_cust_ic_info *cust_info)
+static int _mtk_pnl_cust_ic_read(unsigned char* r_data, int r_size, st_cust_ic_info *cust_info)
 {
     uint16_t bus_id, slave_id;
     unsigned long addr_count;
@@ -961,11 +2436,11 @@ static void _mtk_pnl_cust_ic_read(unsigned char* r_data, int r_size, st_cust_ic_
     unsigned char read_mode;
     unsigned long data_size;
     unsigned char read_control_data[2];
-    int ret;
+    int ret = 0;
 
     if ((r_data == NULL) && (r_size == 0)) {
         UBOOT_TRACE("invalid data !\n");
-        return;
+        return -ENOMEM;
     }
 
     bus_id = cust_info->i2c_bus;
@@ -990,12 +2465,13 @@ static void _mtk_pnl_cust_ic_read(unsigned char* r_data, int r_size, st_cust_ic_
         ret = _mtk_pnl_cust_iic_read(slave_id, addr_count, &reg_offset, data_size, r_data);
     }
     if(ret < 0) {
-        UBOOT_DEBUG("read iic error!! bus_id=%d slave_id=0x%02x \n",bus_id, slave_id);
+        UBOOT_ERROR("read iic error!! bus_id=%d slave_id=0x%02x \n",bus_id, slave_id);
+        return -EINVAL;
     } else {
          UBOOT_TRACE("read iic OK: \n");
          UBOOT_DUMP(r_data, data_size);
     }
-    return;
+    return 0;
 }
 
 static void _mtk_pnl_cust_ic_read_by_mask(unsigned char* r_data, int r_size, st_cust_ic_info *cust_info)
@@ -1005,11 +2481,12 @@ static void _mtk_pnl_cust_ic_read_by_mask(unsigned char* r_data, int r_size, st_
 
 static int _mtk_pnl_cust_ic_checksum(st_cust_ic_info *cust_info, unsigned char *r_data, unsigned char *bin_buf, unsigned short bin_size)
 {
-    int index = 0;
+    int index = 0, bypass_index = 0;
     unsigned long bin_checksum = 0;
     unsigned long read_checksum = 0;
     int data_start_offset = 0;
     int data_end_offset = 0;
+    bool bypass = FALSE;
 
     UBOOT_TRACE("IN\n");
     if ((cust_info == NULL) || (r_data == NULL) || (bin_buf == NULL) || (bin_size == 0)) {
@@ -1025,6 +2502,19 @@ static int _mtk_pnl_cust_ic_checksum(st_cust_ic_info *cust_info, unsigned char *
         return FALSE;
     }
     for (index = data_start_offset; index < (bin_size - data_end_offset); index++) {
+        if (cust_info->checksum_bypass_size>0 && cust_info->checksum_bypass_offset != NULL) {
+            bypass = FALSE;
+            for (bypass_index = 0; bypass_index < cust_info->checksum_bypass_size; bypass_index++) {
+                if (index == cust_info->checksum_bypass_offset[bypass_index]) {
+                    UBOOT_INFO("checksum bypass index = %d\n", index);
+                    bypass = TRUE;
+                    break;
+                }
+            }
+            if (bypass == TRUE)
+                continue;
+        }
+
         bin_checksum  += bin_buf[index];
         read_checksum += r_data[index];
     }
@@ -1106,7 +2596,7 @@ static int _mtk_pnl_cust_ic_burn(st_cust_ic_info *cust_info)
 
     if (cust_info->gpio_post_num > 0)
     {
-        switch (cust_info->gpio_post_num)
+        switch (cust_info->gpio_post_ops)
         {
             case 0:
             {
@@ -1134,9 +2624,33 @@ static int _mtk_pnl_cust_ic_burn(st_cust_ic_info *cust_info)
     return TRUE;
 }
 
-static int _mtk_pnl_cust_pmic_auto_update_from_flash(st_cust_ic_info *pmic_info)
+#define RETRY_MAX 3
+int force_reset(void)
+{
+    udelay (50000);             /* wait 50 ms */
+
+    disable_interrupts();
+
+    reset_misc();
+    reset_cpu(0);
+
+    /*NOTREACHED*/
+    return 0;
+}
+
+static int _mtk_pnl_cust_pmic_auto_update_from_flash(st_cust_ic_info *pmic_info, unsigned char *r_data)
 {
     int retval = -EINVAL;
+    bool checkstatus = TRUE;
+    bool checkautpgammastatus = TRUE;
+    int i = 0;
+    unsigned char *wr_data = NULL;
+    bool check_write_status = FALSE;
+    unsigned char* pmin_bin_backup = NULL;
+    char wr_buf;
+    int pm_boot_reason;
+    unsigned char check_byte = 255;
+    unsigned char check_byte_offset;
 
     if (pmic_info == NULL)
     {
@@ -1144,19 +2658,157 @@ static int _mtk_pnl_cust_pmic_auto_update_from_flash(st_cust_ic_info *pmic_info)
         return -ENOMEM;
     }
 
+    if (r_data == NULL)
+    {
+        UBOOT_TRACE("r_data is NULL!\n");
+        return -ENOMEM;
+    }
+
+    wr_data = malloc(pmic_size);
+    if (wr_data == NULL)
+    {
+        UBOOT_TRACE("wr_data is NULL!\n");
+        return -ENOMEM;
+    }
+
+    if(pmic_info->nvm_chk_en == 1)
+    {
+        _mtk_pnl_cust_iic_init(pmic_info->i2c_bus);
+        check_byte_offset = (unsigned char)pmic_info->nvm_chk_offset;
+        retval = _mtk_pnl_cust_iic_read(pmic_info->i2c_dev_addr, 1, &check_byte_offset, 1, &check_byte);
+        UBOOT_TRACE("I2C read bus_id=%d, slave_id=0x%02x, offset=0x%02x, check_byte=%d\n ", pmic_info->i2c_bus, pmic_info->i2c_dev_addr, check_byte_offset, check_byte);
+        if (retval < 0)
+        {
+            check_byte = pmic_info->nvm_chk_val;
+            UBOOT_ERROR("[%d][%d] _mtk_pnl_cust_iic_read 0xE0 fail, force update PMIC setting!\n", __LINE__, retval);
+        }
+    }
+
     if (pmic_info->auto_update_from_flash)
     {
-        retval = _mtk_pnl_cust_ic_auto_p_gamma(pmic_info, pmic_bin_buf, pmic_size);
-        if (retval)
+        pmin_bin_backup = malloc(pmic_size);
+        if (pmin_bin_backup == NULL)
         {
-            UBOOT_TRACE("[%d][%d] pmic auto update from flash fail, use default data!\n", __LINE__, retval);
+            UBOOT_TRACE("pmin_bin_backup is NULL!\n");
+            return -ENOMEM;
         }
-        else
+        //backup pmic_bin_buf before auto-p.
+        memcpy(pmin_bin_backup, pmic_bin_buf, pmic_size);
+
+        for (i=0; i<RETRY_MAX; i++)
         {
-            if ((pmic_bin_buf != NULL) && (pmic_size > 0))
+            retval = _mtk_pnl_cust_ic_auto_p_gamma(pmic_info, pmic_bin_buf, pmic_size, r_data);
+            if (retval == 0)
+                break;
+            printf("Retry for _mtk_pnl_cust_ic_auto_p_gamma!!!! retval=%d, retries=%d!!!!!!!!!\n", retval, i+1);
+        }
+        if (retval < 0)
+        {
+            UBOOT_ERROR("[%d][%d] pmic auto update from flash fail, use default data!\n", __LINE__, retval);
+        }
+        if ((pmic_bin_buf != NULL) && (pmic_size > 0))
+        {
+            UBOOT_TRACE("[%d] pmic auto update from flash:\n", __LINE__);
+            UBOOT_DUMP(pmic_bin_buf, pmic_size);
+
+            checkautpgammastatus = _mtk_pnl_cust_ic_checksum(pmic_info, r_data, pmic_bin_buf, pmic_size);
+            UBOOT_TRACE("pmic auto gamma checksum : %s\n", checkautpgammastatus ? "pass": "fail");
+            if (!checkautpgammastatus || (check_byte == pmic_info->nvm_chk_val))
             {
-                UBOOT_TRACE("[%d] pmic auto auto update from flash:\n", __LINE__);
-                UBOOT_DUMP(pmic_bin_buf, pmic_size);
+                UBOOT_TRACE("checksum fail! need update PMIC setting!\n");
+                for (i=0; i<RETRY_MAX; i++)
+                {
+                    memset(wr_data, 0 , pmic_size);
+                    if (pmic_info->bin_format_type == 0)
+                    {
+                        _mtk_pnl_cust_ic_write(pmic_bin_buf, pmic_size, pmic_info);
+                    }
+                    else if (pmic_info->bin_format_type == 1)
+                    {
+                        _mtk_pnl_cust_ic_write_by_mask(pmic_bin_buf, pmic_size, pmic_info);
+                    }
+                    else
+                    {
+                        retval = -ERANGE;
+                        UBOOT_TRACE("not support this format:%d \n", pmic_info->bin_format_type);
+                    }
+                    if (pmic_info->bin_format_type == 0)
+                    {
+                        _mtk_pnl_cust_ic_read(wr_data, pmic_size, pmic_info);
+                    }
+                    else if (pmic_info->bin_format_type == 1)
+                    {
+                        _mtk_pnl_cust_ic_read_by_mask(wr_data, pmic_size, pmic_info);
+                    }
+                    check_write_status = _mtk_pnl_cust_ic_checksum(pmic_info, wr_data, pmic_bin_buf, pmic_size);
+                    if (check_write_status == TRUE)
+                        break;
+
+                    printf("Write => Read Checksum fail on %d tries !!!!!!\n", i+1);
+                    pmic_info->gpio_pre_dly += 10;
+                    pmic_info->gpio_post_dly += 10;
+                }
+                /* Expect that register can be recovered after retry, so skip reset flow.*/
+                //if (check_write_status == FALSE)
+                if(0)
+                {
+                    printf("Dump data from r_data:\n");
+                    UBOOT_DUMP_FORCE(r_data, pmic_size);
+                    printf("Dump data for I2C write out data:\n");
+                    UBOOT_DUMP_FORCE(pmic_bin_buf, pmic_size);
+                    printf("Dump data for I2C read back data:\n");
+                    UBOOT_DUMP_FORCE(wr_data, pmic_size);
+                    printf("Retry check failed, reset device!!!!\n");
+                    if (!g_TCONLESS_FORCE_RESET_FLAG)
+                    {
+                        /* store current boot reason */
+                        pm_boot_reason = pm_get_boot_reason();
+                        UBOOT_INFO("Store current boot reason, 0x%x\n", pm_boot_reason);
+                        wr_buf = (char)pm_boot_reason;
+                        env_set("save_boot_reason", &wr_buf);
+                        env_save();
+                        pm_set_boot_reason(PM_BR_TCONLESS_FORCE_RESET);
+                        mtk_panel_enable_vcc(FALSE);
+                        mdelay(1000);
+                        puts ("Force reset by PMIC flow failed!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n");
+                        force_reset();
+                    }
+                    else
+                    {
+                        printf("Retry reset still failed, use default PMIC bin !!!!\n");
+                        if (pmin_bin_backup != NULL)
+                        {
+                            if (pmic_info->bin_format_type == 0)
+                            {
+                                _mtk_pnl_cust_ic_write(pmin_bin_backup, pmic_size, pmic_info);
+                            }
+                            else if (pmic_info->bin_format_type == 1)
+                            {
+                                _mtk_pnl_cust_ic_write_by_mask(pmin_bin_backup, pmic_size, pmic_info);
+                            }
+                            else
+                            {
+                                retval = -ERANGE;
+                                UBOOT_TRACE("not support this format:%d \n", pmic_info->bin_format_type);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        UBOOT_TRACE("[%d] pmic auto update from flash success!\n", __LINE__);
+    }
+    else
+    {
+        //check bin
+        checkstatus = _mtk_pnl_cust_ic_checksum(pmic_info, r_data, pmic_bin_buf, pmic_size);
+        UBOOT_TRACE("pmic bin checksum : %s\n", checkstatus ? "pass": "fail");
+        if (!checkstatus || (check_byte == pmic_info->nvm_chk_val))
+        {
+            UBOOT_TRACE("checksum fail! need update PMIC setting!\n");
+            for (i=0; i<RETRY_MAX; i++)
+            {
+                memset(wr_data, 0 , pmic_size);
                 if (pmic_info->bin_format_type == 0)
                 {
                     _mtk_pnl_cust_ic_write(pmic_bin_buf, pmic_size, pmic_info);
@@ -1170,19 +2822,125 @@ static int _mtk_pnl_cust_pmic_auto_update_from_flash(st_cust_ic_info *pmic_info)
                     retval = -ERANGE;
                     UBOOT_TRACE("not support this format:%d \n", pmic_info->bin_format_type);
                 }
+                if (pmic_info->bin_format_type == 0)
+                {
+                    _mtk_pnl_cust_ic_read(wr_data, pmic_size, pmic_info);
+                }
+                else if (pmic_info->bin_format_type == 1)
+                {
+                    _mtk_pnl_cust_ic_read_by_mask(wr_data, pmic_size, pmic_info);
+                }
+                check_write_status = _mtk_pnl_cust_ic_checksum(pmic_info, wr_data, pmic_bin_buf, pmic_size);
+                if (check_write_status == TRUE)
+                    break;
+
+                printf("Write => Read Checksum fail on %d tries !!!!!!\n", i+1);
+                pmic_info->gpio_pre_dly += 10;
+                pmic_info->gpio_post_dly += 10;
             }
-            UBOOT_TRACE("[%d] pmic auto update from flash success!\n", __LINE__);
+            /* Expect that register can be recovered after retry, so skip reset flow.*/
+            //if (check_write_status == FALSE)
+            if(0)
+            {
+                printf("Dump data from r_data:\n");
+                UBOOT_DUMP_FORCE(r_data, pmic_size);
+                printf("Dump data for I2C write out data:\n");
+                UBOOT_DUMP_FORCE(pmic_bin_buf, pmic_size);
+                printf("Dump data for I2C read back data:\n");
+                UBOOT_DUMP_FORCE(wr_data, pmic_size);
+                printf("Retry check failed, reset device!!!!\n");
+                if (!g_TCONLESS_FORCE_RESET_FLAG)
+                {
+                    /* store current boot reason */
+                    pm_boot_reason = pm_get_boot_reason();
+                    UBOOT_INFO("Store current boot reason, 0x%x\n", pm_boot_reason);
+                    wr_buf = (char)pm_boot_reason;
+                    env_set("save_boot_reason", &wr_buf);
+                    env_save();
+                    pm_set_boot_reason(PM_BR_TCONLESS_FORCE_RESET);
+                    mtk_panel_enable_vcc(FALSE);
+                    mdelay(1000);
+                    puts ("Force reset by PMIC flow failed!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n");
+                    force_reset();
+                }
+                else
+                {
+                    printf("Retry reset still failed, use default PMIC bin !!!!\n");
+                }
+            }
         }
     }
+
+    if ((pmic_info->with_nvm == 1) && (!checkstatus || !checkautpgammastatus))
+    {
+        retval = _mtk_pnl_cust_ic_burn(pmic_info);
+    }
+
+    if(check_write_status == TRUE)
+    {
+        if((pmic_info->nvm_chk_i2c_post_dly != 0) || (pmic_info->nvm_chk_rst_dly != 0))
+        {
+            mdelay(pmic_info->nvm_chk_i2c_post_dly);
+            mtk_panel_enable_vcc(FALSE);
+            mdelay(pmic_info->nvm_chk_rst_dly);
+            puts ("Force reset by PMIC update!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n");
+            force_reset();
+        }
+    }
+
+    if(pmic_info->end_dly > 0) { //PROTONLCD-594: apply the delay between PMIC control and Demura init.
+        UBOOT_TRACE("[PMIC]%s end_dly=%d ms\n", __func__, pmic_info->end_dly);
+        mdelay(pmic_info->end_dly);
+    }
+
+    if (wr_data != NULL)
+    {
+        free(wr_data);
+        wr_data = NULL;
+    }
+    if (pmin_bin_backup != NULL)
+    {
+        free(pmin_bin_backup);
+        pmin_bin_backup = NULL;
+    }
     return retval;
+}
+
+void _mtk_pnl_cust_set_default_post_gpio(st_cust_ic_info *cust_ic_info)
+{
+    if (cust_ic_info->gpio_post_num > 0)
+        {
+            switch (cust_ic_info->gpio_post_ops)
+            {
+                case 0:
+                {
+                    _mtk_pnl_gpio_set_low(cust_ic_info->gpio_post_num);
+                    UBOOT_TRACE("GPIO[%d] Ouput Low\n", cust_ic_info->gpio_post_num);
+                    break;
+                }
+                case 1:
+                {
+                    _mtk_pnl_gpio_set_high(cust_ic_info->gpio_post_num);
+                    UBOOT_TRACE("GPIO[%d] Ouput High\n", cust_ic_info->gpio_post_num);
+                    break;
+                }
+                case 0xFF:
+                default:
+                {
+                    _mtk_pnl_gpio_set_input(cust_ic_info->gpio_post_num);
+                    UBOOT_TRACE("GPIO[%d] Input Hi-Z\n", cust_ic_info->gpio_post_num);
+                    break;
+                }
+            }
+        }
 }
 
 static int _mtk_pnl_cust_pmic_init(st_multi_cust_ic_info *multi_cust_ic)
 {
     st_cust_ic_info *pmic_info = NULL;
     unsigned char *r_data = NULL;
-    bool checkstatus = FALSE;
     int retval = -EINVAL;
+    int i = 0;
 
     if (multi_cust_ic == NULL)
     {
@@ -1216,15 +2974,26 @@ static int _mtk_pnl_cust_pmic_init(st_multi_cust_ic_info *multi_cust_ic)
         pmic_info->gpio_post_num          = multi_cust_ic->pmic_info.gpio_post_num;
         pmic_info->gpio_post_ops          = multi_cust_ic->pmic_info.gpio_post_ops;
         pmic_info->gpio_post_dly          = multi_cust_ic->pmic_info.gpio_post_dly;
-        pmic_info->with_nvm               = multi_cust_ic->pmic_info.with_nvm;
+        pmic_info->end_dly                = multi_cust_ic->pmic_info.end_dly;
         pmic_info->auto_update_from_flash = multi_cust_ic->pmic_info.auto_update_from_flash;
         pmic_info->read_mode              = multi_cust_ic->pmic_info.read_mode;
+        pmic_info->write_mode             = multi_cust_ic->pmic_info.write_mode;
         pmic_info->i2c_burn_cmd           = multi_cust_ic->pmic_info.i2c_burn_cmd;
         pmic_info->i2c_burn_offset        = multi_cust_ic->pmic_info.i2c_burn_offset;
         pmic_info->i2c_ctrl_reg           = multi_cust_ic->pmic_info.i2c_ctrl_reg;
         pmic_info->i2c_ctrl_reg_offset    = multi_cust_ic->pmic_info.i2c_ctrl_reg_offset;
         pmic_info->data_start             = multi_cust_ic->pmic_info.data_start;
         pmic_info->data_end               = multi_cust_ic->pmic_info.data_end;
+        pmic_info->nvm_chk_en             = multi_cust_ic->pmic_info.nvm_chk_en;
+        pmic_info->nvm_chk_offset         = multi_cust_ic->pmic_info.nvm_chk_offset;
+        pmic_info->nvm_chk_val            = multi_cust_ic->pmic_info.nvm_chk_val;
+        pmic_info->nvm_chk_i2c_post_dly   = multi_cust_ic->pmic_info.nvm_chk_i2c_post_dly;
+        pmic_info->nvm_chk_rst_dly        = multi_cust_ic->pmic_info.nvm_chk_rst_dly;
+        pmic_info->checksum_bypass_offset = multi_cust_ic->pmic_info.checksum_bypass_offset;
+        pmic_info->checksum_bypass_size   = multi_cust_ic->pmic_info.checksum_bypass_size;
+
+        //set default post gpio
+        _mtk_pnl_cust_set_default_post_gpio(pmic_info);
 
         if (pmic_info->with_nvm == 0)
         {
@@ -1254,50 +3023,28 @@ static int _mtk_pnl_cust_pmic_init(st_multi_cust_ic_info *multi_cust_ic)
         {
             memset(r_data, 0 , pmic_size);
         }
-        if (pmic_info->bin_format_type == 0)
+        for (i=0; i<RETRY_MAX; i++)
         {
-            _mtk_pnl_cust_ic_read(r_data, pmic_size, pmic_info);
-        }
-        else if (pmic_info->bin_format_type == 1)
-        {
-            _mtk_pnl_cust_ic_read_by_mask(r_data, pmic_size, pmic_info);
-        }
-        else
-        {
-            retval = -ERANGE;
-            UBOOT_TRACE("not support this format:%d \n", pmic_info->bin_format_type);
-        }
-
-        checkstatus = _mtk_pnl_cust_ic_checksum(pmic_info, r_data, pmic_bin_buf, pmic_size);
-        UBOOT_TRACE("pmic checksum : %s\n", checkstatus ? "pass": "fail");
-        if (checkstatus ==  FALSE)
-        {
-            UBOOT_TRACE("checksum fail! write agin!\n");
             if (pmic_info->bin_format_type == 0)
             {
-                _mtk_pnl_cust_ic_write(pmic_bin_buf, pmic_size, pmic_info);
+                retval = _mtk_pnl_cust_ic_read(r_data, pmic_size, pmic_info);
             }
             else if (pmic_info->bin_format_type == 1)
             {
-                _mtk_pnl_cust_ic_write_by_mask(pmic_bin_buf, pmic_size, pmic_info);
+                _mtk_pnl_cust_ic_read_by_mask(r_data, pmic_size, pmic_info);
             }
             else
             {
                 retval = -ERANGE;
                 UBOOT_TRACE("not support this format:%d \n", pmic_info->bin_format_type);
             }
+            if (retval == 0)
+                break;
+            printf("Retry for read PMIC value %d times\n", i+1);
+            mdelay(100);
         }
 
-        retval = _mtk_pnl_cust_pmic_auto_update_from_flash(pmic_info);
-        if (retval == -ENOMEM)
-        {
-            goto pmic_ic_init_finish;
-        }
-
-        if ((pmic_info->with_nvm == 1) && (checkstatus ==  FALSE))
-        {
-            retval = _mtk_pnl_cust_ic_burn(pmic_info);
-        }
+        retval = _mtk_pnl_cust_pmic_auto_update_from_flash(pmic_info, r_data);
 
         UBOOT_TRACE("end of pmic initialization. \n");
         goto pmic_ic_init_finish;
@@ -1319,9 +3066,11 @@ pmic_ic_init_finish:
     return retval;
 }
 
-static int _mtk_pnl_cust_pgamma_init_auto_update_from_flash(st_cust_ic_info *pgamma_info)
+static int _mtk_pnl_cust_pgamma_init_auto_update_from_flash(st_cust_ic_info *pgamma_info, unsigned char *r_data)
 {
     int retval = -EINVAL;
+    bool checkstatus = TRUE;
+    bool checkautpgammastatus = TRUE;
 
     if (pgamma_info == NULL)
     {
@@ -1329,9 +3078,15 @@ static int _mtk_pnl_cust_pgamma_init_auto_update_from_flash(st_cust_ic_info *pga
         return -ENOMEM;
     }
 
+    if (r_data == NULL)
+    {
+        UBOOT_TRACE("r_data is NULL!\n");
+        return -ENOMEM;
+    }
+
     if (pgamma_info->auto_update_from_flash)
     {
-        retval = _mtk_pnl_cust_ic_auto_p_gamma(pgamma_info, pgamma_bin_buf, pgamma_size);
+        retval = _mtk_pnl_cust_ic_auto_p_gamma(pgamma_info, pgamma_bin_buf, pgamma_size, r_data);
         if (retval)
         {
             UBOOT_TRACE("[%d][%d] pgamma auto update from flash fail, use default data!\n", __LINE__, retval);
@@ -1340,24 +3095,57 @@ static int _mtk_pnl_cust_pgamma_init_auto_update_from_flash(st_cust_ic_info *pga
         {
             if ((pgamma_bin_buf != NULL) && (pgamma_size > 0))
             {
-                UBOOT_TRACE("[%d] pgamma after auto auto update from flash:\n", __LINE__);
+                UBOOT_TRACE("[%d] pgamma after auto update from flash:\n", __LINE__);
                 UBOOT_DUMP(pgamma_bin_buf, pgamma_size);
-                if (pgamma_info->bin_format_type == 0)
+                checkautpgammastatus = _mtk_pnl_cust_ic_checksum(pgamma_info, r_data, pgamma_bin_buf, pgamma_size);
+                UBOOT_TRACE("pgamma auto gamma checksum : %s\n", checkautpgammastatus ? "pass": "fail");
+                if (!checkautpgammastatus)
                 {
-                    _mtk_pnl_cust_ic_write(pgamma_bin_buf, pgamma_size, pgamma_info);
-                }
-                else if (pgamma_info->bin_format_type == 1)
-                {
-                    _mtk_pnl_cust_ic_write_by_mask(pgamma_bin_buf, pgamma_size, pgamma_info);
-                }
-                else
-                {
-                    retval = -ERANGE;
-                    UBOOT_TRACE("not support this format:%d \n", pgamma_info->bin_format_type);
+                    if (pgamma_info->bin_format_type == 0)
+                    {
+                        _mtk_pnl_cust_ic_write(pgamma_bin_buf, pgamma_size, pgamma_info);
+                    }
+                    else if (pgamma_info->bin_format_type == 1)
+                    {
+                        _mtk_pnl_cust_ic_write_by_mask(pgamma_bin_buf, pgamma_size, pgamma_info);
+                    }
+                    else
+                    {
+                        retval = -ERANGE;
+                        UBOOT_TRACE("not support this format:%d \n", pgamma_info->bin_format_type);
+                    }
                 }
             }
             UBOOT_TRACE("[%d] pgamma auto update from flash success!\n",  __LINE__);
         }
+    }
+    else
+    {
+        //check bin
+        checkstatus = _mtk_pnl_cust_ic_checksum(pgamma_info, r_data, pgamma_bin_buf, pgamma_size);
+        UBOOT_TRACE("pgamma bin checksum : %s\n", checkstatus ? "pass": "fail");
+        if (!checkstatus)
+        {
+            UBOOT_TRACE("checksum fail! need update PGAMMA setting!\n");
+            if (pgamma_info->bin_format_type == 0)
+            {
+                _mtk_pnl_cust_ic_write(pgamma_bin_buf, pgamma_size, pgamma_info);
+            }
+            else if (pgamma_info->bin_format_type == 1)
+            {
+                _mtk_pnl_cust_ic_write_by_mask(pgamma_bin_buf, pgamma_size, pgamma_info);
+            }
+            else
+            {
+                retval = -ERANGE;
+                UBOOT_TRACE("not support this format:%d \n", pgamma_info->bin_format_type);
+            }
+        }
+    }
+
+    if ((pgamma_info->with_nvm == 1) && (!checkstatus || !checkautpgammastatus))
+    {
+        retval = _mtk_pnl_cust_ic_burn(pgamma_info);
     }
     return retval;
 }
@@ -1366,7 +3154,6 @@ static int _mtk_pnl_cust_pgamma_init(st_multi_cust_ic_info *multi_cust_ic)
 {
     st_cust_ic_info *pgamma_info = NULL;
     unsigned char *r_data = NULL;
-    bool checkstatus = FALSE;
     int retval = -EINVAL;
 
     if (multi_cust_ic == NULL)
@@ -1401,15 +3188,20 @@ static int _mtk_pnl_cust_pgamma_init(st_multi_cust_ic_info *multi_cust_ic)
         pgamma_info->gpio_post_num          = multi_cust_ic->pgamma_info.gpio_post_num;
         pgamma_info->gpio_post_ops          = multi_cust_ic->pgamma_info.gpio_post_ops;
         pgamma_info->gpio_post_dly          = multi_cust_ic->pgamma_info.gpio_post_dly;
-        pgamma_info->with_nvm               = multi_cust_ic->pgamma_info.with_nvm;
         pgamma_info->auto_update_from_flash = multi_cust_ic->pgamma_info.auto_update_from_flash;
         pgamma_info->read_mode              = multi_cust_ic->pgamma_info.read_mode;
+        pgamma_info->write_mode             = multi_cust_ic->pgamma_info.write_mode;
         pgamma_info->i2c_burn_cmd           = multi_cust_ic->pgamma_info.i2c_burn_cmd;
         pgamma_info->i2c_burn_offset        = multi_cust_ic->pgamma_info.i2c_burn_offset;
         pgamma_info->i2c_ctrl_reg           = multi_cust_ic->pgamma_info.i2c_ctrl_reg;
         pgamma_info->i2c_ctrl_reg_offset    = multi_cust_ic->pgamma_info.i2c_ctrl_reg_offset;
         pgamma_info->data_start             = multi_cust_ic->pgamma_info.data_start;
         pgamma_info->data_end               = multi_cust_ic->pgamma_info.data_end;
+        pgamma_info->checksum_bypass_offset = multi_cust_ic->pgamma_info.checksum_bypass_offset;
+        pgamma_info->checksum_bypass_size   = multi_cust_ic->pgamma_info.checksum_bypass_size;
+
+        //set default post gpio
+        _mtk_pnl_cust_set_default_post_gpio(pgamma_info);
 
         if (pgamma_info->with_nvm == 0)
         {
@@ -1453,36 +3245,7 @@ static int _mtk_pnl_cust_pgamma_init(st_multi_cust_ic_info *multi_cust_ic)
             UBOOT_TRACE("not support this format:%d \n", pgamma_info->bin_format_type);
         }
 
-        checkstatus = _mtk_pnl_cust_ic_checksum(pgamma_info, r_data, pgamma_bin_buf, pgamma_size);
-        UBOOT_TRACE("pgamma checksum : %s\n", checkstatus ? "pass": "fail");
-        if (checkstatus ==  FALSE)
-        {
-            UBOOT_TRACE("checksum fail! write agin!\n");
-            if (pgamma_info->bin_format_type == 0)
-            {
-                _mtk_pnl_cust_ic_write(pgamma_bin_buf, pgamma_size, pgamma_info);
-            }
-            else if (pgamma_info->bin_format_type == 1)
-            {
-                _mtk_pnl_cust_ic_write_by_mask(pgamma_bin_buf, pgamma_size, pgamma_info);
-            }
-            else
-            {
-                retval = -ERANGE;
-                UBOOT_TRACE("not support this format:%d \n", pgamma_info->bin_format_type);
-            }
-        }
-
-        retval = _mtk_pnl_cust_pgamma_init_auto_update_from_flash(pgamma_info);
-        if (retval == -ENOMEM)
-        {
-            goto pgamma_ic_init_finish;
-        }
-
-        if ((pgamma_info->with_nvm == 1) && (checkstatus ==  FALSE))
-        {
-            retval = _mtk_pnl_cust_ic_burn(pgamma_info);
-        }
+        retval = _mtk_pnl_cust_pgamma_init_auto_update_from_flash(pgamma_info, r_data);
 
         UBOOT_TRACE("end of pgamma initialization. \n");
         goto pgamma_ic_init_finish;
@@ -1504,9 +3267,11 @@ pgamma_ic_init_finish:
     return retval;
 }
 
-static int _mtk_pnl_cust_levelshifit_init_auto_update_from_flash(st_cust_ic_info *ls_info)
+static int _mtk_pnl_cust_levelshifit_init_auto_update_from_flash(st_cust_ic_info *ls_info, unsigned char *r_data)
 {
     int retval = -EINVAL;
+    bool checkstatus = TRUE;
+    bool checkautpgammastatus = TRUE;
 
     if (ls_info == NULL)
     {
@@ -1514,9 +3279,15 @@ static int _mtk_pnl_cust_levelshifit_init_auto_update_from_flash(st_cust_ic_info
         return -ENOMEM;
     }
 
+    if (r_data == NULL)
+    {
+        UBOOT_TRACE("r_data is NULL!\n");
+        return -ENOMEM;
+    }
+
     if (ls_info->auto_update_from_flash)
     {
-        retval = _mtk_pnl_cust_ic_auto_p_gamma(ls_info, ls_bin_buf, ls_size);
+        retval = _mtk_pnl_cust_ic_auto_p_gamma(ls_info, ls_bin_buf, ls_size, r_data);
         if (retval)
         {
             UBOOT_TRACE("[%d][%d] level shift auto update from flash fail, use default data!\n", __LINE__, retval);
@@ -1525,24 +3296,57 @@ static int _mtk_pnl_cust_levelshifit_init_auto_update_from_flash(st_cust_ic_info
         {
             if ((ls_bin_buf != NULL) && (ls_size > 0))
             {
-                UBOOT_TRACE("[%d] level shift after auto auto update from flash:\n", __LINE__);
+                UBOOT_TRACE("[%d] level shift auto update from flash:\n", __LINE__);
                 UBOOT_DUMP(ls_bin_buf, ls_size);
-                if (ls_info->bin_format_type == 0)
+                checkautpgammastatus = _mtk_pnl_cust_ic_checksum(ls_info, r_data, ls_bin_buf, ls_size);
+                UBOOT_TRACE("level shift auto gamma checksum : %s\n", checkautpgammastatus ? "pass": "fail");
+                if (!checkautpgammastatus)
                 {
-                    _mtk_pnl_cust_ic_write(ls_bin_buf, ls_size, ls_info);
-                }
-                else if (ls_info->bin_format_type == 1)
-                {
-                    _mtk_pnl_cust_ic_write_by_mask(ls_bin_buf, ls_size, ls_info);
-                }
-                else
-                {
-                    retval = -ERANGE;
-                    UBOOT_TRACE("not support this format:%d \n", ls_info->bin_format_type);
+                    if (ls_info->bin_format_type == 0)
+                    {
+                        _mtk_pnl_cust_ic_write(ls_bin_buf, ls_size, ls_info);
+                    }
+                    else if (ls_info->bin_format_type == 1)
+                    {
+                        _mtk_pnl_cust_ic_write_by_mask(ls_bin_buf, ls_size, ls_info);
+                    }
+                    else
+                    {
+                        retval = -ERANGE;
+                        UBOOT_TRACE("not support this format:%d \n", ls_info->bin_format_type);
+                    }
                 }
             }
             UBOOT_TRACE("[%d] level shift auto update from flash success!\n",  __LINE__);
         }
+    }
+    else
+    {
+        //check bin
+        checkstatus = _mtk_pnl_cust_ic_checksum(ls_info, r_data, ls_bin_buf, ls_size);
+        UBOOT_TRACE("level shift bin checksum : %s\n", checkstatus ? "pass": "fail");
+        if (!checkstatus)
+        {
+            UBOOT_TRACE("checksum fail! need update LEVEL SHIFT setting!\n");
+            if (ls_info->bin_format_type == 0)
+            {
+                _mtk_pnl_cust_ic_write(ls_bin_buf, ls_size, ls_info);
+            }
+            else if (ls_info->bin_format_type == 1)
+            {
+                _mtk_pnl_cust_ic_write_by_mask(ls_bin_buf, ls_size, ls_info);
+            }
+            else
+            {
+                retval = -ERANGE;
+                UBOOT_TRACE("not support this format:%d \n", ls_info->bin_format_type);
+            }
+        }
+    }
+
+    if ((ls_info->with_nvm == 1) && (!checkstatus || !checkautpgammastatus))
+    {
+        retval = _mtk_pnl_cust_ic_burn(ls_info);
     }
     return retval;
 }
@@ -1551,7 +3355,6 @@ static int _mtk_pnl_cust_levelshifit_init(st_multi_cust_ic_info *multi_cust_ic)
 {
     st_cust_ic_info *ls_info = NULL;
     unsigned char *r_data = NULL;
-    bool checkstatus = FALSE;
     int retval = -EINVAL;
 
     if (multi_cust_ic == NULL)
@@ -1586,15 +3389,20 @@ static int _mtk_pnl_cust_levelshifit_init(st_multi_cust_ic_info *multi_cust_ic)
         ls_info->gpio_post_num          = multi_cust_ic->levelshift_info.gpio_post_num;
         ls_info->gpio_post_ops          = multi_cust_ic->levelshift_info.gpio_post_ops;
         ls_info->gpio_post_dly          = multi_cust_ic->levelshift_info.gpio_post_dly;
-        ls_info->with_nvm               = multi_cust_ic->levelshift_info.with_nvm;
         ls_info->auto_update_from_flash = multi_cust_ic->levelshift_info.auto_update_from_flash;
         ls_info->read_mode              = multi_cust_ic->levelshift_info.read_mode;
+        ls_info->write_mode             = multi_cust_ic->levelshift_info.write_mode;
         ls_info->i2c_burn_cmd           = multi_cust_ic->levelshift_info.i2c_burn_cmd;
         ls_info->i2c_burn_offset        = multi_cust_ic->levelshift_info.i2c_burn_offset;
         ls_info->i2c_ctrl_reg           = multi_cust_ic->levelshift_info.i2c_ctrl_reg;
         ls_info->i2c_ctrl_reg_offset    = multi_cust_ic->levelshift_info.i2c_ctrl_reg_offset;
         ls_info->data_start             = multi_cust_ic->levelshift_info.data_start;
         ls_info->data_end               = multi_cust_ic->levelshift_info.data_end;
+        ls_info->checksum_bypass_offset = multi_cust_ic->levelshift_info.checksum_bypass_offset;
+        ls_info->checksum_bypass_size   = multi_cust_ic->levelshift_info.checksum_bypass_size;
+
+        //set default post gpio
+        _mtk_pnl_cust_set_default_post_gpio(ls_info);
 
         if (ls_info->with_nvm == 0)
         {
@@ -1638,36 +3446,7 @@ static int _mtk_pnl_cust_levelshifit_init(st_multi_cust_ic_info *multi_cust_ic)
             UBOOT_TRACE("not support this format:%d \n", ls_info->bin_format_type);
         }
 
-        checkstatus = _mtk_pnl_cust_ic_checksum(ls_info, r_data, ls_bin_buf, ls_size);
-        UBOOT_TRACE("levelshift ic checksum : %s\n", checkstatus ? "pass": "fail");
-        if (checkstatus ==  FALSE)
-        {
-            UBOOT_TRACE("checksum fail! write agin!\n");
-            if (ls_info->bin_format_type == 0)
-            {
-                _mtk_pnl_cust_ic_write(ls_bin_buf, ls_size, ls_info);
-            }
-            else if (ls_info->bin_format_type == 1)
-            {
-                _mtk_pnl_cust_ic_write_by_mask(ls_bin_buf, ls_size, ls_info);
-            }
-            else
-            {
-                retval = -ERANGE;
-                UBOOT_TRACE("not support this format:%d \n", ls_info->bin_format_type);
-            }
-        }
-
-        retval = _mtk_pnl_cust_levelshifit_init_auto_update_from_flash(ls_info);
-        if (retval == -ENOMEM)
-        {
-            goto ls_ic_init_finish;
-        }
-
-        if ((ls_info->with_nvm == 1) && (checkstatus ==  FALSE))
-        {
-            retval = _mtk_pnl_cust_ic_burn(ls_info);
-        }
+        retval = _mtk_pnl_cust_levelshifit_init_auto_update_from_flash(ls_info, r_data);
 
         UBOOT_TRACE("end of levelshift initialization. \n");
         goto ls_ic_init_finish;
@@ -1689,9 +3468,11 @@ ls_ic_init_finish:
     return retval;
 }
 
-static int _mtk_pnl_cust_vcomic_init_auto_update_from_flash(st_cust_ic_info *vcomic_info)
+static int _mtk_pnl_cust_vcomic_init_auto_update_from_flash(st_cust_ic_info *vcomic_info, unsigned char *r_data)
 {
     int retval = -EINVAL;
+    bool checkstatus = TRUE;
+    bool checkautpgammastatus = TRUE;
 
     if (vcomic_info == NULL)
     {
@@ -1699,9 +3480,15 @@ static int _mtk_pnl_cust_vcomic_init_auto_update_from_flash(st_cust_ic_info *vco
         return -ENOMEM;
     }
 
+    if (r_data == NULL)
+    {
+        UBOOT_TRACE("r_data is NULL!\n");
+        return -ENOMEM;
+    }
+
     if (vcomic_info->auto_update_from_flash)
     {
-        retval = _mtk_pnl_cust_ic_auto_p_gamma(vcomic_info, vcomic_bin_buf, vcomic_size);
+        retval = _mtk_pnl_cust_ic_auto_p_gamma(vcomic_info, vcomic_bin_buf, vcomic_size, r_data);
         if (retval)
         {
             UBOOT_TRACE("[%d][%d] vcom ic auto update from flash fail, use default data!\n", __LINE__, retval);
@@ -1710,24 +3497,57 @@ static int _mtk_pnl_cust_vcomic_init_auto_update_from_flash(st_cust_ic_info *vco
         {
             if ((vcomic_bin_buf != NULL) && (vcomic_size > 0))
             {
-                UBOOT_TRACE("[%d] vcom ic after auto auto update from flash:\n", __LINE__);
+                UBOOT_TRACE("[%d] vcom auto update from flash:\n", __LINE__);
                 UBOOT_DUMP(vcomic_bin_buf, vcomic_size);
-                if (vcomic_info->bin_format_type == 0)
+                checkautpgammastatus = _mtk_pnl_cust_ic_checksum(vcomic_info, r_data, vcomic_bin_buf, vcomic_size);
+                UBOOT_TRACE("vcom auto gamma checksum : %s\n", checkautpgammastatus ? "pass": "fail");
+                if (!checkautpgammastatus)
                 {
-                    _mtk_pnl_cust_ic_write(vcomic_bin_buf, vcomic_size, vcomic_info);
-                }
-                else if (vcomic_info->bin_format_type == 1)
-                {
-                    _mtk_pnl_cust_ic_write_by_mask(vcomic_bin_buf, vcomic_size, vcomic_info);
-                }
-                else
-                {
-                    retval = -ERANGE;
-                    UBOOT_TRACE("not support this format:%d \n", vcomic_info->bin_format_type);
+                    if (vcomic_info->bin_format_type == 0)
+                    {
+                        _mtk_pnl_cust_ic_write(vcomic_bin_buf, vcomic_size, vcomic_info);
+                    }
+                    else if (vcomic_info->bin_format_type == 1)
+                    {
+                        _mtk_pnl_cust_ic_write_by_mask(vcomic_bin_buf, vcomic_size, vcomic_info);
+                    }
+                    else
+                    {
+                        retval = -ERANGE;
+                        UBOOT_TRACE("not support this format:%d \n", vcomic_info->bin_format_type);
+                    }
                 }
             }
             UBOOT_TRACE("[%d] vcom ic auto update from flash success!\n",  __LINE__);
         }
+    }
+    else
+    {
+        //check bin
+        checkstatus = _mtk_pnl_cust_ic_checksum(vcomic_info, r_data, vcomic_bin_buf, vcomic_size);
+        UBOOT_TRACE("vcom bin checksum : %s\n", checkstatus ? "pass": "fail");
+        if (!checkstatus)
+        {
+            UBOOT_TRACE("checksum fail! need update VCOM setting!\n");
+            if (vcomic_info->bin_format_type == 0)
+            {
+                _mtk_pnl_cust_ic_write(vcomic_bin_buf, vcomic_size, vcomic_info);
+            }
+            else if (vcomic_info->bin_format_type == 1)
+            {
+                _mtk_pnl_cust_ic_write_by_mask(vcomic_bin_buf, vcomic_size, vcomic_info);
+            }
+            else
+            {
+                retval = -ERANGE;
+                UBOOT_TRACE("not support this format:%d \n", vcomic_info->bin_format_type);
+            }
+        }
+    }
+
+    if ((vcomic_info->with_nvm == 1) && (!checkstatus || !checkautpgammastatus))
+    {
+        retval = _mtk_pnl_cust_ic_burn(vcomic_info);
     }
     return retval;
 }
@@ -1736,7 +3556,6 @@ static int _mtk_pnl_cust_vcomic_init(st_multi_cust_ic_info *multi_cust_ic)
 {
     st_cust_ic_info *vcomic_info = NULL;
     unsigned char *r_data = NULL;
-    bool checkstatus = FALSE;
     int retval = -EINVAL;
 
     if (multi_cust_ic == NULL)
@@ -1771,15 +3590,20 @@ static int _mtk_pnl_cust_vcomic_init(st_multi_cust_ic_info *multi_cust_ic)
         vcomic_info->gpio_post_num          = multi_cust_ic->vcomic_info.gpio_post_num;
         vcomic_info->gpio_post_ops          = multi_cust_ic->vcomic_info.gpio_post_ops;
         vcomic_info->gpio_post_dly          = multi_cust_ic->vcomic_info.gpio_post_dly;
-        vcomic_info->with_nvm               = multi_cust_ic->vcomic_info.with_nvm;
         vcomic_info->auto_update_from_flash = multi_cust_ic->vcomic_info.auto_update_from_flash;
         vcomic_info->read_mode              = multi_cust_ic->vcomic_info.read_mode;
+        vcomic_info->write_mode             = multi_cust_ic->vcomic_info.write_mode;
         vcomic_info->i2c_burn_cmd           = multi_cust_ic->vcomic_info.i2c_burn_cmd;
         vcomic_info->i2c_burn_offset        = multi_cust_ic->vcomic_info.i2c_burn_offset;
         vcomic_info->i2c_ctrl_reg           = multi_cust_ic->vcomic_info.i2c_ctrl_reg;
         vcomic_info->i2c_ctrl_reg_offset    = multi_cust_ic->vcomic_info.i2c_ctrl_reg_offset;
         vcomic_info->data_start             = multi_cust_ic->vcomic_info.data_start;
         vcomic_info->data_end               = multi_cust_ic->vcomic_info.data_end;
+        vcomic_info->checksum_bypass_offset = multi_cust_ic->vcomic_info.checksum_bypass_offset;
+        vcomic_info->checksum_bypass_size   = multi_cust_ic->vcomic_info.checksum_bypass_size;
+
+        //set default post gpio
+        _mtk_pnl_cust_set_default_post_gpio(vcomic_info);
 
         if (vcomic_info->with_nvm == 0)
         {
@@ -1823,36 +3647,7 @@ static int _mtk_pnl_cust_vcomic_init(st_multi_cust_ic_info *multi_cust_ic)
             UBOOT_TRACE("not support this format:%d \n", vcomic_info->bin_format_type);
         }
 
-        checkstatus = _mtk_pnl_cust_ic_checksum(vcomic_info, r_data, vcomic_bin_buf, vcomic_size);
-        UBOOT_TRACE("vcom ic checksum : %s\n", checkstatus ? "pass": "fail");
-        if (checkstatus ==  FALSE)
-        {
-            UBOOT_TRACE("checksum fail! write agin!\n");
-            if (vcomic_info->bin_format_type == 0)
-            {
-                _mtk_pnl_cust_ic_write(vcomic_bin_buf, vcomic_size, vcomic_info);
-            }
-            else if (vcomic_info->bin_format_type == 1)
-            {
-                _mtk_pnl_cust_ic_write_by_mask(vcomic_bin_buf, vcomic_size, vcomic_info);
-            }
-            else
-            {
-                retval = -ERANGE;
-                UBOOT_TRACE("not support this format:%d \n", vcomic_info->bin_format_type);
-            }
-        }
-
-        retval = _mtk_pnl_cust_vcomic_init_auto_update_from_flash(vcomic_info);
-        if (retval == -ENOMEM)
-        {
-            goto vcomic_ic_init_finish;
-        }
-
-        if ((vcomic_info->with_nvm == 1) && (checkstatus == FALSE))
-        {
-            retval = _mtk_pnl_cust_ic_burn(vcomic_info);
-        }
+        retval = _mtk_pnl_cust_vcomic_init_auto_update_from_flash(vcomic_info, r_data);
 
         UBOOT_TRACE("end of vcom ic initialization. \n");
         goto vcomic_ic_init_finish;
@@ -1874,9 +3669,11 @@ vcomic_ic_init_finish:
     return retval;
 }
 
-static int _mtk_pnl_cust_ic_sub_init_auto_update_from_flash(st_cust_ic_info *cust_ic_info, unsigned char* sub_bin_buf, unsigned short sub_size)
+static int _mtk_pnl_cust_ic_sub_init_auto_update_from_flash(st_cust_ic_info *cust_ic_info, unsigned char* sub_bin_buf, unsigned short sub_size, unsigned char *r_data)
 {
     int retval = -EINVAL;
+    bool checkstatus = TRUE;
+    bool checkautpgammastatus = TRUE;
 
     if (cust_ic_info == NULL)
     {
@@ -1884,9 +3681,15 @@ static int _mtk_pnl_cust_ic_sub_init_auto_update_from_flash(st_cust_ic_info *cus
         return -ENOMEM;
     }
 
+    if (r_data == NULL)
+    {
+        UBOOT_TRACE("r_data is NULL!\n");
+        return -ENOMEM;
+    }
+
     if (cust_ic_info->auto_update_from_flash)
     {
-        retval = _mtk_pnl_cust_ic_auto_p_gamma(cust_ic_info, sub_bin_buf, sub_size);
+        retval = _mtk_pnl_cust_ic_auto_p_gamma(cust_ic_info, sub_bin_buf, sub_size, r_data);
         if (retval)
         {
             UBOOT_TRACE("[%d][%d] sub ic=[%d] auto update from flash fail, use default data!\n", __LINE__, retval, cust_ic_info->ic_type);
@@ -1895,24 +3698,57 @@ static int _mtk_pnl_cust_ic_sub_init_auto_update_from_flash(st_cust_ic_info *cus
         {
             if ((sub_bin_buf != NULL) && (sub_size > 0))
             {
-                UBOOT_TRACE("[%d] sub ic=[%d] after auto auto update from flash:\n", __LINE__, cust_ic_info->ic_type);
+                UBOOT_TRACE("[%d] sub ic=[%d] after auto update from flash:\n", __LINE__, cust_ic_info->ic_type);
                 UBOOT_DUMP(sub_bin_buf, sub_size);
-                if (cust_ic_info->bin_format_type == 0)
+                checkautpgammastatus = _mtk_pnl_cust_ic_checksum(cust_ic_info, r_data, sub_bin_buf, sub_size);
+                UBOOT_TRACE("[%d] sub ic auto gamma checksum : %s\n", cust_ic_info->bin_format_type, checkautpgammastatus ? "pass": "fail");
+                if (!checkautpgammastatus)
                 {
-                    _mtk_pnl_cust_ic_write(sub_bin_buf, sub_size, cust_ic_info);
-                }
-                else if (cust_ic_info->bin_format_type == 1)
-                {
-                    _mtk_pnl_cust_ic_write_by_mask(sub_bin_buf, sub_size, cust_ic_info);
-                }
-                else
-                {
-                     retval = -ERANGE;
-                     UBOOT_TRACE("not support this format:%d \n", cust_ic_info->bin_format_type);
+                    if (cust_ic_info->bin_format_type == 0)
+                    {
+                        _mtk_pnl_cust_ic_write(sub_bin_buf, sub_size, cust_ic_info);
+                    }
+                    else if (cust_ic_info->bin_format_type == 1)
+                    {
+                        _mtk_pnl_cust_ic_write_by_mask(sub_bin_buf, sub_size, cust_ic_info);
+                    }
+                    else
+                    {
+                         retval = -ERANGE;
+                         UBOOT_TRACE("not support this format:%d \n", cust_ic_info->bin_format_type);
+                    }
                 }
             }
             UBOOT_TRACE("[%d] ic=[%d] auto update from flash success!\n",  __LINE__, cust_ic_info->ic_type);
         }
+    }
+    else
+    {
+        //check bin
+        checkstatus = _mtk_pnl_cust_ic_checksum(cust_ic_info, r_data, sub_bin_buf, sub_size);
+        UBOOT_TRACE("[%d] sub ic bin checksum : %s\n", cust_ic_info->bin_format_type, checkstatus ? "pass": "fail");
+        if (!checkstatus)
+        {
+            UBOOT_TRACE("checksum fail! need update VCOM setting!\n");
+            if (cust_ic_info->bin_format_type == 0)
+            {
+                _mtk_pnl_cust_ic_write(sub_bin_buf, sub_size, cust_ic_info);
+            }
+            else if (cust_ic_info->bin_format_type == 1)
+            {
+                _mtk_pnl_cust_ic_write_by_mask(sub_bin_buf, sub_size, cust_ic_info);
+            }
+            else
+            {
+                retval = -ERANGE;
+                UBOOT_TRACE("not support this format:%d \n", cust_ic_info->bin_format_type);
+            }
+        }
+    }
+
+    if ((cust_ic_info->with_nvm == 1) && (!checkstatus || !checkautpgammastatus))
+    {
+        retval = _mtk_pnl_cust_ic_burn(cust_ic_info);
     }
     return retval;
 }
@@ -1942,12 +3778,15 @@ static int _mtk_pnl_cust_ic_sub_set_info(st_multi_cust_ic_info *multi_cust_ic, e
         cust_ic_info->gpio_post_dly          = multi_cust_ic->pmic_sub_info.gpio_post_dly;
         cust_ic_info->auto_update_from_flash = multi_cust_ic->pmic_sub_info.auto_update_from_flash;
         cust_ic_info->read_mode              = multi_cust_ic->pmic_sub_info.read_mode;
+        cust_ic_info->write_mode             = multi_cust_ic->pmic_sub_info.write_mode;
         cust_ic_info->i2c_burn_cmd           = multi_cust_ic->pmic_sub_info.i2c_burn_cmd;
         cust_ic_info->i2c_burn_offset        = multi_cust_ic->pmic_sub_info.i2c_burn_offset;
         cust_ic_info->i2c_ctrl_reg           = multi_cust_ic->pmic_sub_info.i2c_ctrl_reg;
         cust_ic_info->i2c_ctrl_reg_offset    = multi_cust_ic->pmic_sub_info.i2c_ctrl_reg_offset;
         cust_ic_info->data_start             = multi_cust_ic->pmic_sub_info.data_start;
         cust_ic_info->data_end               = multi_cust_ic->pmic_sub_info.data_end;
+        cust_ic_info->checksum_bypass_offset = multi_cust_ic->pmic_sub_info.checksum_bypass_offset;
+        cust_ic_info->checksum_bypass_size   = multi_cust_ic->pmic_sub_info.checksum_bypass_size;
     }
     else if (en_type == E_PNL_CUST_IC_SECOND_PGAMMAIC)
     {
@@ -1969,12 +3808,15 @@ static int _mtk_pnl_cust_ic_sub_set_info(st_multi_cust_ic_info *multi_cust_ic, e
         cust_ic_info->gpio_post_dly          = multi_cust_ic->pgamma_sub_info.gpio_post_dly;
         cust_ic_info->auto_update_from_flash = multi_cust_ic->pgamma_sub_info.auto_update_from_flash;
         cust_ic_info->read_mode              = multi_cust_ic->pgamma_sub_info.read_mode;
+        cust_ic_info->write_mode             = multi_cust_ic->pgamma_sub_info.write_mode;
         cust_ic_info->i2c_burn_cmd           = multi_cust_ic->pgamma_sub_info.i2c_burn_cmd;
         cust_ic_info->i2c_burn_offset        = multi_cust_ic->pgamma_sub_info.i2c_burn_offset;
         cust_ic_info->i2c_ctrl_reg           = multi_cust_ic->pgamma_sub_info.i2c_ctrl_reg;
         cust_ic_info->i2c_ctrl_reg_offset    = multi_cust_ic->pgamma_sub_info.i2c_ctrl_reg_offset;
         cust_ic_info->data_start             = multi_cust_ic->pgamma_sub_info.data_start;
         cust_ic_info->data_end               = multi_cust_ic->pgamma_sub_info.data_end;
+        cust_ic_info->checksum_bypass_offset = multi_cust_ic->pgamma_sub_info.checksum_bypass_offset;
+        cust_ic_info->checksum_bypass_size   = multi_cust_ic->pgamma_sub_info.checksum_bypass_size;
     }
     else if (en_type == E_PNL_CUST_IC_SECOND_LEVELSHIFTIC)
     {
@@ -1996,12 +3838,15 @@ static int _mtk_pnl_cust_ic_sub_set_info(st_multi_cust_ic_info *multi_cust_ic, e
         cust_ic_info->gpio_post_dly          = multi_cust_ic->levelshift_sub_info.gpio_post_dly;
         cust_ic_info->auto_update_from_flash = multi_cust_ic->levelshift_sub_info.auto_update_from_flash;
         cust_ic_info->read_mode              = multi_cust_ic->levelshift_sub_info.read_mode;
+        cust_ic_info->write_mode             = multi_cust_ic->levelshift_sub_info.write_mode;
         cust_ic_info->i2c_burn_cmd           = multi_cust_ic->levelshift_sub_info.i2c_burn_cmd;
         cust_ic_info->i2c_burn_offset        = multi_cust_ic->levelshift_sub_info.i2c_burn_offset;
         cust_ic_info->i2c_ctrl_reg           = multi_cust_ic->levelshift_sub_info.i2c_ctrl_reg;
         cust_ic_info->i2c_ctrl_reg_offset    = multi_cust_ic->levelshift_sub_info.i2c_ctrl_reg_offset;
         cust_ic_info->data_start             = multi_cust_ic->levelshift_sub_info.data_start;
         cust_ic_info->data_end               = multi_cust_ic->levelshift_sub_info.data_end;
+        cust_ic_info->checksum_bypass_offset = multi_cust_ic->levelshift_sub_info.checksum_bypass_offset;
+        cust_ic_info->checksum_bypass_size   = multi_cust_ic->levelshift_sub_info.checksum_bypass_size;
     }
     else if (en_type == E_PNL_CUST_IC_SECOND_VCOMIC)
     {
@@ -2023,18 +3868,24 @@ static int _mtk_pnl_cust_ic_sub_set_info(st_multi_cust_ic_info *multi_cust_ic, e
         cust_ic_info->gpio_post_dly          = multi_cust_ic->vcomic_sub_info.gpio_post_dly;
         cust_ic_info->auto_update_from_flash = multi_cust_ic->vcomic_sub_info.auto_update_from_flash;
         cust_ic_info->read_mode              = multi_cust_ic->vcomic_sub_info.read_mode;
+        cust_ic_info->write_mode             = multi_cust_ic->vcomic_sub_info.write_mode;
         cust_ic_info->i2c_burn_cmd           = multi_cust_ic->vcomic_sub_info.i2c_burn_cmd;
         cust_ic_info->i2c_burn_offset        = multi_cust_ic->vcomic_sub_info.i2c_burn_offset;
         cust_ic_info->i2c_ctrl_reg           = multi_cust_ic->vcomic_sub_info.i2c_ctrl_reg;
         cust_ic_info->i2c_ctrl_reg_offset    = multi_cust_ic->vcomic_sub_info.i2c_ctrl_reg_offset;
         cust_ic_info->data_start             = multi_cust_ic->vcomic_sub_info.data_start;
         cust_ic_info->data_end               = multi_cust_ic->vcomic_sub_info.data_end;
+        cust_ic_info->checksum_bypass_offset = multi_cust_ic->vcomic_sub_info.checksum_bypass_offset;
+        cust_ic_info->checksum_bypass_size   = multi_cust_ic->vcomic_sub_info.checksum_bypass_size;
     }
     else
     {
         retval = -ERANGE;
         return retval;
     }
+
+    //set default post gpio
+    _mtk_pnl_cust_set_default_post_gpio(cust_ic_info);
 
     if (cust_ic_info->with_nvm == 0)
     {
@@ -2088,7 +3939,6 @@ static int _mtk_pnl_cust_ic_sub_init(st_multi_cust_ic_info *multi_cust_ic, en_pn
 {
     st_cust_ic_info *cust_ic_info = NULL;
     unsigned char *r_data = NULL;
-    bool checkstatus = FALSE;
     int retval = -EINVAL;
 
     if ((multi_cust_ic == NULL) ||  (en_type < E_PNL_CUST_IC_NONE) || (en_type > E_PNL_CUST_IC_MAX))
@@ -2121,36 +3971,7 @@ static int _mtk_pnl_cust_ic_sub_init(st_multi_cust_ic_info *multi_cust_ic, en_pn
             goto sub_cust_ic_init_finish;
         }
 
-        checkstatus = _mtk_pnl_cust_ic_checksum(cust_ic_info, r_data, sub_bin_buf, sub_size);
-        UBOOT_TRACE("[%d] checksum : %s\n", cust_ic_info->bin_format_type, checkstatus ? "pass": "fail");
-        if (checkstatus ==  FALSE)
-        {
-           UBOOT_TRACE("checksum fail! write agin!\n");
-           if (cust_ic_info->bin_format_type == 0)
-            {
-               _mtk_pnl_cust_ic_write(sub_bin_buf, sub_size, cust_ic_info);
-           }
-            else if (cust_ic_info->bin_format_type == 1)
-            {
-               _mtk_pnl_cust_ic_write_by_mask(sub_bin_buf, sub_size, cust_ic_info);
-           }
-            else
-            {
-                retval = -ERANGE;
-                UBOOT_TRACE("not support this format:%d \n", cust_ic_info->bin_format_type);
-           }
-        }
-
-        retval = _mtk_pnl_cust_ic_sub_init_auto_update_from_flash(cust_ic_info, sub_bin_buf, sub_size);
-        if (retval == -ENOMEM)
-        {
-            goto sub_cust_ic_init_finish;
-        }
-
-        if ((cust_ic_info->with_nvm == 1) && (checkstatus ==  FALSE))
-        {
-            retval = _mtk_pnl_cust_ic_burn(cust_ic_info);
-        }
+        retval = _mtk_pnl_cust_ic_sub_init_auto_update_from_flash(cust_ic_info, sub_bin_buf, sub_size, r_data);
 
         UBOOT_TRACE("end of sub cust ic [%d] initialization. \n", cust_ic_info->ic_type);
         goto sub_cust_ic_init_finish;
@@ -2328,6 +4149,11 @@ static int _mtk_pnl_cust_auto_update_driver_settings(void)
             ret = read_spi_flash(pu8ReadBuff, USIT_GAMMA_ADDR, USIT_GAMMA_TOTAL_SIZE);
         }
         break;
+        case EN_AUTO_P2P_CMD_TYPE_CSOT_GAMMA_1:
+        {
+            ret = read_spi_flash(pu8ReadBuff, CSPI_GAMMA_1_ADDR, CSPI_GAMMA_1_TOTAL_SIZE);
+        }
+        break;
         default:
         {
             UBOOT_DEBUG("Not support Auto P2P CMD Update [%d]\n", eType);
@@ -2343,6 +4169,7 @@ static int _mtk_pnl_cust_auto_update_driver_settings(void)
     switch (eType)
     {
         case EN_AUTO_P2P_CMD_TYPE_CSOT_GAMMA:
+        case EN_AUTO_P2P_CMD_TYPE_CSOT_GAMMA_1:        
         {
             u16SampleCrc = (pu8ReadBuff[CSPI_GAMMA_TOTAL_SIZE - 2] << 8) |
                 pu8ReadBuff[CSPI_GAMMA_TOTAL_SIZE - 1];
@@ -2353,13 +4180,13 @@ static int _mtk_pnl_cust_auto_update_driver_settings(void)
                 u16CalCrc = CSOT_Cal_CRC16(pu8ReadBuff, CSPI_GAMMA_TOTAL_SIZE - 2);
                 if (u16CalCrc != u16SampleCrc)
                 {
-                    UBOOT_TRACE("CRC16 fail!!! u16CalCrc=0x%x, u16SampleCrc=0x%x\n", u16CalCrc, u16SampleCrc);
+                    UBOOT_TRACE("[type=%d] CRC16 fail!!! u16CalCrc=0x%x, u16SampleCrc=0x%x\n", eType, u16CalCrc, u16SampleCrc);
                     ret = -EINVAL;
                     return ret;
                 }
                 else
                 {
-                    UBOOT_DEBUG("CRC16 succeeded, u16SampleCrc=0x%x \n", u16SampleCrc);
+                    UBOOT_DEBUG("[type=%d] CRC16 succeeded, u16SampleCrc=0x%x \n", eType, u16SampleCrc);
                 }
             }
         }
@@ -2418,6 +4245,7 @@ static int _mtk_pnl_cust_auto_update_driver_settings(void)
     {
         case EN_AUTO_P2P_CMD_TYPE_CSOT_GAMMA:
         case EN_AUTO_P2P_CMD_TYPE_H_K_C_GAMMA:
+        case EN_AUTO_P2P_CMD_TYPE_CSOT_GAMMA_1:        
         {
             //re-mapping data, reg 21-22 keep 0
             for (u8Index = 0; u8Index < CSPI_GAMMA_DATA_SIZE / 2; u8Index++)
@@ -2450,6 +4278,7 @@ static int _mtk_pnl_cust_auto_update_driver_settings(void)
     {
         case EN_AUTO_P2P_CMD_TYPE_CSOT_GAMMA:
         case EN_AUTO_P2P_CMD_TYPE_H_K_C_GAMMA:
+        case EN_AUTO_P2P_CMD_TYPE_CSOT_GAMMA_1:        
         {
             UBOOT_TRACE("CSPI/ISP Gamma dump:\n");
             UBOOT_DUMP(pu8SetBuff, CSPI_GAMMA_TOTAL_SIZE);
@@ -2479,6 +4308,7 @@ static int _mtk_pnl_cust_auto_update_driver_settings(void)
         }
         break;
     }
+
     UBOOT_TRACE("OK\n");
     return ret;
 }
@@ -2609,14 +4439,14 @@ VCC --> onTiming1 delay --> Data --> onTiming2 delay --> Backlight
 
 int mtk_pnl_cust_settings_befor_vcc(st_multi_cust_ic_info *multi_cust_ic)
 {
-	mtk_panel_test_on_init();
-	UBOOT_TRACE("cust settings befor vcc!\n");
-	return FALSE;
+    mtk_panel_test_on_init();
+    UBOOT_TRACE("cust settings befor vcc!\n");
+    return FALSE;
 }
 
 int mtk_pnl_cust_settings_vcc_ontiming1(st_multi_cust_ic_info *multi_cust_ic)
 {
-	UBOOT_TRACE("cust settings vcc --> ontiming1!\n");
+    UBOOT_TRACE("cust settings vcc --> ontiming1!\n");
 
     // 1.get bin file
     if(multi_cust_ic == NULL){
@@ -2666,7 +4496,7 @@ int mtk_pnl_cust_settings_vcc_ontiming1(st_multi_cust_ic_info *multi_cust_ic)
 
 int mtk_pnl_cust_settings_ontiming1_data(st_multi_cust_ic_info *multi_cust_ic)
 {
-	UBOOT_TRACE("cust settings ontiming1 --> data!\n");
+    UBOOT_TRACE("cust settings ontiming1 --> data!\n");
     // do auto panel gamma
     _mtk_pnl_cust_auto_panel_gamma();
     // do auto update driver settings, such as CSPI-Gamma, CEDS SOE
@@ -2676,20 +4506,20 @@ int mtk_pnl_cust_settings_ontiming1_data(st_multi_cust_ic_info *multi_cust_ic)
 
 int mtk_pnl_cust_settings_data_ontiming2(st_multi_cust_ic_info *multi_cust_ic)
 {
-	UBOOT_TRACE("cust settings data --> ontiming2!\n");
-	return FALSE;
+    UBOOT_TRACE("cust settings data --> ontiming2!\n");
+    return FALSE;
 }
 
 int mtk_pnl_cust_settings_ontiming2_backlight(st_multi_cust_ic_info *multi_cust_ic)
 {
-	UBOOT_TRACE("cust settings ontiming2 --> backlight!\n");
-	return FALSE;
+    UBOOT_TRACE("cust settings ontiming2 --> backlight!\n");
+    return FALSE;
 }
 
 int mtk_pnl_cust_settings_after_backlight(st_multi_cust_ic_info *multi_cust_ic)
 {
-	UBOOT_TRACE("cust settings after backlight!\n");
-	return FALSE;
+    UBOOT_TRACE("cust settings after backlight!\n");
+    return FALSE;
 }
 
 int mtk_pnl_cust_set_panel_mode(st_cust_tcon_info *tcon_info)

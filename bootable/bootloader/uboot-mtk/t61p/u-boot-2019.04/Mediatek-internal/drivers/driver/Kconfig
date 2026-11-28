@@ -4,11 +4,6 @@
 
 menu "Mediatek Driver Support"
 
-config UTOPIA_DONOT_USE_PRANA
-    bool "Disable PRANA module using"
-    help
-      Disable PRANA module using and complie as empty function.
-
 config API_GFX
     bool "Enable GFX option"
     default y
@@ -122,36 +117,6 @@ config GOP_DEBUG_LEVEL
     default y
     help
       Select if you want to enable GOP debug level. If unsure, say 'N'.
-
-config API_NJPEG_EX
-    bool "Enable API NJPEG EX option"
-    default y
-    help
-      Enable compilation option for API NJPEG_EX.
-
-config API_PNL
-    bool "Enable API PNL option"
-    default y
-    help
-      Enable compilation option for API PNL.
-
-config API_XC
-    bool "Enable API XC option"
-    default y
-    help
-      Enable compilation option for API XC.
-
-config UTOPIA_FRAMEWORK
-    bool "Support for utopia framework"
-    default n
-    help
-      Enable compilation option for UTOPIA FRAMEWORK.
-
-config DRV_CPU
-    bool "Enable DRV_CPU option"
-    default n
-    help
-      Enable compilation option for driver CPU.
 
 config MBOOT
     bool "Enable MBOOT option"

@@ -884,8 +884,8 @@ bool mtk_tcon_init(struct udevice *dev)
 
     }
 
-    bRet &= mtk_tcon_od_setting(dev);
     bRet &= mtk_tcon_vac_setting(dev);
+    bRet &= mtk_tcon_od_setting(dev);
     bRet &= mtk_tcon_panelgamma_setting(dev);
 
 	_tcon_show_panelinfo(dev);

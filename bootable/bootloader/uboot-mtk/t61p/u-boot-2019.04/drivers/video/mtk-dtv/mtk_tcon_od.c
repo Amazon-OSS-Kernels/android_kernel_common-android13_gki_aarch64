@@ -128,8 +128,10 @@
 #define OVERDRIVE_ACTIVE_THRESHOLD_DEFAULT      (0x04)
 #define OVERDRIVE_STRENGTH_SLOP_DEFAULT        (0x2E)
 
+#define DEC_2 (2)
 #define DEC_3 (3)
 #define DEC_4 (4)
+#define DEC_7 (7)
 #define DEC_10 (10)
 #define DEC_64 (64)
 
@@ -229,35 +231,46 @@ void _overdriver_vac_hscaling_setting(struct udevice *dev)
     uint16_t u16TconPath = 0;
     uint16_t u16VACPath = 0;
     bool bIsVacBeforeOD = FALSE;
+    bool bIsVacEnable = FALSE;
     u16VACPath = R2BYTEMSK(REG_003C_PAFRC_BKA324_V004, Fld(2,8,AC_MSKB1));//bit[9:8]
     struct mtk_panel_priv *priv = dev_get_priv(dev);
 
-    if (u16VACPath == 0x1) // VAC move to WM output
+    bIsVacEnable = R2BYTEMSK(REG_003C_PAFRC_BKA324_V004, REG_003C_PAFRC_BKA324_V004_REG_VAC_CURVE_FIT_EN_003C);
+    //Only VER4 and VER6 support vac hscaling
+    if ((priv->pnl_lib_version == VERSION4) || (priv->pnl_lib_version == VERSION6))
     {
-        bIsVacBeforeOD = TRUE;
-    }
-    else if (u16VACPath == 0x2) //VAC mode to HSE output
-    {
-        bIsVacBeforeOD = FALSE;
-    }
-    else //VAC in the middle of TCON
-    {
-        u16TconPath = R2BYTEMSK(REG_0180_SCTCON_BKA4F7_V004,
-                                    REG_0180_SCTCON_BKA4F7_V004_REG_DMC_OD_PGA_PATH_SEL_0180);
-        if ((u16TconPath == TCON_PATH_DEMURA_PGA_OD) ||
-            (u16TconPath == TCON_PATH_PGA_DEMURA_OD) ||
-            (u16TconPath == TCON_PATH_PGA_OD_DEMURA))
+        if (bIsVacEnable)
         {
-            bIsVacBeforeOD = TRUE;
+            if (u16VACPath == 0x1) // VAC move to WM output
+            {
+                bIsVacBeforeOD = TRUE;
+            }
+            else if (u16VACPath == DEC_2) //VAC mode to HSE output
+            {
+                bIsVacBeforeOD = FALSE;
+            }
+            else //VAC in the middle of TCON
+            {
+                u16TconPath = R2BYTEMSK(REG_0180_SCTCON_BKA4F7_V004,
+                    REG_0180_SCTCON_BKA4F7_V004_REG_DMC_OD_PGA_PATH_SEL_0180);
+                if ((u16TconPath == TCON_PATH_DEMURA_PGA_OD) ||
+                    (u16TconPath == TCON_PATH_PGA_DEMURA_OD) ||
+                    (u16TconPath == TCON_PATH_PGA_OD_DEMURA))
+                {
+                    bIsVacBeforeOD = TRUE;
+                }
+                else
+                {
+                    bIsVacBeforeOD = FALSE;
+                }
+            }
         }
         else
         {
             bIsVacBeforeOD = FALSE;
         }
     }
-
-    //Miffy do not support vac hscaling
-    if (priv->pnl_lib_version == VERSION5)
+    else
     {
         bIsVacBeforeOD = FALSE;
     }
@@ -587,6 +600,34 @@ bool mtk_tcon_OverDriverGetVscaling(u8 u8OdModeType)
 	return bVscaling;
 }
 
+#define HSIZE_4K 3840
+#define HSIZE_2K 1920
+#define VSIZE_2K 2160
+#define VSIZE_1K 1080
+
+void _get_od_page_length(u16 u16hsize,
+	u16 u16vsize, u16 *od_page_length)
+{
+	if (u16hsize < HSIZE_2K && u16vsize < VSIZE_1K) {
+		// < 2K1K
+		*od_page_length = 0x1;
+	} else if (u16hsize == HSIZE_2K && u16vsize == VSIZE_1K) {
+		// 2k1k
+		*od_page_length = DEC_3;
+	} else if (u16hsize <= HSIZE_4K && u16vsize <= VSIZE_1K) {
+		// 4k1k
+		*od_page_length = DEC_7;
+	} else if (u16hsize <= HSIZE_4K && u16vsize <= VSIZE_2K) {
+		// 4k2k
+		*od_page_length = 0xf;
+	} else {
+		// > 4k2k
+		*od_page_length = 0xf;
+	}
+	TCON_DEBUG("%s = %d, Hde= %d, Vde = %d\n",
+		__func__, *od_page_length, u16hsize, u16vsize);
+}
+
 void _overdriver_init(
                 struct udevice *dev, u64 u64OD_MSB_Addr, u64 u64OD_LSB_Addr)
 {
@@ -607,6 +648,7 @@ void _overdriver_init(
 	bool bHscaling2X = 0;
 	bool bHscaling4X = 0;
 	u8 u8OdModeType = 0;
+	u16 od_page_length = 1;
 
     struct mtk_panel_priv *priv = dev_get_priv(dev);
     if (priv == NULL) {
@@ -647,6 +689,7 @@ void _overdriver_init(
 #endif
     u16hsize = ALIGN_8(priv->de_width);//panel H, need align 8
     u16vsize = priv->de_height;//panel V
+	_get_od_page_length(u16hsize, u16vsize, &od_page_length);
 #if (OVERDRIVE_ENABLE_RGBW == TRUE)//not support w channel
     if (_overdriver_is_enable_rgbw())
     {
@@ -714,9 +757,10 @@ void _overdriver_init(
 	phypg_addr_limit = ((u64)(u16hsize * u16vsize) * (u64)u8PixBitNum *
 		(u64)OVERDRIVE_EXTRA_MEM_SIZE_FACTOR) /
 		(u64)(DEC_10 * OVERDRIVE_MIU_BUS *
-		OVERDRIVE_PG_ENTRY_PRE_REQ*OVERDRIVE_PG_LENGTH);//254,128,64
+		OVERDRIVE_PG_ENTRY_PRE_REQ * (od_page_length + 1) * DEC_4);//254,128,64
 
-    phydram_addr_offset = (phypg_addr_limit+1)*OVERDRIVE_PG_ENTRY_PRE_REQ*OVERDRIVE_PG_LENGTH;
+	phydram_addr_offset = (phypg_addr_limit + 1) * OVERDRIVE_PG_ENTRY_PRE_REQ *
+		(od_page_length + 1) * DEC_4;
 
     TCON_DEBUG("pg_addr_limit=%td dram_addr_offset=%td \n",
                     (ptrdiff_t)phypg_addr_limit, (ptrdiff_t)phydram_addr_offset);
@@ -743,6 +787,10 @@ void _overdriver_init(
     W2BYTEMSK(REG_009C_OD_1ST_BKA336_V004,
                 phypg_addr_limit,
                 REG_009C_OD_1ST_BKA336_V004_REG_PG_ADR_LIMIT_009C); //OD PG Address Limit
+
+	W2BYTEMSK(REG_00A4_OD_1ST_BKA336_V004,
+		od_page_length,
+		REG_00A4_OD_1ST_BKA336_V004_REG_PG_LENGTH_00A4); //OD PG length
 
     // read/write address = mit setting
 	wadr_max_limit = div_u64((u64)u8PixBitNum * (u64)(u16hsize * u16vsize) +

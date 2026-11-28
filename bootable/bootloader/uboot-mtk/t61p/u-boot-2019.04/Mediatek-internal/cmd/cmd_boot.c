@@ -44,6 +44,17 @@ U_BOOT_CMD(
     "command: keypadlongdetect\n"
 );
 
+int do_reset_key_long_press_detect(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[])
+{
+    long_press_reset_key_detect();
+    return 0;
+}
+
+U_BOOT_CMD(
+    resetkeylongdetect,    1,    1,     do_reset_key_long_press_detect,
+    "reset key long press detect command",
+    "command: resetkeylongdetect\n"
+);
 
 int do_upgrade_mode_check(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[])
 {
@@ -133,6 +144,7 @@ U_BOOT_CMD(
 extern unsigned long long get_dram_size(void);
 int do_setup_kernelcore_size(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[])
 {
+#ifdef CONFIG_ANDROID_CN_PLATFORM
 #define MAX_KERNELCORE_LEN                 (20)
 #define MAX_KERNELCORE_BUF_LEN             (30)
 #define IN_KERNEL_RESERVED         (0x08000000)
@@ -187,6 +199,9 @@ int do_setup_kernelcore_size(cmd_tbl_t *cmdtp, int flag, int argc, char * const 
 	}
 
 	return -1;
+#else
+    return 0;
+#endif
 }
 
 U_BOOT_CMD(

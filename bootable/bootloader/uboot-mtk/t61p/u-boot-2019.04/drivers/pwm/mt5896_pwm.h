@@ -1,6 +1,6 @@
-/* SPDX-License-Identifier: GPL-2.0+ */
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
 /*
- * MediaTek Inc. (C) 2020. All rights reserved.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #ifndef _MT5896_PWM_H_

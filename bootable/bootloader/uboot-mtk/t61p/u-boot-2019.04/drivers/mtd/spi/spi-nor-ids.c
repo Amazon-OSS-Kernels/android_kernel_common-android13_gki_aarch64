@@ -102,6 +102,11 @@ const struct flash_info spi_nor_ids[] = {
 			SPI_NOR_HAS_LOCK | SPI_NOR_HAS_TB)
 	},
 	{
+		INFO("gd25q40c", 0xc84013, 0, 64 * 1024, 8,
+			SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ |
+			SPI_NOR_HAS_LOCK | SPI_NOR_HAS_TB)
+	},
+	{
 		INFO("gd25q64", 0xc84017, 0, 64 * 1024, 128,
 			SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ |
 			SPI_NOR_HAS_LOCK | SPI_NOR_HAS_TB)
@@ -140,6 +145,7 @@ const struct flash_info spi_nor_ids[] = {
 	{ INFO("mx25u2033e",  0xc22532, 0, 64 * 1024,   4, SECT_4K) },
 	{ INFO("mx25u1635e",  0xc22535, 0, 64 * 1024,  32, SECT_4K) },
 	{ INFO("mx25u6435f",  0xc22537, 0, 64 * 1024, 128, SECT_4K) },
+	{ INFO("mx25v4035f", 0xc22313, 0, 64 * 1024, 8, SECT_4K | SPI_NOR_DUAL_READ) },
 	{ INFO("mx25l12805d", 0xc22018, 0, 64 * 1024, 256, 0) },
 	{ INFO("mx25l12855e", 0xc22618, 0, 64 * 1024, 256, 0) },
 	{ INFO("mx25l25635e", 0xc22019, 0, 64 * 1024, 512, SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ) },
@@ -234,6 +240,7 @@ const struct flash_info spi_nor_ids[] = {
 	{ INFO("w25p32", 0xef2016, 0x0,	64 * 1024,    64, 0) },
 	{ INFO("w25x05", 0xef3010, 0, 64 * 1024,  1,  SECT_4K) },
 	{ INFO("w25x40", 0xef3013, 0, 64 * 1024,  8,  SECT_4K) },
+	{ INFO("w25x40cl", 0xef3013, 0, 64 * 1024,  8,  SECT_4K) },
 	{ INFO("w25x16", 0xef3015, 0, 64 * 1024,  32, SECT_4K) },
 	{
 		INFO("w25q16dw", 0xef6015, 0, 64 * 1024,  32,
@@ -301,5 +308,20 @@ const struct flash_info spi_nor_ids[] = {
 #endif
 	/* Puya */
 	{ INFO("P25Q80H", 0x856014, 0, 64 * 1024, 128, SECT_4K | SPI_NOR_DUAL_READ) },
+	{ INFO("P25Q21H", 0x854012, 0, 64 * 1024, 4, SECT_4K | SPI_NOR_DUAL_READ) },
+#ifdef CONFIG_SPI_FLASH_BOYA		/* BOYA */
+    { INFO("BY25D80", 0x684014, 0, 64 * 1024, 16, SECT_4K | SPI_NOR_DUAL_READ) },
+#endif
+#ifdef CONFIG_SPI_FLASH_FUDAN		/* FUDAN */
+    { INFO("FM25Q08B", 0xa14014, 0, 64 * 1024, 16, SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ) },
+#endif
+	/*GT25Q80A*/
+	{ INFO("GT25Q80A",0xC46014, 0, 64 * 1024, 16,  SECT_4K) },
+	{ INFO("FM25Q16B", 0xa14015, 0, 64 * 1024, 32, SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ) },
+	{ INFO("BY25Q80AW", 0x681014, 0, 64 * 1024, 16, SECT_4K) },
+	/* PY25Q40HB */
+	{ INFO("PY25Q40HB", 0x852013, 0, 64 * 1024, 8, SECT_4K) },
+	/* GT25Q40M */
+	{ INFO("GT25Q40M", 0xC44013, 0, 64 * 1024, 8, SECT_4K) },
 	{ },
 };

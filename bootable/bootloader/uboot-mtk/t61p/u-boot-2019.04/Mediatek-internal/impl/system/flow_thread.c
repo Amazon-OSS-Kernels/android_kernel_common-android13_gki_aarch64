@@ -89,6 +89,7 @@ int do_before_console_input_task_create(void)
         UBOOT_DEBUG("panel_enable thread create fail...\n");
     }
 
+#if 0
 #if defined(CONFIG_MTK_PMU)
     pmu_priority--;
     boot_pmu_thread_id = thread_create_ex("boot_pmu", boot_pmu_thread_entry, NULL, 0, MUTLI_CORE_CPU_THREE, pmu_priority, 1);
@@ -97,6 +98,8 @@ int do_before_console_input_task_create(void)
         UBOOT_DEBUG("boot_pmu thread create fail...\n");
     }
 #endif
+#endif
+
 #if defined(CONFIG_MTK_LED_SETTING)
         pmu_priority--;
         led_setting_thread_id = thread_create_ex("led_setting", led_setting_thread_entry, NULL, 0, MUTLI_CORE_CPU_THREE, pmu_priority, 1);

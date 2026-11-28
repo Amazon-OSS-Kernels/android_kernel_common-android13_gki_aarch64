@@ -1,56 +1,8 @@
-/* SPDX-License-Identifier: GPL-2.0-only OR BSD-3-Clause */
-/******************************************************************************
- *
- * This file is provided under a dual license.  When you use or
- * distribute this software, you may choose to be licensed under
- * version 2 of the GNU General Public License ("GPLv2 License")
- * or BSD License.
- *
- * GPLv2 License
- *
- * Copyright(C) 2019 MediaTek Inc.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of version 2 of the GNU General Public License as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See http://www.gnu.org/licenses/gpl-2.0.html for more details.
- *
- * BSD LICENSE
- *
- * Copyright(C) 2019 MediaTek Inc.
- * All rights reserved.
- *
- * Redistribution and use in source and binary forms, with or without
- * modification, are permitted provided that the following conditions
- * are met:
- *
- *  * Redistributions of source code must retain the above copyright
- *    notice, this list of conditions and the following disclaimer.
- *  * Redistributions in binary form must reproduce the above copyright
- *    notice, this list of conditions and the following disclaimer in
- *    the documentation and/or other materials provided with the
- *    distribution.
- *  * Neither the name of the copyright holder nor the names of its
- *    contributors may be used to endorse or promote products derived
- *    from this software without specific prior written permission.
- *
- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
- * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
- * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
- * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
- * HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
- * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
- * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
- * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
- * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- *
- *****************************************************************************/
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
+/*
+ * Copyright (c) 2023 MediaTek Inc.
+ */
+
 #include <MsTypes.h>
 #include <stdio.h>
 #include <linux/string.h>
@@ -65,6 +17,8 @@
 #include <demuraDll.h>
 #include <debug_impl.h>
 
+#define _4 4
+#define _S7_MONO_RGB_DMC_H_LUT_NUM_MAX 132
 
 static registers _reg = {
         //Align to machli_reg_sc_0406.xls
@@ -194,6 +148,24 @@ static registers _reg = {
 //     {REG_01B8_DEMURA_BKA377, , REG_01B8_DEMURA_BKA377_REG_DMC_BIST_FAIL_1},                  //reg_dmc_bist_fail_1
 //     {REG_01BC_DEMURA_BKA377, , REG_01BC_DEMURA_BKA377_REG_DMC_BIST_FAIL_2},                  //reg_dmc_bist_fail_2
 };
+
+void demura_core_ver10_mono_extern(int lut_h_size, interface_info *pInfo)
+{
+    if ((*pInfo).reg_dmc_rgb_mode == 1) // 0 : mono mode 1 : rgb mode
+    {
+        _reg.reg_dmc_rgb_mode.val = 0;
+        UBOOT_ERROR("demura_get_version: %d, not support rgb mode, change to mono mode\n", demura_get_version());
+    }
+
+    if (_reg.reg_dmc_plane_num.val > _4)
+    {
+        if (((lut_h_size / _4) + ((lut_h_size % _4 == 0) ? 0 : 1)) > _S7_MONO_RGB_DMC_H_LUT_NUM_MAX)
+        {
+            _reg.reg_dmc_plane_num.val = _4;
+            UBOOT_ERROR("demura plane_num only support %d layer\n", _reg.reg_dmc_plane_num.val);
+        }
+    }
+}
 
 MS_BOOL demura_core_ver10(int base_address, int lut_h_size, int lut_v_size, interface_info *pInfo,
                         m_vector *pRegVector, m_vector *pLut_out_vector)
@@ -372,8 +344,10 @@ MS_BOOL demura_core_ver10(int base_address, int lut_h_size, int lut_v_size, inte
     _reg.reg_dmc_dither_pse_rst_num.val     = (*pInfo).reg_dmc_dither_pse_rst_num; // 0 : 1 frame reset , 1 : 2 frame reset , 2 : 4 frame reset , 3 : 8 frame reset
     _reg.reg_dmc_dither_en.val              = (*pInfo).reg_dmc_dither_en; // 2 bit , 0 : rounding , 1 : dither , 2~3 truncate
     //----------------------- interface input end -----------------------//
-
-
+    if (demura_get_version() == E_DEMURA_VERSION_S7_MONO) // only mono case
+    {
+        demura_core_ver10_mono_extern(lut_h_size, pInfo);
+    }
 
     //--------------------- register Layer coeff and ks22 start ---------------------//
 
@@ -605,16 +579,16 @@ MS_BOOL demura_core_ver10(int base_address, int lut_h_size, int lut_v_size, inte
                     layerall_blk_img[plane_idx][posi_blk(CurV,CurH)].g    = 0;
                     layerall_blk_img[plane_idx][posi_blk(CurV,CurH)].b    = 0;
                     //layerall_blk_img[plane_idx][posi_blk(CurV,CurH)].w    = 0;
-                    layerall_blk_img[plane_idx][posi_blk(CurV,CurH)].dbr  = 0.0;
-                    layerall_blk_img[plane_idx][posi_blk(CurV,CurH)].dbg  = 0.0;
-                    layerall_blk_img[plane_idx][posi_blk(CurV,CurH)].dbb  = 0.0;
+                    //layerall_blk_img[plane_idx][posi_blk(CurV,CurH)].dbr  = 0.0;
+                    //layerall_blk_img[plane_idx][posi_blk(CurV,CurH)].dbg  = 0.0;
+                    //layerall_blk_img[plane_idx][posi_blk(CurV,CurH)].dbb  = 0.0;
                     //layerall_blk_img[plane_idx][posi_blk(CurV,CurH)].dbw  = 0.0;
                 }
             }
         }
 
         //calculation LUT?Bmag?Moffset register
-        LUT_AND_SETTING_PROCESSOR(plane_idx, block_width, block_height, reg_dmc_plane_level, &_reg , (*pInfo).Lut_in[plane_idx], layerall_blk_img[plane_idx]);
+        LUT_AND_SETTING_PROCESSOR(plane_idx, block_width, block_height, reg_dmc_plane_level, &_reg , (*pInfo).Lut_in[plane_idx], layerall_blk_img[plane_idx], (*pInfo).reg_dmc_rgb_mode);
 
         // Reduce memory-usage  step-2
         dfree( (*pInfo).Lut_in[plane_idx] );

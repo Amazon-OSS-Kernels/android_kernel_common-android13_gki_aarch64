@@ -5,7 +5,8 @@
 
 #ifndef _PNL_IMPL_HEADER_
 #define _PNL_IMPL_HEADER_
-#include <apiPNL.h>
+//#include <apiPNL.h>
+#include <MsTypes.h>
 
 #ifndef UNUSED
 #define UNUSED(x) ((x)=(x))
@@ -150,6 +151,219 @@ typedef enum
     BOOT_PNL_VERSIONMAX,
 } en_boot_pnl_version;
 
+typedef enum
+{
+    LINK_TTL,                              ///< TTL  type
+    LINK_LVDS,                             ///< LVDS type
+    LINK_RSDS,                             ///< RSDS type
+    LINK_MINILVDS,                         ///< TCON
+    LINK_ANALOG_MINILVDS,                  ///< Analog TCON
+    LINK_DIGITAL_MINILVDS,                 ///< Digital TCON
+    LINK_MFC,                              ///< Ursa (TTL output to Ursa)
+    LINK_DAC_I,                            ///< DAC output
+    LINK_DAC_P,                            ///< DAC output
+    LINK_PDPLVDS,                          ///< For PDP(Vsync use Manually MODE)
+    LINK_EXT,                              /// EXT LPLL TYPE
+} APIPNL_LINK_TYPE;
+
+typedef enum
+{
+    E_APIPNL_GAMMA_8BIT_MAPPING = 0,      ///< mapping 1024 to 256 gamma entries
+    E_APIPNL_GAMMA_10BIT_MAPPING,         ///< mapping 1024 to 1024 gamma entries
+    E_APIPNL_GAMMA_ALL_MAPPING            ///< the library can map to any entries
+} APIPNL_GAMMA_MAPPEING_MODE;
+
+/// Define TI bit mode
+typedef enum
+{
+    TI_10BIT_MODE = 0,
+    TI_8BIT_MODE = 2,
+    TI_6BIT_MODE = 3,
+} APIPNL_TIBITMODE;
+
+/// Define which panel output timing change mode is used to change VFreq for same panel
+typedef enum
+{
+    E_PNL_CHG_DCLK   = 0,      ///<change output DClk to change Vfreq.
+    E_PNL_CHG_HTOTAL = 1,      ///<change H total to change Vfreq.
+    E_PNL_CHG_VTOTAL = 2,      ///<change V total to change Vfreq.
+} APIPNL_OUT_TIMING_MODE;
+
+/// Define panel output format bit mode
+typedef enum
+{
+    OUTPUT_10BIT_MODE = 0,//default is 10bit, becasue 8bit panel can use 10bit config and 8bit config.
+    OUTPUT_6BIT_MODE = 1, //but 10bit panel(like PDP panel) can only use 10bit config.
+    OUTPUT_8BIT_MODE = 2, //and some PDA panel is 6bit.
+} APIPNL_OUTPUTFORMAT_BITMODE;
+
+/// Define aspect ratio
+typedef enum
+{
+    E_PNL_ASPECT_RATIO_4_3    = 0,         ///< set aspect ratio to 4 : 3
+    E_PNL_ASPECT_RATIO_WIDE,               ///< set aspect ratio to 16 : 9
+    E_PNL_ASPECT_RATIO_OTHER,              ///< resvered for other aspect ratio other than 4:3/ 16:9
+} E_PNL_ASPECT_RATIO;
+
+typedef enum _PWM_ChNum
+{
+    E_PWM_CH0,
+    E_PWM_CH1,
+    E_PWM_CH2,
+    E_PWM_CH3,
+    E_PWM_CH4,
+    E_PWM_CH5,
+    E_PWM_CH6,
+    E_PWM_CH7,
+    E_PWM_CH8,
+    E_PWM_CH9
+} PWM_ChNum;
+
+typedef enum _PWM_Result
+{
+    E_PWM_OK,
+    E_PWM_FAIL
+} PWM_Result;
+
+/// A panel struct type used to specify the panel attributes, and settings from Board layout
+typedef struct __attribute__((packed))
+{
+    const char *m_pPanelName;                ///<  PanelName
+#if !(defined(UFO_PUBLIC_HEADER_212) || defined(UFO_PUBLIC_HEADER_300))
+#if !defined (__aarch64__)
+    MS_U32 u32AlignmentDummy0;
+#endif
+#endif
+    //
+    //  Panel output
+    //
+    MS_U8 m_bPanelDither :1;                 ///<  PANEL_DITHER, keep the setting
+    APIPNL_LINK_TYPE m_ePanelLinkType   :4;  ///<  PANEL_LINK
+
+    ///////////////////////////////////////////////
+    // Board related setting
+    ///////////////////////////////////////////////
+    MS_U8 m_bPanelDualPort  :1;              ///<  VOP_21[8], MOD_4A[1],    PANEL_DUAL_PORT, refer to m_bPanelDoubleClk
+    MS_U8 m_bPanelSwapPort  :1;              ///<  MOD_4A[0],               PANEL_SWAP_PORT, refer to "LVDS output app note" A/B channel swap
+    MS_U8 m_bPanelSwapOdd_ML    :1;          ///<  PANEL_SWAP_ODD_ML
+    MS_U8 m_bPanelSwapEven_ML   :1;          ///<  PANEL_SWAP_EVEN_ML
+    MS_U8 m_bPanelSwapOdd_RB    :1;          ///<  PANEL_SWAP_ODD_RB
+    MS_U8 m_bPanelSwapEven_RB   :1;          ///<  PANEL_SWAP_EVEN_RB
+
+    MS_U8 m_bPanelSwapLVDS_POL  :1;          ///<  MOD_40[5], PANEL_SWAP_LVDS_POL, for differential P/N swap
+    MS_U8 m_bPanelSwapLVDS_CH   :1;          ///<  MOD_40[6], PANEL_SWAP_LVDS_CH, for pair swap
+    MS_U8 m_bPanelPDP10BIT      :1;          ///<  MOD_40[3], PANEL_PDP_10BIT ,for pair swap
+    MS_U8 m_bPanelLVDS_TI_MODE  :1;          ///<  MOD_40[2], PANEL_LVDS_TI_MODE, refer to "LVDS output app note"
+
+    ///////////////////////////////////////////////
+    // For TTL Only
+    ///////////////////////////////////////////////
+    MS_U8 m_ucPanelDCLKDelay;                ///<  PANEL_DCLK_DELAY
+    MS_U8 m_bPanelInvDCLK   :1;              ///<  MOD_4A[4],                   PANEL_INV_DCLK
+    MS_U8 m_bPanelInvDE     :1;              ///<  MOD_4A[2],                   PANEL_INV_DE
+    MS_U8 m_bPanelInvHSync  :1;              ///<  MOD_4A[12],                  PANEL_INV_HSYNC
+    MS_U8 m_bPanelInvVSync  :1;              ///<  MOD_4A[3],                   PANEL_INV_VSYNC
+
+    ///////////////////////////////////////////////
+    // Output driving current setting
+    ///////////////////////////////////////////////
+    // driving current setting (0x00=4mA, 0x01=6mA, 0x02=8mA, 0x03=12mA)
+    MS_U8 m_ucPanelDCKLCurrent;              ///<  define PANEL_DCLK_CURRENT
+    MS_U8 m_ucPanelDECurrent;                ///<  define PANEL_DE_CURRENT
+    MS_U8 m_ucPanelODDDataCurrent;           ///<  define PANEL_ODD_DATA_CURRENT
+    MS_U8 m_ucPanelEvenDataCurrent;          ///<  define PANEL_EVEN_DATA_CURRENT
+
+    ///////////////////////////////////////////////
+    // panel on/off timing
+    ///////////////////////////////////////////////
+    MS_U16 m_wPanelOnTiming1;                ///<  time between panel & data while turn on power
+    MS_U16 m_wPanelOnTiming2;                ///<  time between data & back light while turn on power
+    MS_U16 m_wPanelOffTiming1;               ///<  time between back light & data while turn off power
+    MS_U16 m_wPanelOffTiming2;               ///<  time between data & panel while turn off power
+
+    ///////////////////////////////////////////////
+    // panel timing spec.
+    ///////////////////////////////////////////////
+    // sync related
+    MS_U8 m_ucPanelHSyncWidth;               ///<  VOP_01[7:0], PANEL_HSYNC_WIDTH
+    MS_U8 m_ucPanelHSyncBackPorch;           ///<  PANEL_HSYNC_BACK_PORCH, no register setting, provide value for query only
+
+                                             ///<  not support Manuel VSync Start/End now
+                                             ///<  VOP_02[10:0] VSync start = Vtt - VBackPorch - VSyncWidth
+                                             ///<  VOP_03[10:0] VSync end = Vtt - VBackPorch
+    MS_U8 m_ucPanelVSyncWidth;               ///<  define PANEL_VSYNC_WIDTH
+    MS_U8 m_ucPanelVBackPorch;               ///<  define PANEL_VSYNC_BACK_PORCH
+
+    // DE related
+    MS_U16 m_wPanelHStart;                   ///<  VOP_04[11:0], PANEL_HSTART, DE H Start (PANEL_HSYNC_WIDTH + PANEL_HSYNC_BACK_PORCH)
+    MS_U16 m_wPanelVStart;                   ///<  VOP_06[11:0], PANEL_VSTART, DE V Start
+    MS_U16 m_wPanelWidth;                    ///< PANEL_WIDTH, DE width (VOP_05[11:0] = HEnd = HStart + Width - 1)
+    MS_U16 m_wPanelHeight;                   ///< PANEL_HEIGHT, DE height (VOP_07[11:0], = Vend = VStart + Height - 1)
+
+    // DClk related
+    MS_U16 m_wPanelMaxHTotal;                ///<  PANEL_MAX_HTOTAL. Reserved for future using.
+    MS_U16 m_wPanelHTotal;                   ///<  VOP_0C[11:0], PANEL_HTOTAL
+    MS_U16 m_wPanelMinHTotal;                ///<  PANEL_MIN_HTOTAL. Reserved for future using.
+
+    MS_U16 m_wPanelMaxVTotal;                ///<  PANEL_MAX_VTOTAL. Reserved for future using.
+    MS_U16 m_wPanelVTotal;                   ///<  VOP_0D[11:0], PANEL_VTOTAL
+    MS_U16 m_wPanelMinVTotal;                ///<  PANEL_MIN_VTOTAL. Reserved for future using.
+
+    MS_U64 m_dwPanelDCLK;                     ///<  LPLL_0F[23:0], PANEL_DCLK          ,{0x3100_10[7:0], 0x3100_0F[15:0]}
+                                             ///<  spread spectrum
+    MS_U16 m_wSpreadSpectrumStep;            ///<  move to board define, no use now.
+    MS_U16 m_wSpreadSpectrumSpan;            ///<  move to board define, no use now.
+
+    MS_U8 m_ucDimmingCtl;                    ///<  Initial Dimming Value
+    MS_U8 m_ucMaxPWMVal;                     ///<  Max Dimming Value
+    MS_U8 m_ucMinPWMVal;                     ///<  Min Dimming Value
+
+    MS_U8 m_bPanelDeinterMode   :1;          ///<  define PANEL_DEINTER_MODE,  no use now
+    E_PNL_ASPECT_RATIO m_ucPanelAspectRatio; ///<  Panel Aspect Ratio, provide information to upper layer application for aspect ratio setting.
+  /*
+    *
+    * Board related params
+    *
+    *  If a board ( like BD_MST064C_D01A_S ) swap LVDS TX polarity
+    *    : This polarity swap value =
+    *      (LVDS_PN_SWAP_H<<8) | LVDS_PN_SWAP_L from board define,
+    *  Otherwise
+    *    : The value shall set to 0.
+    */
+    MS_U16 m_u16LVDSTxSwapValue;
+    APIPNL_TIBITMODE m_ucTiBitMode;                         ///< MOD_4B[1:0], refer to "LVDS output app note"
+    APIPNL_OUTPUTFORMAT_BITMODE m_ucOutputFormatBitMode;
+
+    MS_U8 m_bPanelSwapOdd_RG    :1;          ///<  define PANEL_SWAP_ODD_RG
+    MS_U8 m_bPanelSwapEven_RG   :1;          ///<  define PANEL_SWAP_EVEN_RG
+    MS_U8 m_bPanelSwapOdd_GB    :1;          ///<  define PANEL_SWAP_ODD_GB
+    MS_U8 m_bPanelSwapEven_GB   :1;          ///<  define PANEL_SWAP_EVEN_GB
+
+    /**
+    *  Others
+    */
+    MS_U8 m_bPanelDoubleClk     :1;             ///<  LPLL_03[7], define Double Clock ,LVDS dual mode
+    MS_U32 m_dwPanelMaxSET;                     ///<  define PANEL_MAX_SET
+    MS_U32 m_dwPanelMinSET;                     ///<  define PANEL_MIN_SET
+    APIPNL_OUT_TIMING_MODE m_ucOutTimingMode;   ///<Define which panel output timing change mode is used to change VFreq for same panel
+    MS_U8 m_bPanelNoiseDith     :1;             ///<  PAFRC mixed with noise dither disable
+
+    //Vsync related
+    MS_U16 m_u16VsyncStart;                   ///<  Vsync Start
+
+    //HDMI2.1 VRR
+    MS_BOOL bVRR_en;                         // variable refresh rate
+    MS_U16 u16VRRMaxRate;                    // vrr max frame rate
+    MS_U16 u16VRRMinRate;                    // vrr min frame rate
+    MS_BOOL bCinemaVRR_en;
+    MS_U16 u16M_delta;                       // change vtt every time by m_delta
+    MS_U32 u32panel_type;
+    MS_BOOL using_tcon_en;                         // variable refresh rate
+    //vcc and backlight
+    MS_U32 m_bVccBlCusCtrl;                  // bit control of VCC and backlight
+    MS_U32 vcc_to_custic_delay;              // delay between vcc and pmic initial
+} PanelType;
+
 /// VB1ChannelOrder
 typedef struct
 {
@@ -245,14 +459,23 @@ typedef struct {
     uint16_t gpio_post_num;
     uint16_t gpio_post_ops;
     uint16_t gpio_post_dly;
+    uint16_t end_dly;
     uint16_t auto_update_from_flash;
     uint16_t read_mode;
+    uint16_t write_mode;
     uint16_t i2c_burn_cmd;
     uint16_t i2c_burn_offset;
     uint16_t i2c_ctrl_reg;
     uint16_t i2c_ctrl_reg_offset;
     uint16_t data_start;
     uint16_t data_end;
+    uint16_t nvm_chk_en;
+    uint16_t nvm_chk_offset;
+    uint16_t nvm_chk_val;
+    uint16_t nvm_chk_i2c_post_dly;
+    uint16_t nvm_chk_rst_dly;
+    uint16_t *checksum_bypass_offset;
+    uint16_t checksum_bypass_size;
 }st_cust_ic_info;
 
 typedef struct {
@@ -308,15 +531,34 @@ typedef struct {
     uint16_t ucVRR_HFR_ON_I2C_SEC_dev_addr;
     uint16_t ucVRR_HFR_ON_I2C_SEC_offst;
 }st_cust_tcon_info;
+
+typedef struct
+{
+    unsigned int    OLED_Support;
+    unsigned char   slave_addr;
+    unsigned int    channel_id;
+    unsigned char   i2c_mode;
+    unsigned char   lumin_gain_addr;
+}st_oled_i2c_info;
 #endif
 
-typedef struct {
+typedef struct
+{
+    bool dmc_dlg_enable;
+    bool bl_dmc_enable;
+    uint16_t bl_dmc_vendorid;
+    char *bl_dmc_partiton;
+    char *bl_dmc_vendor_bin;
+    uint16_t bl_dmc_bound;
+}st_cust_dmc_info;
+
+typedef struct
+{
     char *panel_spi_bus;
     uint32_t panel_spi_speed;
     uint32_t panel_spi_mode;
 }st_panel_spi_info;
 
-APIPNL_LINK_EXT_TYPE getLinkExtType(void);
 unsigned int mtk_get_current_panel_width(void);
 unsigned int mtk_get_current_panel_height(void);
 unsigned int mtk_get_current_panel_hstart(void);

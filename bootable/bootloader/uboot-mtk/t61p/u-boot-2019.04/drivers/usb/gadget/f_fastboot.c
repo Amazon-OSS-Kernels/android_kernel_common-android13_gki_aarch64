@@ -368,7 +368,11 @@ static int fastboot_tx_write_sync(const char *buffer, unsigned int buffer_size)
 }
 int fastboot_tx_infor(const char *buffer, unsigned int buffer_size)
 {
-    return fastboot_tx_write_sync(buffer,buffer_size);
+/* All 3 configurations will be enabled if AMZN_FEATURE_UBOOT_USB_HOST_ETHERNET support */
+#if defined(CONFIG_USB_HOST_ETHER) && defined(CONFIG_USB_ETHER_ASIX) && defined(CONFIG_USB_ETHER_ASIX88179)
+	return -1;
+#endif
+	return fastboot_tx_write_sync(buffer,buffer_size);
 }
 static int fastboot_tx_write_str(const char *buffer)
 {

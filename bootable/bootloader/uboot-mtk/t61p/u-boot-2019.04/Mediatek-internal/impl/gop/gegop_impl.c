@@ -8,7 +8,7 @@
 #include <config.h>
 #include <apiGOP.h>
 #include <apiGFX.h>
-#include <apiPNL.h>
+//#include <apiPNL.h>
 #include <system_impl.h>
 #include <gegop_impl.h>
 #include <jpd_impl.h>

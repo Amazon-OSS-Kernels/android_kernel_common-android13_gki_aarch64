@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: (GPL-2.0 OR BSD-3-Clause)
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 //----------------------------------------------------------------------------
@@ -13,15 +13,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <pthread.h>
+//#include <pthread.h>
 #endif
-#include "MsOS.h"
+//#include "MsOS.h"
 #include "MsCommon.h"
 #include "MsTypes.h"
-#include "MsVersion.h"
+//#include "MsVersion.h"
 #include "_apigfx_type.h"
 #include "utopia.h"
-#include "utopia_dapi.h"
+//#include "utopia_dapi.h"
 #include "apiGFX.h"
 #include "apiGFX_v2.h"
 #include "apiGFX_private.h"
@@ -168,7 +168,7 @@ GFX_Set_VQ                      GFXSerVQ = {0,0,0,0x4,0x4};
 //  Local Variables
 //-------------------------------------------------------------------------------------------------
 static MSIF_Version _drv_gfx_version = {
-    .DDI = { GFX_DRV_VERSION },
+//    .DDI = { GFX_DRV_VERSION },
 };
 #endif
 #endif
@@ -3738,7 +3738,7 @@ void MDrv_GE_PE_SetIntensity(MS_U8 id, GFX_Buffer_Format fmt, MS_U32* pcolor)
 /******************************************************************************/
 ///GFX STR Mode
 /******************************************************************************/
-MS_U32 MApi_GFX_SetPowerState(EN_POWER_MODE u16PowerState)
+MS_U32 MApi_GFX_SetPowerState(EN_GFX_POWER_MODE u16PowerState)
 {
     MS_U32 u32Return = UTOPIA_STATUS_FAIL;
     APIGFX_CHECK_INIT();

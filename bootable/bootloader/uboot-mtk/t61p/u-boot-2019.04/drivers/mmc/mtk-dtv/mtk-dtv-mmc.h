@@ -1,10 +1,8 @@
-// SPDX-License-Identifier: GPL-2.0
+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause) */
 /*
- * MediaTek DTV eMMC Interface driver
- *
- * Copyright (C) 2019 MediaTek Inc.
- * Author: Tse-Wei Wang <tse-wei.wang@mediatek.com>
+ * Copyright (c) 2023 MediaTek Inc.
  */
+
  #ifndef __mtk_fcie_mmc__
 #define __mtk_fcie_mmc__
 

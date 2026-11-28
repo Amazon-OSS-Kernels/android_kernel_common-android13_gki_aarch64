@@ -5,7 +5,7 @@
 
 #include <common.h>
 #include <mtk_mmu.h>
-#include <drvSYS.h>
+//#include <drvSYS.h>
 #include <debug_impl.h>
 #include <system_impl.h>
 #include <utility.h>

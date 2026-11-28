@@ -32,6 +32,7 @@ typedef enum
 
 bool mtk_is_panel_enable(void);
 int mtk_is_panel_ready(void);
+bool mtk_is_panel_oled_locked(void);
 void mtk_panel_backlight_on(void);
 int mtk_panel_init(void);
 void mtk_panel_backlight_off(void);

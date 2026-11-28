@@ -94,6 +94,7 @@
 #define VCC_BL_CUSCTRL_TAG      "VCC_BL_CusCtrl"
 #define SCDISP_PATH_SEL         "SCDISP_PATH_SEL"
 
+#define VCC_TO_CUSTIC_DLY       "vcc_to_custic_delay"
 
 /*
  *#################################

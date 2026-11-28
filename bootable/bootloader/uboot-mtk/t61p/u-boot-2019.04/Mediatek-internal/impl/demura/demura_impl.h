@@ -7,6 +7,12 @@
 #define _DEMURA_IMPL_HEADER_
 #include <apiDemura.h>
 
+#ifdef MSOS_TYPE_LINUX_KERNEL
+#define mst_atoi(str) simple_strtoul(((str != NULL) ? str : ""), NULL, 0);
+#else
+#define mst_atoi(str) strtoul(((str != NULL) ? str : ""), NULL, 0);
+#endif
+
 typedef enum
 {
     E_DEMURA_BIN_ORDER_FIRST,

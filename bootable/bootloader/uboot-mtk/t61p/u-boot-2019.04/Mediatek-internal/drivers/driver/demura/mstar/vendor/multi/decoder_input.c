@@ -21,7 +21,7 @@
 #include <demura_common.h>
 #include <demuraDll.h>
 
-#include <apiPNL.h>
+//#include <apiPNL.h>
 #include <MDrvDemura.h>
 #include <halDemura.h>
 #include <convert_entry.h>
@@ -43,12 +43,20 @@
 #define DEMURA_DITHER       0x1
 #define DEMURA_TRUNCATE     0x2
 
+#define DEC_2    (2)
+#define DEC_15   (15)
+#define DEC_16   (16)
+#define DEC_1024 (1024)
+#define HEX_ALL  (0xFFFFFFFF)
+
 #if(FORCE_TO_4_LAYER)
 static MS_U8 SDC_Select_Layer[4] = {2,4,5,6};
 #endif
 
 static MS_BOOL Gen_Sf_Signature_AUO(AUO_Demura_Header *phdr);
-void dump_interface_info(interface_info *pDataInfo);
+#if defined (CONFIG_DEMURA_URSA13)
+static void dump_interface_info(interface_info *pDataInfo);
+#endif
 
 // INX Start
 static Vendor2Mstar_Info dec_info;
@@ -77,6 +85,70 @@ char get_env_demura_dither(void)
     }
 }
 
+static MS_BOOL Gen_Sf_Signature(char* strbuf, MS_U32 strlen)
+{
+    if ((get_demura_act() == E_MS_UTIL_BIN_ACT_ON) || (get_demura_act() == E_MS_UTIL_BIN_ACT_NO_DLG))
+    {
+#if defined(CONFIG_DEMURA_VENDOR_BACKLIGHT)
+        if (E_MS_UTIL_BIN_FILE_BACKLIGHT == get_demura_file())
+        {
+            if (env_get(ENV_DEMURA_SIG_BL) == NULL)
+            {
+                UBOOT_TRACE("creat backlight signature to env: %s\n", strbuf);
+                env_set(ENV_DEMURA_SIG_BL, strbuf);
+#if CONFIG_DEMURA_ENV_SAVEENV
+                env_save();
+#endif
+            }
+            else if (strncmp(strbuf, env_get(ENV_DEMURA_SIG_BL), strlen) != 0)
+            {
+                UBOOT_TRACE("write backlight signature to env: %s\n", strbuf);
+                env_set(ENV_DEMURA_SIG_BL, strbuf);
+#if CONFIG_DEMURA_ENV_SAVEENV
+                env_save();
+#endif
+            }
+        }
+        else
+        {
+            if (env_get(ENV_DEMURA_SIG) == NULL)
+            {
+                UBOOT_TRACE("creat signature to env: %s\n", strbuf);
+                env_set(ENV_DEMURA_SIG, strbuf);
+#if CONFIG_DEMURA_ENV_SAVEENV
+                env_save();
+#endif
+            }
+            else if (strncmp(strbuf, env_get(ENV_DEMURA_SIG), strlen) != 0)
+            {
+                UBOOT_TRACE("write signature to env: %s\n", strbuf);
+                env_set(ENV_DEMURA_SIG, strbuf);
+#if CONFIG_DEMURA_ENV_SAVEENV
+                env_save();
+#endif
+            }
+        }
+#else
+        if (env_get(ENV_DEMURA_SIG) == NULL)
+        {
+            UBOOT_TRACE("creat signature to env: %s\n", strbuf);
+            env_set(ENV_DEMURA_SIG, strbuf);
+#if CONFIG_DEMURA_ENV_SAVEENV
+            env_save();
+#endif
+        }
+        else if (strncmp(strbuf, env_get(ENV_DEMURA_SIG), strlen) != 0)
+        {
+            UBOOT_TRACE("write signature to env: %s\n", strbuf);
+            env_set(ENV_DEMURA_SIG, strbuf);
+#if CONFIG_DEMURA_ENV_SAVEENV
+            env_save();
+#endif
+        }
+#endif
+    }
+    return TRUE;
+}
 
 extern E_COLOR_MODE Demura_Original_Mode;
 #if defined (CONFIG_DEMURA_URSA11)
@@ -152,12 +224,12 @@ static MS_BOOL INX_set_u13_interface(Vendor2Mstar_Info *pv2m, void *pDataInfo, B
         {
             for (j = 0; j < n_Hnode ; j++)
             {
-                (*pInfo_Out).Lut_in[idx][idx_image_size].dbr   = layer_value_lut[i][j] + nLayer;
-                (*pInfo_Out).Lut_in[idx][idx_image_size].dbg   = layer_value_lut[i][j] + nLayer;
-                (*pInfo_Out).Lut_in[idx][idx_image_size].dbb   = layer_value_lut[i][j] + nLayer;
-                #if (defined (CONFIG_DEMURA_M7622) || defined (CONFIG_DEMURA_M7632))
-                (*pInfo_Out).Lut_in[idx][idx_image_size].dbw   = layer_value_lut[i][j] + nLayer;
-                #endif
+                //(*pInfo_Out).Lut_in[idx][idx_image_size].dbr   = layer_value_lut[i][j] + nLayer;
+                //(*pInfo_Out).Lut_in[idx][idx_image_size].dbg   = layer_value_lut[i][j] + nLayer;
+                //(*pInfo_Out).Lut_in[idx][idx_image_size].dbb   = layer_value_lut[i][j] + nLayer;
+                //#if (defined (CONFIG_DEMURA_M7622) || defined (CONFIG_DEMURA_M7632))
+                //(*pInfo_Out).Lut_in[idx][idx_image_size].dbw   = layer_value_lut[i][j] + nLayer;
+                //#endif
 
                 (*pInfo_Out).Lut_in[idx][idx_image_size].r   = (int)(layer_value_lut[i][j] + nLayer);
                 (*pInfo_Out).Lut_in[idx][idx_image_size].g   = (int)(layer_value_lut[i][j] + nLayer);
@@ -178,6 +250,7 @@ MS_BOOL INX_Decode_To_Mstar_Format(Vendor2Mstar_Info *pv2m, void *pDataInfo, Bin
     MS_BOOL bRet = FALSE;
     DeCmpxInfo cmpx;
     MS_U32 sample_crc32;
+    MS_S32 strlen;
     char  strbuf[1024];
 
     int    n_Hnode         =  pv2m->hblock_num;
@@ -260,16 +333,14 @@ MS_BOOL INX_Decode_To_Mstar_Format(Vendor2Mstar_Info *pv2m, void *pDataInfo, Bin
         goto done;
     }
     memset(strbuf, 0, sizeof(strbuf));
-    if(snprintf(strbuf, sizeof(strbuf)-1, "0x%x:0x%x", (unsigned int)pv2m->data_checksum, (unsigned int)sample_crc32) < 0)
-        return FALSE;
-
-    if (get_demura_act() == E_MS_UTIL_BIN_ACT_ON)
+    strlen = snprintf(strbuf, sizeof(strbuf)-1, "0x%x:0x%x", (unsigned int)pv2m->data_checksum, (unsigned int)sample_crc32);
+    if (strlen < 0)
     {
-        env_set(ENV_DEMURA_SIG, strbuf);
-#if CONFIG_DEMURA_ENV_SAVEENV
-        env_save();
-#endif
+        return FALSE;
     }
+
+    Gen_Sf_Signature(strbuf, strlen);
+
     dfree(buffer);
     pv2m->input_buf = NULL;
 
@@ -359,14 +430,6 @@ MS_BOOL INX_get_demura_header(INX_Demura_Header *phdr)
 static MS_BOOL INX_Load_Decode_Info(void)
 {
     INX_Demura_Header header;
-    static MS_BOOL has_init = FALSE;
-
-    UBOOT_TRACE("IN\n");
-    if (has_init == TRUE)
-    {
-        UBOOT_TRACE("OK\n");
-        return TRUE;
-    }
 
     memset(&dec_info, 0, sizeof(dec_info));
     if (init_spi_flash() != TRUE)
@@ -385,7 +448,6 @@ static MS_BOOL INX_Load_Decode_Info(void)
         return FALSE;
     }
 
-    has_init = TRUE;
     UBOOT_TRACE("OK\n");
     return TRUE;
 }
@@ -411,7 +473,7 @@ MS_BOOL Decode_To_Mstar_Format_INX(void *pDataInfo, BinOutputInfo *pbin_info)
     MS_BOOL bRet = FALSE;
 
     //=============================== read setting ===============================
-    if (INX_Load_Decode_Info() != TRUE)
+    if (Check_MuraTable_INX() != TRUE)
     {
         UBOOT_DEBUG("Load_Decode_Info error, Unable to Decode_To_Mstar_Format\n");
         return FALSE;
@@ -446,11 +508,23 @@ MS_BOOL If_Need_Decode_INX(void)
     if (INX_Load_Decode_Info() != TRUE)
     {
         UBOOT_DEBUG("Load_Decode_Info error, Unable to decode data\n");
-        dfree(dec_info.input_buf);   // No need to decode, dfree the input file buffer;
         return FALSE;
     }
 
+#if defined(CONFIG_DEMURA_VENDOR_BACKLIGHT)
+    char *sig_str;
+    if (E_MS_UTIL_BIN_FILE_BACKLIGHT == get_demura_file())
+    {
+        sig_str = env_get(ENV_DEMURA_SIG_BL);
+    }
+    else
+    {
+        sig_str = env_get(ENV_DEMURA_SIG);
+    }
+#else
     char *sig_str = env_get(ENV_DEMURA_SIG);
+#endif
+
     if (sig_str == NULL)
     {
         INX_Dump_Decode_Info();
@@ -476,7 +550,6 @@ MS_BOOL If_Need_Decode_INX(void)
                 {
                     UBOOT_DEBUG("Data Match, No Need to decode again\n");
                     UBOOT_TRACE("OK\n");
-                    dfree(dec_info.input_buf);
                     return FALSE;
                 }
             }
@@ -580,6 +653,7 @@ static MS_BOOL Gen_Sf_Signature_CSOT_HIMAX(CSOT_Himax_Demura_Header *phdr)
 {
     char   strbuf[1024];
     MS_U32 sample_crc32;
+    MS_S32 strlen;
     MS_U8  *buffer;
 
     buffer = phdr->lut_buffer;
@@ -591,25 +665,33 @@ static MS_BOOL Gen_Sf_Signature_CSOT_HIMAX(CSOT_Himax_Demura_Header *phdr)
         return FALSE;
     }
     memset(strbuf, 0, sizeof(strbuf));
-    if(snprintf(strbuf, sizeof(strbuf)-1, "0x%x:0x%x", (unsigned int)phdr->TABLE_CRC, (unsigned int)sample_crc32) < 0)
-        return FALSE;
-
-    if (get_demura_act() == E_MS_UTIL_BIN_ACT_ON)
+    strlen = snprintf(strbuf, sizeof(strbuf)-1, "0x%x:0x%x", (unsigned int)phdr->TABLE_CRC, (unsigned int)sample_crc32);
+    if (strlen < 0)
     {
-        env_set(ENV_DEMURA_SIG, strbuf);
-#if CONFIG_DEMURA_ENV_SAVEENV
-        env_save();
-#endif
+        return FALSE;
     }
+
+    Gen_Sf_Signature(strbuf, strlen);
     return TRUE;
 }
-
 
 MS_BOOL If_Need_Decode_CSOT_HIMAX(void)
 {
     UBOOT_TRACE("IN\n");
-
+#if defined(CONFIG_DEMURA_VENDOR_BACKLIGHT)
+    char *sig_str;
+    if (E_MS_UTIL_BIN_FILE_BACKLIGHT == get_demura_file())
+    {
+        sig_str = env_get(ENV_DEMURA_SIG_BL);
+    }
+    else
+    {
+        sig_str = env_get(ENV_DEMURA_SIG);
+    }
+#else
     char *sig_str = env_get(ENV_DEMURA_SIG);
+#endif
+
     if (sig_str == NULL)
     {
         UBOOT_DEBUG("Empty Board, should decoding data\n");
@@ -1029,12 +1111,12 @@ static MS_BOOL CSOT_Himax_Set_U13_Format(CSOT_Himax_Demura_Header *phdr, interfa
 
                 LUT_data = ((double)data/4.0) + ((double)nLayer/4.0); // 10bit data + layer (12bit to 10bit)
 
-                pinfo->Lut_in[k][idx_image_size].dbr   = (double)LUT_data;
-                pinfo->Lut_in[k][idx_image_size].dbg   = (double)LUT_data;
-                pinfo->Lut_in[k][idx_image_size].dbb   = (double)LUT_data;
-                #if (defined (CONFIG_DEMURA_M7622) || defined (CONFIG_DEMURA_M7632))
-                pinfo->Lut_in[k][idx_image_size].dbw   = (double)LUT_data;
-                #endif
+                //pinfo->Lut_in[k][idx_image_size].dbr   = (double)LUT_data;
+                //pinfo->Lut_in[k][idx_image_size].dbg   = (double)LUT_data;
+                //pinfo->Lut_in[k][idx_image_size].dbb   = (double)LUT_data;
+                //#if (defined (CONFIG_DEMURA_M7622) || defined (CONFIG_DEMURA_M7632))
+                //pinfo->Lut_in[k][idx_image_size].dbw   = (double)LUT_data;
+                //#endif
 
                 //LUT_data = LUT_data>>4; // 14bit -> 10bit
                 pinfo->Lut_in[k][idx_image_size].r   = (int)LUT_data;
@@ -1172,6 +1254,7 @@ static MS_BOOL Gen_Sf_Signature_SDC(SDC_Demura_Header *phdr)
 {
     char   strbuf[1024];
     MS_U32 sample_crc32;
+    MS_S32 strlen;
     MS_U8  *buffer;
 
     buffer = phdr->lut_buffer;
@@ -1183,16 +1266,13 @@ static MS_BOOL Gen_Sf_Signature_SDC(SDC_Demura_Header *phdr)
         return FALSE;
     }
     memset(strbuf, 0, sizeof(strbuf));
-    if(snprintf(strbuf, sizeof(strbuf)-1, "0x%x:0x%x", (unsigned int)phdr->TABLE_CRC, (unsigned int)sample_crc32) < 0)
-        return FALSE;
-
-    if (get_demura_act() == E_MS_UTIL_BIN_ACT_ON)
+    strlen = snprintf(strbuf, sizeof(strbuf)-1, "0x%x:0x%x", (unsigned int)phdr->TABLE_CRC, (unsigned int)sample_crc32);
+    if (strlen < 0)
     {
-        env_set(ENV_DEMURA_SIG, strbuf);
-#if CONFIG_DEMURA_ENV_SAVEENV
-        env_save();
-#endif
+        return FALSE;
     }
+
+    Gen_Sf_Signature(strbuf, strlen);
     return TRUE;
 }
 
@@ -1200,8 +1280,20 @@ static MS_BOOL Gen_Sf_Signature_SDC(SDC_Demura_Header *phdr)
 MS_BOOL If_Need_Decode_SDC(void)
 {
     UBOOT_TRACE("IN\n");
-
+#if defined(CONFIG_DEMURA_VENDOR_BACKLIGHT)
+    char *sig_str;
+    if (E_MS_UTIL_BIN_FILE_BACKLIGHT == get_demura_file())
+    {
+        sig_str = env_get(ENV_DEMURA_SIG_BL);
+    }
+    else
+    {
+        sig_str = env_get(ENV_DEMURA_SIG);
+    }
+#else
     char *sig_str = env_get(ENV_DEMURA_SIG);
+#endif
+
     if (sig_str == NULL)
     {
         UBOOT_DEBUG("Empty Board, should decoding data\n");
@@ -1599,12 +1691,12 @@ static MS_BOOL SDC_Set_U13_Format(SDC_Demura_Header *phdr, interface_info *pinfo
                 LUT_data = (double)(data*4*Value_1) + (double)(nLayer/4.0);
                 idx_image_size = i*phdr->DEMURA_TBL_H+j;
 
-                pinfo->Lut_in[k][idx_image_size].dbr   = (double)LUT_data;
-                pinfo->Lut_in[k][idx_image_size].dbg   = (double)LUT_data;
-                pinfo->Lut_in[k][idx_image_size].dbb   = (double)LUT_data;
-                #if (defined (CONFIG_DEMURA_M7622) || defined (CONFIG_DEMURA_M7632))
-                pinfo->Lut_in[k][idx_image_size].dbw   = (double)LUT_data;
-                #endif
+                //pinfo->Lut_in[k][idx_image_size].dbr   = (double)LUT_data;
+                //pinfo->Lut_in[k][idx_image_size].dbg   = (double)LUT_data;
+                //pinfo->Lut_in[k][idx_image_size].dbb   = (double)LUT_data;
+                //#if (defined (CONFIG_DEMURA_M7622) || defined (CONFIG_DEMURA_M7632))
+                //pinfo->Lut_in[k][idx_image_size].dbw   = (double)LUT_data;
+                //#endif
 
                 //LUT_data = LUT_data>>4; // 14bit -> 10bit
                 pinfo->Lut_in[k][idx_image_size].r   = (int)LUT_data;
@@ -1754,6 +1846,7 @@ static MS_BOOL Gen_Sf_Signature_CSOT_HISILICON(CSOT_Hisilicon_Demura_Header *phd
 {
     char   strbuf[1024];
     MS_U32 sample_crc32;
+    MS_S32 strlen;
     MS_U8  *buffer;
 
     buffer = phdr->lut_buffer;
@@ -1765,25 +1858,32 @@ static MS_BOOL Gen_Sf_Signature_CSOT_HISILICON(CSOT_Hisilicon_Demura_Header *phd
         return FALSE;
     }
     memset(strbuf, 0, sizeof(strbuf));
-    if(snprintf(strbuf, sizeof(strbuf)-1, "0x%x:0x%x", (unsigned int)phdr->TABLE_CRC, (unsigned int)sample_crc32) < 0)
-        return FALSE;
-
-    if (get_demura_act() == E_MS_UTIL_BIN_ACT_ON)
+    strlen = snprintf(strbuf, sizeof(strbuf)-1, "0x%x:0x%x", (unsigned int)phdr->TABLE_CRC, (unsigned int)sample_crc32);
+    if (strlen < 0)
     {
-        env_set(ENV_DEMURA_SIG, strbuf);
-#if CONFIG_DEMURA_ENV_SAVEENV
-        env_save();
-#endif
+        return FALSE;
     }
+
+    Gen_Sf_Signature(strbuf, strlen);
     return TRUE;
 }
 
-
-MS_BOOL If_Need_Decode_CSOT_HISILICON(void)
+MS_BOOL If_Need_Decode_CSOT_HI_SILICON(void)
 {
     UBOOT_TRACE("IN\n");
-
+#if defined(CONFIG_DEMURA_VENDOR_BACKLIGHT)
+    char *sig_str;
+    if (E_MS_UTIL_BIN_FILE_BACKLIGHT == get_demura_file())
+    {
+        sig_str = env_get(ENV_DEMURA_SIG_BL);
+    }
+    else
+    {
+        sig_str = env_get(ENV_DEMURA_SIG);
+    }
+#else
     char *sig_str = env_get(ENV_DEMURA_SIG);
+#endif
     if (sig_str == NULL)
     {
         UBOOT_DEBUG("Empty Board, should decoding data\n");
@@ -2198,12 +2298,12 @@ static MS_BOOL CSOT_Hisilicon_Set_U13_Format(CSOT_Hisilicon_Demura_Header *phdr,
 
                 LUT_data = (data/4) + (nLayer/4);
 
-                pinfo->Lut_in[k][idx_image_size].dbr   = (double)LUT_data;
-                pinfo->Lut_in[k][idx_image_size].dbg   = (double)LUT_data;
-                pinfo->Lut_in[k][idx_image_size].dbb   = (double)LUT_data;
-                #if (defined (CONFIG_DEMURA_M7622) || defined (CONFIG_DEMURA_M7632))
-                pinfo->Lut_in[k][idx_image_size].dbw   = LUT_data;
-                #endif
+                //pinfo->Lut_in[k][idx_image_size].dbr   = (double)LUT_data;
+                //pinfo->Lut_in[k][idx_image_size].dbg   = (double)LUT_data;
+                //pinfo->Lut_in[k][idx_image_size].dbb   = (double)LUT_data;
+                //#if (defined (CONFIG_DEMURA_M7622) || defined (CONFIG_DEMURA_M7632))
+                //pinfo->Lut_in[k][idx_image_size].dbw   = LUT_data;
+                //#endif
 
                 pinfo->Lut_in[k][idx_image_size].r   = LUT_data;
                 pinfo->Lut_in[k][idx_image_size].g   = LUT_data;
@@ -2239,7 +2339,7 @@ static MS_BOOL CSOT_Hisilicon_Decode_To_Mstar_Format(CSOT_Hisilicon_Demura_Heade
 }
 
 
-MS_BOOL Decode_To_Mstar_Format_CSOT_HISILICON(void *pDataInfo, BinOutputInfo *pbin_info)
+MS_BOOL Decode_To_Mstar_Format_CSOT_HI_SILICON(void *pDataInfo, BinOutputInfo *pbin_info)
 {
     MS_BOOL bRet = FALSE;
     CSOT_Hisilicon_Demura_Header header;
@@ -2314,7 +2414,7 @@ MS_BOOL Decode_To_Mstar_Format_CSOT_HISILICON(void *pDataInfo, BinOutputInfo *pb
 */
 
     pbin_info->reg_base_addr  =  0x7700;
-    pbin_info->project_id     =  ((MSTAR_CHIP_ID << 16) + (1ULL << 15) + EN_DEMURA_MULTI_CSOT_HISILICON);
+    pbin_info->project_id     =  ((MSTAR_CHIP_ID << DEC_16) + (1ULL << DEC_15) + EN_DEMURA_MULTI_CSOT_HI_SILICON);
     pbin_info->data_type      =  IC_DRAM;
     pbin_info->Gain_type      =  10;
     pbin_info->Sep_type       =  0;
@@ -2327,10 +2427,12 @@ MS_BOOL Decode_To_Mstar_Format_CSOT_HISILICON(void *pDataInfo, BinOutputInfo *pb
 // End CSOT_Hisi
 
 // NOVA
+#define _0XFFFF 0xFFFF
 static MS_BOOL Gen_Sf_Signature_NOVA(CHOT_Demura_Header *phdr)
 {
     char   strbuf[1024];
     MS_U32 sample_crc32;
+    MS_S32 strlen;
     MS_U8  *buffer;
 
     buffer = phdr->lut_buffer + phdr->lut_offset;
@@ -2342,16 +2444,13 @@ static MS_BOOL Gen_Sf_Signature_NOVA(CHOT_Demura_Header *phdr)
         return FALSE;
     }
     memset(strbuf, 0, sizeof(strbuf));
-    if(snprintf(strbuf, sizeof(strbuf)-1, "0x%x:0x%x", (unsigned int)phdr->TABLE_CRC & 0xFFFF, (unsigned int)sample_crc32) < 0)
-        return FALSE;
-
-    if (get_demura_act() == E_MS_UTIL_BIN_ACT_ON)
+    strlen = snprintf(strbuf, sizeof(strbuf)-1, "0x%x:0x%x", (unsigned int)phdr->TABLE_CRC & _0XFFFF, (unsigned int)sample_crc32);
+    if (strlen < 0)
     {
-        env_set(ENV_DEMURA_SIG, strbuf);
-#if CONFIG_DEMURA_ENV_SAVEENV
-        env_save();
-#endif
+        return FALSE;
     }
+
+    Gen_Sf_Signature(strbuf, strlen);
     return TRUE;
 }
 
@@ -2359,11 +2458,23 @@ static MS_BOOL Gen_Sf_Signature_NOVA(CHOT_Demura_Header *phdr)
 MS_BOOL If_Need_Decode_NOVA(MS_U32 flash_offset)
 {
     UBOOT_TRACE("IN\n");
-
+#if defined(CONFIG_DEMURA_VENDOR_BACKLIGHT)
+    char *sig_str;
+    if (E_MS_UTIL_BIN_FILE_BACKLIGHT == get_demura_file())
+    {
+        sig_str = env_get(ENV_DEMURA_SIG_BL);
+    }
+    else
+    {
+        sig_str = env_get(ENV_DEMURA_SIG);
+    }
+#else
     char *sig_str = env_get(ENV_DEMURA_SIG);
+#endif
+
     if (sig_str == NULL)
     {
-        UBOOT_DEBUG("Empty Board, should decoding data\n");
+        UBOOT_TRACE("Empty Board, should decoding data\n");
         UBOOT_TRACE("OK\n");
         return TRUE;
     }
@@ -2376,12 +2487,12 @@ MS_BOOL If_Need_Decode_NOVA(MS_U32 flash_offset)
 
         lut_checksum_sf = get_lut_checksum_chot(flash_offset);
 
-        UBOOT_DEBUG("sig_str = %s\n", sig_str);
+        UBOOT_TRACE("sig_str = %s\n", sig_str);
         if(2 == sscanf(sig_str, "0x%x:0x%x", &lut_checksum_bd, &sample_crc32))
         {
-            UBOOT_DEBUG("lut_checksum_sf = 0x%x\n", (uint)lut_checksum_sf);
-            UBOOT_DEBUG("lut_checksum_bd = 0x%x\n", (uint)lut_checksum_bd);
-            UBOOT_DEBUG("sample_crc32  = 0x%x\n",   (uint)sample_crc32);
+            UBOOT_TRACE("lut_checksum_sf = 0x%x\n", (uint)lut_checksum_sf);
+            UBOOT_TRACE("lut_checksum_bd = 0x%x\n", (uint)lut_checksum_bd);
+            UBOOT_TRACE("sample_crc32  = 0x%x\n",   (uint)sample_crc32);
 
             if (read_spi_flash(buf, (flash_offset + (CHOT_LUT_START + SAMPLE_DAT_START)), SAMPLE_DAT_LEN) == TRUE)
             {
@@ -2764,6 +2875,53 @@ static void init_morton_data(CHOT_Demura_Header *phdr, interface_info *pDataInfo
     }
 //=============================== End Demura Data Set //===============================
 }
+
+static MS_BOOL NOVA_Init_U13_Format_Lut_Buffer(int ***lut_buffer, CHOT_Demura_Header *phdr,
+                                              interface_info *pinfo)
+{
+    int i, j;
+    int ret = TRUE;
+
+    CHECK_DMALLOC_SPACE(lut_buffer, (int)(pinfo->reg_dmc_plane_num * sizeof(int**)));
+    for (i = 0; i < pinfo->reg_dmc_plane_num; i++)
+    {
+        lut_buffer[i] = (int **)dmalloc(phdr->DEMURA_TBL_V * sizeof(int*));
+        if (lut_buffer[i] == NULL)
+        {
+            printf("In File(%s), Function(%s), Line(%d), Can Not get memory(0x%x bytes)\n",
+                  __FILE__, __FUNCTION__, __LINE__, (int)(phdr->DEMURA_TBL_V * sizeof(int*)));
+            ret = FALSE;
+            goto FINISH;
+        }
+        for (j = 0; j < phdr->DEMURA_TBL_V; j++)
+        {
+            lut_buffer[i][j] = (int *)dmalloc(phdr->DEMURA_TBL_H * sizeof(int));
+            if (lut_buffer[i][j] == NULL)
+            {
+                printf("In File(%s), Function(%s), Line(%d), Can Not get memory(0x%x bytes)\n",
+                      __FILE__, __FUNCTION__, __LINE__, (int)(phdr->DEMURA_TBL_H * sizeof(int)));
+                ret = FALSE;
+                goto FINISH;
+            }
+        }
+    }
+
+FINISH:
+    if (!ret)
+    {
+        for (i = 0; i < pinfo->reg_dmc_plane_num; i++)
+        {
+            for (j = 0; j < phdr->DEMURA_TBL_V; j++)
+            {
+                dfree(lut_buffer[i][j]);
+            }
+            dfree(lut_buffer[i]);
+        }
+        dfree(lut_buffer);
+    }
+    return ret;
+}
+
 static MS_BOOL NOVA_Set_U13_Format(CHOT_Demura_Header *phdr, interface_info *pinfo)
 {
     // init morton interface data
@@ -2771,10 +2929,18 @@ static MS_BOOL NOVA_Set_U13_Format(CHOT_Demura_Header *phdr, interface_info *pin
 
     //dump_interface_info(pinfo);
 
-    int Lut_buffer[pinfo->reg_dmc_plane_num][phdr->DEMURA_TBL_V][phdr->DEMURA_TBL_H];
+    int ***Lut_buffer;
     int idx, i, j, k, data = 0;
     int table_addr = CHOT_LUT_START - CHOT_LUT_CHECKSUM; // Skip CRC
     MS_BOOL pol = 0;
+    int ret;
+
+    Lut_buffer = (int ***)dmalloc(pinfo->reg_dmc_plane_num * sizeof(int**));
+    ret = NOVA_Init_U13_Format_Lut_Buffer(Lut_buffer, phdr, pinfo);
+    if (!ret || (Lut_buffer == NULL))
+    {
+        return FALSE;
+    }
 
     // assign LUT 12 bit format
     for (i = 0; i < phdr->DEMURA_TBL_V; i++)
@@ -2850,13 +3016,14 @@ static MS_BOOL NOVA_Set_U13_Format(CHOT_Demura_Header *phdr, interface_info *pin
             for (j = 0; j < n_Hnode ; j++)
             {
                 LUT_data = (double)(((((Lut_buffer[idx][i][j]))/4) + (nLayer/4)));//(double)(((((Lut_buffer[idx][i][j])&0xFFF)>>2) + (nLayer>>2))&0x3FF); // 12bit to 10bit
+                // Lut_buffer is S12, nLayer is U12
 
-                pinfo->Lut_in[idx][idx_image_size].dbr   = LUT_data;//(double)(Lut_buffer[idx][i][j] + nLayer);
-                pinfo->Lut_in[idx][idx_image_size].dbg   = LUT_data;//(double)(Lut_buffer[idx][i][j] + nLayer);
-                pinfo->Lut_in[idx][idx_image_size].dbb   = LUT_data;//(double)(Lut_buffer[idx][i][j] + nLayer);
-                #if (defined (CONFIG_DEMURA_M7622) || defined (CONFIG_DEMURA_M7632))
-                pinfo->Lut_in[idx][idx_image_size].dbw   = LUT_data;
-                #endif
+                //pinfo->Lut_in[idx][idx_image_size].dbr   = LUT_data;//(double)(Lut_buffer[idx][i][j] + nLayer);
+                //pinfo->Lut_in[idx][idx_image_size].dbg   = LUT_data;//(double)(Lut_buffer[idx][i][j] + nLayer);
+                //pinfo->Lut_in[idx][idx_image_size].dbb   = LUT_data;//(double)(Lut_buffer[idx][i][j] + nLayer);
+                //#if (defined (CONFIG_DEMURA_M7622) || defined (CONFIG_DEMURA_M7632))
+                //pinfo->Lut_in[idx][idx_image_size].dbw   = LUT_data;
+                //#endif
 
                 //(pinfo->Lut_in[idx]+idx_image_size)->r   = (Lut_buffer[idx][i][j] + nLayer);//(pinfo->Lut_in[idx])->r   = (Lut_buffer[idx][i][j] + nLayer);
                 pinfo->Lut_in[idx][idx_image_size].r   = (int)LUT_data;//(Lut_buffer[idx][i][j] + nLayer);
@@ -2876,6 +3043,16 @@ static MS_BOOL NOVA_Set_U13_Format(CHOT_Demura_Header *phdr, interface_info *pin
 
     dfree(phdr->lut_buffer);
     phdr->lut_buffer = NULL;
+
+    for (i = 0; i < pinfo->reg_dmc_plane_num; i++)
+    {
+        for (j = 0; j < phdr->DEMURA_TBL_V; j++)
+        {
+            dfree(Lut_buffer[i][j]);
+        }
+        dfree(Lut_buffer[i]);
+    }
+    dfree(Lut_buffer);
 
     return TRUE;
 }
@@ -2973,8 +3150,20 @@ MS_BOOL If_Need_Decode_LGD(EN_DEMURA_MULTI_VENDOR multi_vendor)
         UBOOT_DEBUG("init_spi_flash error!\n");
         return TRUE;
     }
-
+#if defined(CONFIG_DEMURA_VENDOR_BACKLIGHT)
+    char *sig_str;
+    if (E_MS_UTIL_BIN_FILE_BACKLIGHT == get_demura_file())
+    {
+        sig_str = env_get(ENV_DEMURA_SIG_BL);
+    }
+    else
+    {
+        sig_str = env_get(ENV_DEMURA_SIG);
+    }
+#else
     char *sig_str = env_get(ENV_DEMURA_SIG);
+#endif
+
     if (sig_str == NULL)
     {
         UBOOT_DEBUG("Can not find env(%s)\n", ENV_DEMURA_SIG);
@@ -3618,9 +3807,9 @@ static MS_BOOL set_u13_interface(AUO_Demura_Header *phdr, dmc_registers *pdmc_re
         int cnt_idx;
         for (cnt_idx = 0; cnt_idx < Mstar_lut_h_size*Mstar_lut_v_size; cnt_idx++)
         {
-            (*pInfo_Out).Lut_in[idx][cnt_idx].dbr = 0.0;
-            (*pInfo_Out).Lut_in[idx][cnt_idx].dbg = 0.0;
-            (*pInfo_Out).Lut_in[idx][cnt_idx].dbb = 0.0;
+            //(*pInfo_Out).Lut_in[idx][cnt_idx].dbr = 0.0;
+            //(*pInfo_Out).Lut_in[idx][cnt_idx].dbg = 0.0;
+            //(*pInfo_Out).Lut_in[idx][cnt_idx].dbb = 0.0;
 
             (*pInfo_Out).Lut_in[idx][cnt_idx].r = 0;
             (*pInfo_Out).Lut_in[idx][cnt_idx].g = 0;
@@ -3736,9 +3925,9 @@ static MS_BOOL set_u13_interface(AUO_Demura_Header *phdr, dmc_registers *pdmc_re
                     }
 
                     int cnt_idx = auo_dmc_lut_address_idx;
-                    (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbr     = mstar_lut_in_double  + layer_level;
-                    (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbg     = mstar_lut_in_double + layer_level;
-                    (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbb     = mstar_lut_in_double + layer_level;
+                    //(*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbr     = mstar_lut_in_double  + layer_level;
+                    //(*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbg     = mstar_lut_in_double + layer_level;
+                    //(*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbb     = mstar_lut_in_double + layer_level;
 
                     (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].r       = (int)mstar_lut_in_double + layer_level;
                     (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].g       = (int)mstar_lut_in_double + layer_level;
@@ -3757,9 +3946,9 @@ static MS_BOOL set_u13_interface(AUO_Demura_Header *phdr, dmc_registers *pdmc_re
 
                     int cnt_idx = (int)((double)auo_dmc_lut_address_idx/(double)3);
 
-                    (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbr     = mstar_r_lut_in_double + layer_level;
-                    (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbg     = mstar_g_lut_in_double + layer_level;
-                    (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbb     = mstar_b_lut_in_double + layer_level;
+                    //(*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbr     = mstar_r_lut_in_double + layer_level;
+                    //(*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbg     = mstar_g_lut_in_double + layer_level;
+                    //(*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbb     = mstar_b_lut_in_double + layer_level;
 
                     (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].r       = (int)mstar_r_lut_in_double + layer_level;
                     (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].g       = (int)mstar_g_lut_in_double + layer_level;
@@ -3926,9 +4115,9 @@ printf("[%ds:%d] (reg_dmc_rgb_mode = %d, layer_level_num = %d\n", __FUNCTION__, 
         int cnt_idx;
         for (cnt_idx = 0; cnt_idx < Mstar_lut_h_size*Mstar_lut_v_size; cnt_idx++)
         {
-            (*pInfo_Out).Lut_in[idx][cnt_idx].dbr = 0.0;
-            (*pInfo_Out).Lut_in[idx][cnt_idx].dbg = 0.0;
-            (*pInfo_Out).Lut_in[idx][cnt_idx].dbb = 0.0;
+            //(*pInfo_Out).Lut_in[idx][cnt_idx].dbr = 0.0;
+            //(*pInfo_Out).Lut_in[idx][cnt_idx].dbg = 0.0;
+            //(*pInfo_Out).Lut_in[idx][cnt_idx].dbb = 0.0;
 
             (*pInfo_Out).Lut_in[idx][cnt_idx].r = 0;
             (*pInfo_Out).Lut_in[idx][cnt_idx].g = 0;
@@ -4044,9 +4233,9 @@ printf("[%ds:%d] (reg_dmc_rgb_mode = %d, layer_level_num = %d\n", __FUNCTION__, 
                     }
 
                     int cnt_idx = auo_dmc_lut_address_idx;
-                    (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbr     = mstar_lut_in_double  + layer_level;
-                    (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbg     = mstar_lut_in_double + layer_level;
-                    (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbb     = mstar_lut_in_double + layer_level;
+                    //(*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbr     = mstar_lut_in_double  + layer_level;
+                    //(*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbg     = mstar_lut_in_double + layer_level;
+                    //(*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbb     = mstar_lut_in_double + layer_level;
 
                     (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].r       = (int)mstar_lut_in_double + layer_level;
                     (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].g       = (int)mstar_lut_in_double + layer_level;
@@ -4065,9 +4254,9 @@ printf("[%ds:%d] (reg_dmc_rgb_mode = %d, layer_level_num = %d\n", __FUNCTION__, 
 
                     int cnt_idx = (int)((double)auo_dmc_lut_address_idx/(double)3);
 
-                    (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbr     = mstar_r_lut_in_double + layer_level;
-                    (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbg     = mstar_g_lut_in_double + layer_level;
-                    (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbb     = mstar_b_lut_in_double + layer_level;
+                    //(*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbr     = mstar_r_lut_in_double + layer_level;
+                    //(*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbg     = mstar_g_lut_in_double + layer_level;
+                    //(*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].dbb     = mstar_b_lut_in_double + layer_level;
 
                     (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].r       = (int)mstar_r_lut_in_double + layer_level;
                     (*pInfo_Out).Lut_in[layer_level_idx-1][cnt_idx].g       = (int)mstar_g_lut_in_double + layer_level;
@@ -4473,26 +4662,17 @@ MS_BOOL AUO_Decode_To_Mstar_Format(AUO_Demura_Header *phdr, void *pDataInfo, Bin
 
     //---------------------- DMC LUT Mapping to Mstar LUT end ----------------------//
 
-    UBOOT_DEBUG("get_demura_act = %d\n", get_demura_act());
-    if ((get_demura_act() == E_MS_UTIL_BIN_ACT_LAST)
-        || (get_demura_act() == E_MS_UTIL_BIN_ACT_NO_DLG))
-    {
-        // Free AUO DMC Buffer
-        dfree(phdr->hdr_buffer);
-        phdr->hdr_buffer = NULL;
-        phdr->hdr_offset = 0;
-        phdr->hdr_length = 0;
+    // Free AUO DMC Buffer
+    dfree(phdr->hdr_buffer);
+    phdr->hdr_buffer = NULL;
+    phdr->hdr_offset = 0;
+    phdr->hdr_length = 0;
 
-        dfree(phdr->lut_buffer);
-        phdr->lut_buffer = NULL;
-        phdr->lut_offset = 0;
-        phdr->lut_length = 0;
-        UBOOT_DEBUG("free hdr_buffer\n");
-    }
-    else
-    {
-        UBOOT_DEBUG("wait next demura convert, keep hdr_buffer\n");
-    }
+    dfree(phdr->lut_buffer);
+    phdr->lut_buffer = NULL;
+    phdr->lut_offset = 0;
+    phdr->lut_length = 0;
+    UBOOT_DEBUG("free hdr_buffer\n");
 
     return bRet;
 }
@@ -4504,32 +4684,28 @@ MS_BOOL Decode_To_Mstar_Format_AUO(void *pDataInfo, BinOutputInfo *pbin_info)
     static AUO_Demura_Header header;
 
     UBOOT_DEBUG("IN\n");
-    if ((get_demura_act() == E_MS_UTIL_BIN_ACT_FIRST)
-        || (get_demura_act() == E_MS_UTIL_BIN_ACT_NO_DLG)
-        || !header.hdr_buffer)
-    {
-        // Parse header information
-        memset(&header, 0, sizeof(header));
-        if (load_vendor_header(&header) != TRUE)
-        {
-            UBOOT_ERROR("load_vendor_header Error\n");
-            return FALSE;
-        }
-        UBOOT_TRACE("&header = 0x%p\n", &header);
-        if (parse_vendor_header(&header) != TRUE)
-        {
-            UBOOT_ERROR("parse_vendor_header Error\n");
-            return FALSE;
-        }
-        dump_vendor_header(&header);
 
-        if (load_vendor_lut(&header) != TRUE)
-        {
-            UBOOT_ERROR("load_vendor_lut Error\n");
-            dfree(header.hdr_buffer);
-            header.hdr_buffer = NULL;
-            return FALSE;
-        }
+    // Parse header information
+    memset(&header, 0, sizeof(header));
+    if (load_vendor_header(&header) != TRUE)
+    {
+        UBOOT_ERROR("load_vendor_header Error\n");
+        return FALSE;
+    }
+    UBOOT_TRACE("&header = 0x%p\n", &header);
+    if (parse_vendor_header(&header) != TRUE)
+    {
+        UBOOT_ERROR("parse_vendor_header Error\n");
+        return FALSE;
+    }
+    dump_vendor_header(&header);
+
+    if (load_vendor_lut(&header) != TRUE)
+    {
+        UBOOT_ERROR("load_vendor_lut Error\n");
+        dfree(header.hdr_buffer);
+        header.hdr_buffer = NULL;
+        return FALSE;
     }
 
     if (!header.hdr_buffer)
@@ -4579,6 +4755,7 @@ static MS_BOOL Gen_Sf_Signature_AUO(AUO_Demura_Header *phdr)
 {
     char   strbuf[1024];
     MS_U32 sample_crc32;
+    MS_S32 strlen;
     MS_U8  *buffer;
 
     buffer = phdr->lut_buffer + phdr->lut_offset;
@@ -4590,16 +4767,13 @@ static MS_BOOL Gen_Sf_Signature_AUO(AUO_Demura_Header *phdr)
         return FALSE;
     }
     memset(strbuf, 0, sizeof(strbuf));
-    if(snprintf(strbuf, sizeof(strbuf)-1, "0x%x:0x%x", (unsigned int)phdr->lut_checksum, (unsigned int)sample_crc32) < 0)
-        return FALSE;
-
-    if (get_demura_act() == E_MS_UTIL_BIN_ACT_ON)
+    strlen = snprintf(strbuf, sizeof(strbuf)-1, "0x%x:0x%x", (unsigned int)phdr->lut_checksum, (unsigned int)sample_crc32);
+    if (strlen < 0)
     {
-        env_set(ENV_DEMURA_SIG, strbuf);
-#if CONFIG_DEMURA_ENV_SAVEENV
-        env_save();
-#endif
+        return FALSE;
     }
+
+    Gen_Sf_Signature(strbuf, strlen);
     return TRUE;
 }
 
@@ -4607,8 +4781,19 @@ static MS_BOOL Gen_Sf_Signature_AUO(AUO_Demura_Header *phdr)
 MS_BOOL If_Need_Decode_AUO(void)
 {
     UBOOT_TRACE("IN\n");
-
+#if defined(CONFIG_DEMURA_VENDOR_BACKLIGHT)
+    char *sig_str;
+    if (E_MS_UTIL_BIN_FILE_BACKLIGHT == get_demura_file())
+    {
+        sig_str = env_get(ENV_DEMURA_SIG_BL);
+    }
+    else
+    {
+        sig_str = env_get(ENV_DEMURA_SIG);
+    }
+#else
     char *sig_str = env_get(ENV_DEMURA_SIG);
+#endif
     if (sig_str == NULL)
     {
         UBOOT_DEBUG("Empty Board, should decoding data\n");
@@ -4665,6 +4850,7 @@ static MS_BOOL Gen_Sf_Signature_CSOT_CSOT(CSOT_CSOT_Demura_Header *phdr)
 {
     char   strbuf[1024];
     MS_U32 sample_crc32;
+    MS_S32 strlen;
     MS_U8  *buffer;
 
     buffer = phdr->lut_buffer[0];
@@ -4677,19 +4863,13 @@ static MS_BOOL Gen_Sf_Signature_CSOT_CSOT(CSOT_CSOT_Demura_Header *phdr)
     }
     memset(strbuf, 0, sizeof(strbuf));
 
-    if (snprintf(strbuf, sizeof(strbuf)-1, "0x%x:0x%x", (unsigned int)phdr->TABLE_CRC[0]
-        , (unsigned int)sample_crc32) < 0)
+    strlen = snprintf(strbuf, sizeof(strbuf)-1, "0x%x:0x%x", (unsigned int)phdr->TABLE_CRC[0], (unsigned int)sample_crc32);
+    if (strlen < 0)
     {
         UBOOT_ERROR("Record CRC Fail\n");
        return FALSE;
     }
-    if (get_demura_act() == E_MS_UTIL_BIN_ACT_ON)
-    {
-        env_set(ENV_DEMURA_SIG, strbuf);
-#if CONFIG_DEMURA_ENV_SAVEENV
-        env_save();
-#endif
-    }
+    Gen_Sf_Signature(strbuf, strlen);
     return TRUE;
 }
 
@@ -4697,7 +4877,20 @@ MS_BOOL If_Need_Decode_CSOT_CSOT(void)
 {
     UBOOT_TRACE("IN\n");
 
+#if defined(CONFIG_DEMURA_VENDOR_BACKLIGHT)
+    char *sig_str;
+    if (E_MS_UTIL_BIN_FILE_BACKLIGHT == get_demura_file())
+    {
+        sig_str = env_get(ENV_DEMURA_SIG_BL);
+    }
+    else
+    {
+        sig_str = env_get(ENV_DEMURA_SIG);
+    }
+#else
     char *sig_str = env_get(ENV_DEMURA_SIG);
+#endif
+
     if (sig_str == NULL)
     {
         UBOOT_DEBUG("Empty Board, should decoding data\n");
@@ -5257,17 +5450,17 @@ MS_BOOL CSOT_CSOT_Set_U13_Format(CSOT_CSOT_Demura_Header *phdr, interface_info *
                             if (phdr->DEMURA_MODE == 1) // RGB mode
                             {
                                 // R data
-                                pinfo->Lut_in[k][idx_image_size].dbr   = LUT_data;
+                                //pinfo->Lut_in[k][idx_image_size].dbr   = LUT_data;
                                 pinfo->Lut_in[k][idx_image_size].r   = (int)LUT_data;
                             }
                             else
                             {
-                                pinfo->Lut_in[k][idx_image_size].dbr   = LUT_data;
-                                pinfo->Lut_in[k][idx_image_size].dbg   = LUT_data;
-                                pinfo->Lut_in[k][idx_image_size].dbb   = LUT_data;
-                                #if (defined (CONFIG_DEMURA_M7622) || defined (CONFIG_DEMURA_M7632))
-                                pinfo->Lut_in[k][idx_image_size].dbw   = LUT_data;
-                                #endif
+                                //pinfo->Lut_in[k][idx_image_size].dbr   = LUT_data;
+                                //pinfo->Lut_in[k][idx_image_size].dbg   = LUT_data;
+                                //pinfo->Lut_in[k][idx_image_size].dbb   = LUT_data;
+                                //#if (defined (CONFIG_DEMURA_M7622) || defined (CONFIG_DEMURA_M7632))
+                                //pinfo->Lut_in[k][idx_image_size].dbw   = LUT_data;
+                                //#endif
 
                                 pinfo->Lut_in[k][idx_image_size].r   = (int)LUT_data;
                                 pinfo->Lut_in[k][idx_image_size].g   = (int)LUT_data;
@@ -5280,18 +5473,18 @@ MS_BOOL CSOT_CSOT_Set_U13_Format(CSOT_CSOT_Demura_Header *phdr, interface_info *
                         else if (c == _1)
                         {
                             // G data
-                            pinfo->Lut_in[k][idx_image_size].dbg   = LUT_data;
+                            //pinfo->Lut_in[k][idx_image_size].dbg   = LUT_data;
                             pinfo->Lut_in[k][idx_image_size].g   = (int)LUT_data;
                         }
                         else if (c == _2)
                         {
                             // B data
-                            pinfo->Lut_in[k][idx_image_size].dbb   = LUT_data;
+                            //pinfo->Lut_in[k][idx_image_size].dbb   = LUT_data;
                             pinfo->Lut_in[k][idx_image_size].b   = (int)LUT_data;
                             #if (defined (CONFIG_DEMURA_M7622) || defined (CONFIG_DEMURA_M7632))
-                            pinfo->Lut_in[k][idx_image_size].dbw   = (pinfo->Lut_in[k][idx_image_size].dbr
-                                + pinfo->Lut_in[k][idx_image_size].dbg
-                                + pinfo->Lut_in[k][idx_image_size].dbb)/_3;
+                            //pinfo->Lut_in[k][idx_image_size].dbw   = (pinfo->Lut_in[k][idx_image_size].dbr
+                            //    + pinfo->Lut_in[k][idx_image_size].dbg
+                            //    + pinfo->Lut_in[k][idx_image_size].dbb)/_3;
                             pinfo->Lut_in[k][idx_image_size].w   = (int)pinfo->Lut_in[k][idx_image_size].dbw;
                             #endif
                         }
@@ -5410,8 +5603,20 @@ MS_BOOL Decode_To_Mstar_Format_CSOT_CSOT(void *pDataInfo, BinOutputInfo *pbin_in
 MS_BOOL If_Need_Decode_BOE_ESWIN(void)
 {
     UBOOT_TRACE("IN\n");
-
+#if defined(CONFIG_DEMURA_VENDOR_BACKLIGHT)
+    char *sig_str;
+    if (E_MS_UTIL_BIN_FILE_BACKLIGHT == get_demura_file())
+    {
+        sig_str = env_get(ENV_DEMURA_SIG_BL);
+    }
+    else
+    {
+        sig_str = env_get(ENV_DEMURA_SIG);
+    }
+#else
     char *sig_str = env_get(ENV_DEMURA_SIG);
+#endif
+
     if (sig_str == NULL)
     {
         UBOOT_DEBUG("Empty Board, should decoding data\n");
@@ -5535,11 +5740,11 @@ static void BOE_ESWIN_Parse_Lut(BOE_ESWIN_Demura_Header *phdr, MS_U8 *pLine, int
             {
                 nLayer = BOE_ESWIN_GET_LAYER(plane, pinfo);
                 LUT_data = BOE_ESWIN_GET_LUT_DATA(j, u8Data) - BOE_ESWIN_DATA_BASE + nLayer;
-                pinfo->Lut_in[plane][idx_image_size + hnode].dbr   = (double)LUT_data;
-                pinfo->Lut_in[plane][idx_image_size + hnode].dbg   = (double)LUT_data;
-                pinfo->Lut_in[plane][idx_image_size + hnode].dbb   = (double)LUT_data;
+                //pinfo->Lut_in[plane][idx_image_size + hnode].dbr   = (double)LUT_data;
+                //pinfo->Lut_in[plane][idx_image_size + hnode].dbg   = (double)LUT_data;
+                //pinfo->Lut_in[plane][idx_image_size + hnode].dbb   = (double)LUT_data;
 #if (defined (CONFIG_DEMURA_M7622) || defined (CONFIG_DEMURA_M7632))
-                pinfo->Lut_in[plane][idx_image_size + hnode].dbw   = (double)LUT_data;
+                //pinfo->Lut_in[plane][idx_image_size + hnode].dbw   = (double)LUT_data;
 #endif
                 pinfo->Lut_in[plane][idx_image_size + hnode].r   = LUT_data;
                 pinfo->Lut_in[plane][idx_image_size + hnode].g   = LUT_data;
@@ -5830,5 +6035,284 @@ MS_BOOL Decode_To_Mstar_Format_SIO(void *pDataInfo, BinOutputInfo *pbin_info)
     return TRUE;
 }
 #endif
+// } SIO End
+
+// { SIO start
+static MS_BOOL Gen_Sf_Signature_SIO(SIO_DEMURA_BIN_HEADER *phdr)
+{
+    char   strbuf[DEC_1024];
+    MS_U32 sample_crc32;
+    MS_U8  *buffer;
+    MS_S32 s32Ret = 0;
+
+    buffer = phdr->lut_buffer;
+    sample_crc32 = MDrv_CRC32_Cal_DeMura(buffer + SAMPLE_DAT_START, SAMPLE_DAT_LEN);
+    if (sample_crc32 == HEX_ALL)
+    {
+        UBOOT_ERROR("MDrv_CRC32_Cal_DeMura error\n");
+        return FALSE;
+    }
+    memset(strbuf, 0, sizeof(strbuf));
+    s32Ret = snprintf(strbuf, sizeof(strbuf)-1, "0x%x:0x%x", (unsigned int)phdr->HEADER_LUT_CHECKSUM, (unsigned int)sample_crc32);
+    if ((s32Ret < 0) || (s32Ret >= sizeof(strbuf)-1))
+    {
+        UBOOT_ERROR("size %d \n", s32Ret);
+        return FALSE;
+    }
+    Gen_Sf_Signature(strbuf, s32Ret);
+    return TRUE;
+}
+
+MS_BOOL If_Need_Decode_SIO(void)
+{
+    UBOOT_TRACE("IN\n");
+    if (init_spi_flash() != TRUE)
+    {
+        UBOOT_DEBUG("init_spi_flash error!\n");
+        return TRUE;
+    }
+#if defined(CONFIG_DEMURA_VENDOR_BACKLIGHT)
+    char *sig_str;
+    if (E_MS_UTIL_BIN_FILE_BACKLIGHT == get_demura_file())
+    {
+        sig_str = env_get(ENV_DEMURA_SIG_BL);
+    }
+    else
+    {
+        sig_str = env_get(ENV_DEMURA_SIG);
+    }
+#else
+    char *sig_str = env_get(ENV_DEMURA_SIG);
+#endif
+
+    if (sig_str == NULL)
+    {
+        UBOOT_DEBUG("Empty Board, should decoding data\n");
+        UBOOT_TRACE("OK\n");
+        return TRUE;
+    }
+    else
+    {
+        MS_U16 lut_checksum_sf;
+        MS_U32 lut_checksum_bd;
+        MS_U32 sample_crc32, cal_crc32;
+        MS_U8  buf[SAMPLE_DAT_LEN];
+        SIO_DEMURA_BIN_HEADER header;
+
+        memset(&header, 0, sizeof(header));
+        if (load_vendor_header_sio(&header) != TRUE)
+        {
+            UBOOT_ERROR("load_vendor_header Error\n");
+            dfree(header.hdr_buffer);
+            return FALSE;
+        }
+        if (parse_vendor_header_sio(&header) != TRUE)
+        {
+            UBOOT_ERROR("parse_vendor_header Error\n");
+            dfree(header.hdr_buffer);
+            return FALSE;
+        }
+
+        lut_checksum_sf = header.HEADER_LUT_CHECKSUM;
+
+        UBOOT_DEBUG("sig_str = %s\n", sig_str);
+        if (DEC_2 == sscanf(sig_str, "0x%x:0x%x", &lut_checksum_bd, &sample_crc32))
+        {
+            UBOOT_DEBUG("lut_checksum_sf = 0x%x\n", (uint)lut_checksum_sf);
+            UBOOT_DEBUG("lut_checksum_bd = 0x%x\n", (uint)lut_checksum_bd);
+            UBOOT_DEBUG("sample_crc32  = 0x%x\n",   (uint)sample_crc32);
+
+            if (read_spi_flash(buf, (SIO_LUT_START + SAMPLE_DAT_START), SAMPLE_DAT_LEN) == TRUE)
+            {
+                cal_crc32 = MDrv_CRC32_Cal_DeMura(buf, SAMPLE_DAT_LEN);
+                UBOOT_DEBUG("cal_crc32     = 0x%x\n", (uint)cal_crc32);
+                if ((sample_crc32 == cal_crc32) && (lut_checksum_sf == lut_checksum_bd))
+                {
+                    UBOOT_DEBUG("Data Match, No Need to decode again\n");
+                    UBOOT_TRACE("OK\n");
+                    dfree(header.hdr_buffer);
+                    return FALSE;
+                }
+            }
+        }
+        UBOOT_TRACE("OK\n");
+        dfree(header.hdr_buffer);
+        return TRUE;
+    }
+
+    UBOOT_TRACE("OK\n");
+    return FALSE;
+}
+
+static MS_BOOL SIO_Decode_To_Mstar_Format(SIO_DEMURA_BIN_HEADER *phdr, interface_info *pinfo)
+{
+    int idx_image_size;
+    MS_U8 *plut = (MS_U8 *)phdr->lut_buffer;
+    int v, h, p, LUT_data = 0, table_addr;
+
+    switch (phdr->HBlock)
+    {
+        case 4: pinfo->reg_dmc_h_block = 2; break;//  3 bit
+        case 8: pinfo->reg_dmc_h_block = 3; break;//  3 bit
+        case 16: pinfo->reg_dmc_h_block = 4; break;//  3 bit
+        default: return FALSE;
+    }
+
+    switch (phdr->VBlock)
+    {
+        case 4: pinfo->reg_dmc_v_block = 2; break;//  3 bit
+        case 8: pinfo->reg_dmc_v_block = 3; break;//  3 bit
+        case 16: pinfo->reg_dmc_v_block = 4; break;//  3 bit
+        default: return FALSE;
+    }
+    pinfo->reg_dmc_plane_num          = phdr->DEMURA_CTRL_REG_PLANE_NUM;         //  4 bit
+    pinfo->reg_dmc_rgb_mode           = 0;         //  1 bit
+    pinfo->reg_dmc_panel_h_size       = 3840;//H_node = H_size/H_block_size + 1;       // 13 bit
+    pinfo->reg_dmc_black_limit = phdr->DEMURA_CTRL_REG_LOW_R_LIMIT << 2; // 12 bit , format 10.2
+    pinfo->reg_dmc_plane_level1 = phdr->DEMURA_CTRL_REG_PLANE_LEVEL[0] << 2; // 12 bit , format 10.2
+    pinfo->reg_dmc_plane_level2 = phdr->DEMURA_CTRL_REG_PLANE_LEVEL[1] << 2; // 12 bit , format 10.2
+    pinfo->reg_dmc_plane_level3 = phdr->DEMURA_CTRL_REG_PLANE_LEVEL[2] << 2; // 12 bit , format 10.2
+    pinfo->reg_dmc_plane_level4 = phdr->DEMURA_CTRL_REG_PLANE_LEVEL[3] << 2; // 12 bit , format 10.2
+    pinfo->reg_dmc_plane_level5 = phdr->DEMURA_CTRL_REG_PLANE_LEVEL[4] << 2; // 12 bit , format 10.2
+    pinfo->reg_dmc_plane_level6 = phdr->DEMURA_CTRL_REG_PLANE_LEVEL[5] << 2; // 12 bit , format 10.2
+    pinfo->reg_dmc_plane_level7 = phdr->DEMURA_CTRL_REG_PLANE_LEVEL[6] << 2; // 12 bit , format 10.2
+    pinfo->reg_dmc_plane_level8 = phdr->DEMURA_CTRL_REG_PLANE_LEVEL[7] << 2; // 12 bit , format 10.2
+    pinfo->reg_dmc_white_limit = phdr->DEMURA_CTRL_REG_HIGH_R_LIMIT << 2; // 12 bit , format 10.2
+    pinfo->reg_dmc_dither_en = 0x1; //  2 bit , 0 : rounding , 1 : dither , 2~3 : truncate
+    pinfo->reg_dmc_dither_rst_e_4_frame = 0x0;         //  1 bit
+    pinfo->reg_dmc_dither_pse_rst_num = 0x0;         //  2 bit
+    pinfo->bROI_en                    = 0x0;
+    pinfo->iROI_hor_end_offset        = 0x0;
+    pinfo->iROI_hor_start_offset      = 0x0;
+    pinfo->iROI_ver_end_offset        = 0x0;
+    pinfo->iROI_ver_start_offset      = 0x0;
+
+    for (p = 0; p < phdr->DEMURA_CTRL_REG_PLANE_NUM; p++)
+    {
+       for (v = 0; v < phdr->VLutNum; v++)
+       {
+           for (h = 0; h < phdr->HLutNum ; h++)
+           {
+               // LUT index for the plane
+               idx_image_size = v * phdr->HLutNum + h;
+
+               table_addr = (v * SIO_DEMURA_U32_ALIGN_4BYTES(phdr->HLutNum) * phdr->DEMURA_CTRL_REG_PLANE_NUM) + (p * SIO_DEMURA_U32_ALIGN_4BYTES(phdr->HLutNum)) + h;
+               LUT_data = plut[table_addr + SIO_DEMURA_U32_SWAP_OFFSET(h)];
+               if (plut[table_addr + SIO_DEMURA_U32_SWAP_OFFSET(h)] >= 0x80)
+               {
+                   LUT_data -= 256;
+               }
+               //LUT_data = max(min(1023, LUT_data), 0);
+               //pinfo->Lut_in[p][idx_image_size].dbr   = (LUT_data) + phdr->DEMURA_CTRL_REG_PLANE_LEVEL[p];
+               //pinfo->Lut_in[p][idx_image_size].dbg   = (LUT_data) + phdr->DEMURA_CTRL_REG_PLANE_LEVEL[p];
+               //pinfo->Lut_in[p][idx_image_size].dbb   = (LUT_data) + phdr->DEMURA_CTRL_REG_PLANE_LEVEL[p];
+               //#if (defined (CONFIG_DEMURA_M7622) || defined (CONFIG_DEMURA_M7632))
+               //pinfo->Lut_in[p][idx_image_size].dbw   = (LUT_data) + phdr->DEMURA_CTRL_REG_PLANE_LEVEL[p];
+               //#endif
+
+               pinfo->Lut_in[p][idx_image_size].r   = (int)(LUT_data) + phdr->DEMURA_CTRL_REG_PLANE_LEVEL[p];
+               pinfo->Lut_in[p][idx_image_size].g   = (int)(LUT_data) + phdr->DEMURA_CTRL_REG_PLANE_LEVEL[p];
+               pinfo->Lut_in[p][idx_image_size].b   = (int)(LUT_data) + phdr->DEMURA_CTRL_REG_PLANE_LEVEL[p];
+               #if (defined (CONFIG_DEMURA_M7622) || defined (CONFIG_DEMURA_M7632))
+               pinfo->Lut_in[p][idx_image_size].w   = (int)(LUT_data) + phdr->DEMURA_CTRL_REG_PLANE_LEVEL[p];
+               #endif
+            }
+        }
+    }
+
+    // Sign the SIO dmc data !
+    Gen_Sf_Signature_SIO(phdr);
+
+    return TRUE;
+}
+
+MS_BOOL Decode_To_Mstar_Format_SIO(void *pDataInfo, BinOutputInfo *pbin_info)
+{
+    MS_BOOL bRet;
+    SIO_DEMURA_BIN_HEADER header;
+
+    // Parse header information
+    memset(&header, 0, sizeof(header));
+    if (load_vendor_header_sio(&header) != TRUE)
+    {
+        UBOOT_ERROR("load_vendor_header Error\n");
+        return FALSE;
+    }
+
+    if (parse_vendor_header_sio(&header) != TRUE)
+    {
+        UBOOT_ERROR("parse_vendor_header Error\n");
+        dfree(header.hdr_buffer);
+        header.hdr_buffer = NULL;
+        return FALSE;
+    }
+
+    if (load_vendor_lut_sio(&header) != TRUE)
+    {
+        UBOOT_ERROR("load_vendor_lut Error\n");
+        dfree(header.hdr_buffer);
+        header.hdr_buffer = NULL;
+        return FALSE;
+    }
+
+    //env_set(ENV_DEMURA_SIG, strbuf);
+
+    // Init Output message
+    pbin_info->HNode          = header.HLutNum;
+    pbin_info->VNode          = header.VLutNum;
+    pbin_info->LevelCount     = header.DEMURA_CTRL_REG_PLANE_NUM;
+    pbin_info->Blk_h_size     = header.HBlock;
+    pbin_info->Blk_v_size     = header.VBlock;
+    //dump_interface_info(pDataInfo);
+
+    bRet = Alloc_LutIn_Space(pDataInfo, pbin_info);
+    if (bRet == FALSE)
+    {
+        printf("Alloc_LutIn_Space error\n");
+        dfree(header.lut_buffer);
+        header.lut_buffer = NULL;
+        dfree(header.hdr_buffer);
+        header.hdr_buffer = NULL;
+        return FALSE;
+    }
+
+    // Decode Vendor data
+    bRet = SIO_Decode_To_Mstar_Format(&header, (interface_info *)pDataInfo);
+    if (bRet == FALSE)
+    {
+        printf("SIO_Decode_To_Mstar_Format error\n");
+        dfree(header.lut_buffer);
+        header.lut_buffer = NULL;
+        dfree(header.hdr_buffer);
+        header.hdr_buffer = NULL;
+        return FALSE;
+    }
+
+/*
+    #if defined (CONFIG_DEMURA_URSA13) || defined (CONFIG_DEMURA_URSA11)
+    MS_BOOL demura_enable[3]  = {TRUE, TRUE, TRUE};
+    #else
+    MS_BOOL demura_enable[4]  = {TRUE, TRUE, TRUE, TRUE};
+    #endif
+*/
+    pbin_info->reg_base_addr  =  0x7700;
+    pbin_info->project_id     =  ((MSTAR_CHIP_ID << DEC_16) + (1ULL << DEC_15) + EN_DEMURA_MULTI_SIO);
+    pbin_info->data_type      =  IC_DRAM;
+    pbin_info->Gain_type      =  10;
+    #if defined (CONFIG_DEMURA_URSA13) || defined (CONFIG_DEMURA_URSA11)
+    pbin_info->Sep_type       =  0;
+    #else
+    pbin_info->Sep_type       = 0;
+    #endif
+    pbin_info->Build_Date     =  0x19021814;
+
+    //memcpy(pbin_info->channel_enable, demura_enable, sizeof(demura_enable));
+    dfree(header.lut_buffer);
+    header.lut_buffer = NULL;
+    dfree(header.hdr_buffer);
+    header.hdr_buffer = NULL;
+    return TRUE;
+}
+
 // } SIO End
 

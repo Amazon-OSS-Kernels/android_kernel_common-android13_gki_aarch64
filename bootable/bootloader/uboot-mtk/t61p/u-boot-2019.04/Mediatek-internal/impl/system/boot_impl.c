@@ -14,6 +14,7 @@
 #include <standby_impl.h>
 #include <partition.h>
 #include <dm/ofnode.h>
+#include <utility.h>
 #if defined(CONFIG_MTK_PM)
 #include <mtk-pm.h>
 #endif
@@ -24,6 +25,9 @@
 #include <standby_mode.h>
 #include <iniutility.h>
 #endif
+#include <cli.h>
+#include <mtk_panel.h>
+#include <asm/gpio.h>
 
 #define CHECK_IR_OR_KEYPAD_DATA         15
 #define GET_IR_OR_KEYPAD_DATA           0x7FFF
@@ -43,11 +47,18 @@ int uboot_boot_mode = EN_BOOT_MODE_UNKNOWN;
 
 static bool bKeypadLongPress = false;
 static bool bPowerButtonPress = false;
+static bool bResetButtonPress = false;
 
 bool IsPowerButtonPressed(void)
 {
     return bPowerButtonPress;
 }
+
+bool IsResetButtonPressed(void)
+{
+    return bResetButtonPress;
+}
+
 #if defined(CONFIG_MT58XX_SARADC)
 #define KEYPAD_HOLD_VALUE               1100  // 1100 -> 1.1 seconds
 
@@ -163,6 +174,81 @@ static EN_BOOT_MODE get_upgrade_tigger_mode(void)
 
     UBOOT_TRACE("OK\n");
     return mode;
+}
+
+#define GPIO_NAME_PARENT "/reset-button-gpios-node"
+#define GPIO_NAME "reset-button-gpios"
+#define RESET_HOLD_VALUE_MS 5000
+#define RESET_HOLD_VALUE_INTER_MS 500
+static struct gpio_desc reset_ctrl={};
+
+bool check_reset_key_press(void)
+{
+    bool ret = false;
+
+    ret = (bool) dm_gpio_get_value(&reset_ctrl);
+    UBOOT_DEBUG("get gpio dtbo value = 0x%x\n", ret);
+    return ret;
+}
+
+void long_press_reset_key_detect(void)
+{
+    unsigned int pre_time = 0;
+    unsigned int cur_time = 0;
+    unsigned int interval = 0;
+    unsigned int tick = 0;
+    int ret = -1;
+    ofnode node;
+
+    UBOOT_TRACE("IN\n");
+    node = ofnode_path(GPIO_NAME_PARENT);
+    if (!ofnode_valid(node)) {
+        UBOOT_DEBUG("cannot get reset dts\n");
+        goto out;
+    }
+    gpio_request_by_name_nodev(node, GPIO_NAME, 0, &reset_ctrl, GPIOD_IS_IN);
+    if (!dm_gpio_is_valid(&reset_ctrl)) {
+        UBOOT_DEBUG("dm_gpio_is_valid = false\n");
+        goto out;
+    }
+    if(check_reset_key_press() == true) {
+        bResetButtonPress = true;
+        pre_time = get_timer(0);
+        UBOOT_INFO("Pressing the RESET KEY\n");
+        UBOOT_INFO("Ticking: ");
+        while (interval < RESET_HOLD_VALUE_MS) {
+            if (check_reset_key_press() != true) {
+                UBOOT_INFO("\nStop Pressing the RESET KEY\n");
+                bResetButtonPress = false;
+                dm_gpio_free(reset_ctrl.dev, &reset_ctrl);
+                goto out;
+            }
+            cur_time = get_timer(0);
+            interval = cur_time - pre_time;
+            if (tick != interval/RESET_HOLD_VALUE_INTER_MS) {
+                tick = interval/RESET_HOLD_VALUE_INTER_MS;
+                printf("#");
+            }
+        }
+        dm_gpio_free(reset_ctrl.dev, &reset_ctrl);
+        UBOOT_INFO("\nStart factory reset due to long pressing reset\n");
+        /* perform factory reset if long pressing reset key */
+        ret = wipe_user_data();
+        if (ret < 0) {
+            UBOOT_ERROR("Failed to perform factory reset after long pressing reset\n");
+            goto out;
+        }
+        if (run_command("reset", 0) != CMD_RET_SUCCESS) {
+            UBOOT_ERROR("Failed to reset.\n");
+            goto out;
+        }
+    } else {
+        dm_gpio_free(reset_ctrl.dev, &reset_ctrl);
+        UBOOT_INFO("No RESET KEY Press detected \n");
+    }
+out:
+    UBOOT_TRACE("OK\n");
+    return;
 }
 
 #if defined(CONFIG_BOOT_IR)
@@ -542,6 +628,7 @@ static void get_bootreason(void)
     char bootreason_kernel_panic[] = "androidboot.bootreason=kernel_panic";
     char bootreason_quiescent[] = "androidboot.bootreason=quiescent";
     char bootreason_reboot[] = "androidboot.bootreason=reboot";
+    char newstr[COMMAND_BUF_SIZE] = {0};
 
 #if (CONFIG_MTK_ANDROID_HEADER_VERSION > 3)
     char *quiescent = env_get("bootconfig");
@@ -568,6 +655,16 @@ static void get_bootreason(void)
         }
     }
     print_bootreason(boot_reason);
+    if (boot_reason == PM_BR_SECONDARY) {
+        int snprintf_len;
+
+        snprintf_len = snprintf(newstr, sizeof(newstr), "androidboot.wakeup_reason=%s", pm_get_wakeup_reason_str());
+        if (snprintf_len > COMMAND_BUF_SIZE) {
+            UBOOT_ERROR("The array size is too small(%d), snprintf fail\n", snprintf_len);
+        } else {
+            add_bootargs("androidboot.wakeup_reason", newstr, false);
+        }
+    }
 #endif
     UBOOT_TRACE("OK\n");
 
@@ -621,13 +718,13 @@ int upgrade_mode_check(void)
     if (boot_mode == EN_BOOT_MODE_USB_UPGRADE)
     {
         uboot_boot_mode = EN_BOOT_MODE_USB_UPGRADE;
-        ret = run_command("usb start;mtkupgrade usb ", 0);
+        ret = run_command("mtkupgrade usb ", 0);
     }
     else if (boot_mode == EN_BOOT_MODE_POWERKEYLONGPRESS || boot_mode == EN_BOOT_MODE_SDBOOTKEYPRESS)
     {
         uboot_boot_mode = EN_BOOT_MODE_USB_UPGRADE;
         UBOOT_DEBUG("Try to download the image in USB disk.\n");
-        if(run_command("usb start;mtkupgrade usb ", 0))
+        if(run_command("mtkupgrade usb ", 0))
         {
             UBOOT_DEBUG("No USB disk or no vaild image. Enter Recovery Mode.\n");
             uboot_boot_mode = EN_BOOT_MODE_RECOVERY;
@@ -1019,4 +1116,13 @@ bool is_fastboot_bootloader_mode(void)
         return false;
     }
     return false;
+}
+
+void jump_kernel_flow_status_check(void)
+{
+    if (mtk_is_panel_oled_locked() == true)
+    {
+        printf("%s %d Oled panel lock, into console loop\n", __func__, __LINE__);
+        cli_loop();
+    }
 }

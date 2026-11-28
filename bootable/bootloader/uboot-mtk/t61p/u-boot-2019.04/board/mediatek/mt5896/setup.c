@@ -5,7 +5,6 @@
 #include <idme.h>
 
 #include <MsTypes.h>
-#include <MsDebug.h>
 #include <fat.h>
 #include <string.h>
 #include <amzn_tv_common.h>
@@ -84,22 +83,22 @@ sbvc_result sboot_version_check(char *sboot_buf, int sboot_len, int partition_nu
 #elif defined(SBOOT_LASSEN_BOARD)
 	const char *device_name = "LASSEN";
 	const unsigned short version_bump = 0x13;
-#elif defined(SBOOT_ABC_BOARD)
-	const char *device_name = "ABC";
-	const unsigned short version_bump = 0;
-#elif defined(SBOOT_ABCEU_BOARD)
+#elif defined(SBOOT_abc123_BOARD)
+	const char *device_name = "abc123";
+	const unsigned short version_bump = 0x19;
+#elif defined(SBOOT_abc123EU_BOARD)
         const char *device_name = "COEU";
-        const unsigned short version_bump = 0;
-#elif defined(SBOOT_ABC_BOARD)
-	const char *device_name = "ABC";
+        const unsigned short version_bump = 0x17;
+#elif defined(SBOOT_abc123_BOARD)
+	const char *device_name = "abc123";
 	const unsigned short version_bump = 0;
-#elif defined(SBOOT_ABC_BOARD)
-	const char *device_name = "ABC";
+#elif defined(SBOOT_abc123_BOARD)
+	const char *device_name = "abc123";
 	const unsigned short version_bump = 0;
-#elif defined(SBOOT_ABC_BOARD)
-	const char *device_name = "ABC";
+#elif defined(SBOOT_abc123_BOARD)
+	const char *device_name = "abc123";
 	const unsigned short version_bump = 0x11;
-#elif defined(SBOOT_ABCEU_BOARD)
+#elif defined(SBOOT_abc123EU_BOARD)
 	const char *device_name = "GREU";
 	const unsigned short version_bump = 0x12;
 #else
@@ -108,7 +107,7 @@ sbvc_result sboot_version_check(char *sboot_buf, int sboot_len, int partition_nu
 #endif
 
 	// don't check sboot for non-secure device and T61P based devices
-#if (!defined(SBOOT_ABC_BOARD) && !defined(SBOOT_ABC_BOARD))
+#if (!defined(SBOOT_abc123_BOARD) && !defined(SBOOT_abc123_BOARD))
 	if (is_secure_cpu() == FALSE)
 #endif
 		return SBVC_MATCH;

@@ -21,6 +21,13 @@ config ROLLBACK_INDEX_IN_EFUSE
     help
         Enable EFuse read Function
 
+config ROLLBACK_INDEX_IN_RPMB
+    bool "Enable RPMB read"
+    default n
+    depends on OPTEE
+    help
+        Enable RPMB read Function
+
 menu "DTB Overlay"
 
 config DTB_OVERLAY_FOR_UBOOT_DTB
@@ -131,5 +138,11 @@ config ENABLE_CUST_IC_UPDATE
 	default n
 	help
 	  Enable cust ic update.
+
+config AMZN_FEATURE_QHB_BOOT
+    bool "Enable AMZ qhb mode"
+    default n
+    help
+      Enabling this option to open quiescent mode
 
 endmenu		# Mediatek

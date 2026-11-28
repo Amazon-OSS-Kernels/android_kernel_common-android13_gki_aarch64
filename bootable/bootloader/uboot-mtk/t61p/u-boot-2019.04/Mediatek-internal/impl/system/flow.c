@@ -53,7 +53,7 @@ int do_basic_command_register(void)
     mtk_add_command_table("propagate_mmap_filename", 0, BEFORE_CONSOLE_INPUT);
     mtk_add_command_table("setup_kernelcore_size", 0, BEFORE_CONSOLE_INPUT);
     mtk_add_command_table("keypadlongdetect", 0, AFTER_UBOOT_INIT);
-
+    mtk_add_command_table("resetkeylongdetect",0,AFTER_UBOOT_INIT);
     mtk_add_command_table("panel_pre_init", 0, BEFORE_CONSOLE_INPUT);
 #ifndef CONFIG_MULTICORES_PLATFORM
 #ifdef CONFIG_MTK_PANEL
@@ -61,6 +61,15 @@ int do_basic_command_register(void)
     mtk_add_command_table("panel_enable 1", 0, BEFORE_CONSOLE_INPUT);
 #endif
 #endif
+
+#ifdef CONFIG_MULTICORES_PLATFORM
+#if !defined(CONFIG_BOOTPMU_EARLY)
+#if defined(CONFIG_MTK_PMU)
+    mtk_add_command_table("boot_pmu", 0, BEFORE_CONSOLE_INPUT);
+#endif
+#endif
+#endif
+
 #ifdef CONFIG_OAD_UPGRADE
     mtk_add_command_table("check_upgrade_mode", 0, AFTER_CONSOLE_INPUT);
 #endif
@@ -126,6 +135,8 @@ int do_after_uboot_init(void)
 
 int do_before_console_input(void)
 {
+    mtk_add_command_table("oled_panel_err_cnt_clear", 0, BEFORE_CONSOLE_INPUT);
+
     mtk_run_command_table(BEFORE_CONSOLE_INPUT);
 #ifdef CONFIG_MULTICORES_PLATFORM
     do_before_console_input_task_create();

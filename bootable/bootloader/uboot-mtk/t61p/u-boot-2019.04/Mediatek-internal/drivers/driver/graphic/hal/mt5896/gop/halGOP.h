@@ -1,6 +1,6 @@
-/* SPDX-License-Identifier: (GPL-2.0 OR BSD-3-Clause) */
+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause) */
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #ifndef _HAL_GOP_H_
@@ -83,7 +83,7 @@
 #define HAL_GOP_BankOffset(pGOPHalLocal)        ((pGOPHalLocal)->bank_offset)
 
 #ifndef GOP_MIU0_LENGTH
-#define GOP_MIU0_LENGTH                         HAL_MIU1_BASE
+#define GOP_MIU0_LENGTH                         0xFFFFFFFFFFFFFFFFUL
 #endif
 
 #define GOP_PD_T3D                          (0x0UL)

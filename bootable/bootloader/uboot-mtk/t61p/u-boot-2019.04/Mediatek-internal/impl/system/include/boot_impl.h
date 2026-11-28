@@ -51,6 +51,7 @@ typedef enum
 #if defined(CONFIG_MT58XX_SARADC)
 void long_press_sar_key_detect(void);
 #endif
+void long_press_reset_key_detect(void);
 int get_boot_mode_flag(void);
 int boot_mode_check(void);
 int upgrade_mode_check(void);
@@ -62,4 +63,5 @@ int set_recovery(void);
 int wipe_user_data(void);
 int wipe_user_data_in_uboot(void);
 bool is_fastboot_bootloader_mode(void);
+void jump_kernel_flow_status_check(void);
 #endif

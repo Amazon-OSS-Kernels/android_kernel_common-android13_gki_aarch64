@@ -146,6 +146,17 @@ config SPI_FLASH_XMC
 	  Add support for various XMC (Wuhan Xinxin Semiconductor
 	  Manufacturing Corp.) SPI flash chips (XM25xxx)
 
+config SPI_FLASH_BOYA
+        bool "BOYA SPI flash support"
+        help
+          Add support for various BOYA (Boya MicroelectronicsMemory
+          Series.) SPI flash chips (BY25xx)
+
+config SPI_FLASH_FUDAN
+        bool "FUDAN SPI flash support"
+        help
+          Add support for various FUDAN (Shanghai Fudan Microelectronics
+          Series.) SPI flash chips (FMxxxx)
 endif
 
 config SPI_FLASH_USE_4K_SECTORS
@@ -158,7 +169,7 @@ config SPI_FLASH_USE_4K_SECTORS
 	  to erasing whole blocks (32/64 KiB).
 	  Changing a small part of the flash's contents is usually faster with
 	  small sectors. On the other hand erasing should be faster when using
-	  64 KiB block instead of 16 × 4 KiB sectors.
+	  64 KiB block instead of 16 ? 4 KiB sectors.
 
 	  Please note that some tools/drivers/filesystems may not work with
 	  4096 B erase size (e.g. UBIFS requires 15 KiB as a minimum).

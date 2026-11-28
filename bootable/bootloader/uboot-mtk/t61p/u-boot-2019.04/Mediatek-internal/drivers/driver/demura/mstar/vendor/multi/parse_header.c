@@ -1,58 +1,3 @@
-/* SPDX-License-Identifier: GPL-2.0-only OR BSD-3-Clause */
-/******************************************************************************
- * Copyright Statement:
- *
- * This file is provided under a dual license.  When you use or
- * distribute this software, you may choose to be licensed under
- * version 2 of the GNU General Public License ("GPLv2 License")
- * or BSD License.
- *
- * GPLv2 License
- *
- * Copyright(C) 2019-2023 MediaTek Inc.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of version 2 of the GNU General Public License as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See http://www.gnu.org/licenses/gpl-2.0.html for more details.
- *
- * BSD LICENSE
- *
- * Copyright(C) 2019-2023 MediaTek Inc.
- * All rights reserved.
- *
- * Redistribution and use in source and binary forms, with or without
- * modification, are permitted provided that the following conditions
- * are met:
- *
- *  * Redistributions of source code must retain the above copyright
- *    notice, this list of conditions and the following disclaimer.
- *  * Redistributions in binary form must reproduce the above copyright
- *    notice, this list of conditions and the following disclaimer in
- *    the documentation and/or other materials provided with the
- *    distribution.
- *  * Neither the name of the copyright holder nor the names of its
- *    contributors may be used to endorse or promote products derived
- *    from this software without specific prior written permission.
- *
- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
- * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
- * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
- * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
- * HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
- * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
- * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
- * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
- * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- *
- *****************************************************************************/
-
 #include <command.h>
 #include <common.h>
 #include <malloc.h>
@@ -1761,4 +1706,192 @@ MS_BOOL load_vendor_lut_boe_eswin(BOE_ESWIN_Demura_Header *phdr)
         return TRUE;
     }
     return FALSE;
+}
+
+
+// { SIO
+MS_BOOL load_vendor_header_sio(SIO_DEMURA_BIN_HEADER *phdr)
+{
+    MS_U8 *buffer = (MS_U8 *)dmalloc(SIO_HEADER_LEN);
+
+    if (buffer == NULL)
+    {
+        UBOOT_ERROR("In %s, malloc 0x%x byte failed!\n", __FUNCTION__, (unsigned int)SIO_HEADER_LEN);
+        return FALSE;
+    }
+
+    MS_BOOL bRet = read_spi_flash(buffer, SIO_HEADER_START, SIO_HEADER_LEN);
+    if (bRet == FALSE)
+    {
+        UBOOT_ERROR("Read CSOT_HIMAX Header from spi flash failed !\n");
+        dfree(buffer);
+        return FALSE;
+    }
+
+    phdr->hdr_buffer = buffer;
+    return TRUE;
+}
+
+MS_BOOL parse_vendor_header_sio(SIO_DEMURA_BIN_HEADER *phdr)
+{
+    MS_U8  *pdata = phdr->hdr_buffer;
+    MS_U32 *pHeader = (MS_U32 *)phdr->hdr_buffer;
+    MS_U8 bBigEndian = SIO_DEMURA_IS_BIG_ENDIAN(pdata);
+    MS_U16 tmp;
+    MS_U32 u32RegChkSum = 0;
+    MS_U8 *pu8Reg = (MS_U8 *) (&pHeader[SIO_VD_CTRL_REGISTER]);
+    phdr->lut_buffer = NULL;
+    phdr->lut_offset = SIO_HEADER_LEN;
+    phdr->lut_length = 0;
+    phdr->HEADER_REG_SIZE = SIO_DEMURA_U32_TO_U32(bBigEndian, pHeader[SIO_HEADER_REG_SIZE]);
+    phdr->HEADER_REG_CHECKSUM = SIO_DEMURA_U32_TO_U32(bBigEndian, pHeader[SIO_HEADER_REG_CHKSUM]);
+    phdr->HEADER_LUT_SIZE = SIO_DEMURA_U32_TO_U32(bBigEndian, pHeader[SIO_HEADER_LUT_SIZE]);
+    phdr->HEADER_LUT_CHECKSUM = SIO_DEMURA_U32_TO_U32(bBigEndian, pHeader[SIO_HEADER_LUT_CHKSUM]);
+    phdr->HEADER_VD_CTRL = SIO_DEMURA_U32_TO_U32(bBigEndian, pHeader[SIO_VD_CTRL_REGISTER]);
+    SIO_DEMURA_U32_TO_U16(bBigEndian, pHeader[SIO_REG_BLOCK_SIZE], tmp, phdr->DEMURA_CTRL_REG_BLOCK_SIZE);
+    SIO_DEMURA_U32_TO_U8_AND_U16(bBigEndian, pHeader[SIO_REG_PLANE_NUM],
+        tmp, tmp, phdr->DEMURA_CTRL_REG_PLANE_NUM);
+    SIO_DEMURA_U32_TO_U16(bBigEndian, pHeader[SIO_REG_LOW_R_LIMIT],
+        phdr->DEMURA_CTRL_REG_LOW_R_LIMIT, tmp);
+    SIO_DEMURA_U32_TO_U16(bBigEndian, pHeader[SIO_REG_PLANE_R0_LIMIT],
+        tmp, phdr->DEMURA_CTRL_REG_PLANE_LEVEL[0]);
+    SIO_DEMURA_U32_TO_U16(bBigEndian, pHeader[SIO_REG_PLANE_R1_LIMIT],
+        phdr->DEMURA_CTRL_REG_PLANE_LEVEL[1],
+        phdr->DEMURA_CTRL_REG_PLANE_LEVEL[2]);
+    SIO_DEMURA_U32_TO_U16(bBigEndian, pHeader[SIO_REG_PLANE_R1_LIMIT + 1],
+        phdr->DEMURA_CTRL_REG_PLANE_LEVEL[3],
+        phdr->DEMURA_CTRL_REG_PLANE_LEVEL[4]);
+    SIO_DEMURA_U32_TO_U16(bBigEndian, pHeader[SIO_REG_PLANE_R1_LIMIT + 2],
+        phdr->DEMURA_CTRL_REG_PLANE_LEVEL[5],
+        phdr->DEMURA_CTRL_REG_PLANE_LEVEL[6]);
+    SIO_DEMURA_U32_TO_U16(bBigEndian, pHeader[SIO_REG_PLANE_R7_LIMIT],
+        phdr->DEMURA_CTRL_REG_PLANE_LEVEL[7], tmp);
+    SIO_DEMURA_U32_TO_U16(bBigEndian, pHeader[SIO_REG_HIGH_R_LIMIT],
+        tmp, phdr->DEMURA_CTRL_REG_HIGH_R_LIMIT);
+
+    if (phdr->HEADER_REG_SIZE != 0x200)
+    {
+        return FALSE;
+    }
+
+    //calcultion bin header checksum
+    u32RegChkSum = 0;
+    for (tmp = 0; tmp < phdr->HEADER_REG_SIZE; tmp += 2)
+    {
+        u32RegChkSum += (((MS_U16)pu8Reg[tmp]) << 8) | pu8Reg[tmp + 1];
+    }
+    u32RegChkSum = 0xFFFF & u32RegChkSum;
+    UBOOT_TRACE("u32RegChkSum=0x%04x, HEADER_REG_CHECKSUM=0x%04x\n", u32RegChkSum, phdr->HEADER_REG_CHECKSUM);
+
+    if (phdr->HEADER_REG_CHECKSUM != u32RegChkSum) // chk twice due to no answer from cus
+    {
+        UBOOT_ERROR("bin header checksum not match u32RegChkSum=0x%04x, HEADER_REG_CHECKSUM=0x%04x\n", u32RegChkSum, phdr->HEADER_REG_CHECKSUM);
+    }
+
+     // size check
+    switch (phdr->DEMURA_CTRL_REG_BLOCK_SIZE)
+    {
+        case 0:
+            phdr->HBlock     = 2;
+            phdr->VBlock     = 32;
+            break;
+        case 1:
+            phdr->HBlock     = 4;
+            phdr->VBlock     = 4;
+            break;
+        case 2:
+            phdr->HBlock     = 4;
+            phdr->VBlock     = 8;
+            break;
+        case 3:
+            phdr->HBlock     = 4;
+            phdr->VBlock     = 16;
+            break;
+        case 4:
+            phdr->HBlock     = 8;
+            phdr->VBlock     = 4;
+            break;
+        case 5:
+            phdr->HBlock     = 8;
+            phdr->VBlock     = 8;
+            break;
+        case 6:
+            phdr->HBlock     = 16;
+            phdr->VBlock     = 4;
+            break;
+        case 7:
+            phdr->HBlock     = 32;
+            phdr->VBlock     = 2;
+            break;
+        default:
+            UBOOT_ERROR("Error block size\n");
+            phdr->HBlock     = 1;
+            phdr->VBlock     = 1;
+            break;
+    }
+    phdr->HLutNum = (3840 / phdr->HBlock) + 1;
+    phdr->VLutNum = (2160 / phdr->VBlock) + 1;
+#if DGB_DEMURA_VENDOR_LOG
+    {
+        int i = 0;
+        UBOOT_TRACE("BLOCK:%u x %u\n", phdr->HBlock, phdr->VBlock);
+        UBOOT_TRACE("LutNum:%u x %u\n", phdr->HLutNum, phdr->VLutNum);
+        UBOOT_TRACE("HEADER_REG_SIZE:0x%x\n", phdr->HEADER_REG_SIZE);
+        UBOOT_TRACE("HEADER_REG_CHECKSUM:0x%x\n", phdr->HEADER_REG_CHECKSUM);
+        UBOOT_TRACE("HEADER_LUT_SIZE:0x%x\n", phdr->HEADER_LUT_SIZE);
+        UBOOT_TRACE("HEADER_LUT_CHECKSUM:0x%x\n", phdr->HEADER_LUT_CHECKSUM);
+        UBOOT_TRACE("HEADER_VD_CTRL:0x%x\n", phdr->HEADER_VD_CTRL);
+        UBOOT_TRACE("DEMURA_CTRL_REG_BLOCK_SIZE:0x%x\n", phdr->DEMURA_CTRL_REG_BLOCK_SIZE);
+        UBOOT_TRACE("DEMURA_CTRL_REG_PLANE_NUM:0x%x\n", phdr->DEMURA_CTRL_REG_PLANE_NUM);
+        UBOOT_TRACE("DEMURA_CTRL_REG_LOW_R_LIMIT:0x%x\n", phdr->DEMURA_CTRL_REG_LOW_R_LIMIT);
+        UBOOT_TRACE("DEMURA_CTRL_REG_HIGH_R_LIMIT:0x%x\n", phdr->DEMURA_CTRL_REG_HIGH_R_LIMIT);
+        for (i = 0; i < SIO_DEMURA_MAX_PLANE; i++)
+        {
+            UBOOT_TRACE("plane[%2u]:0x%x\n", i, phdr->DEMURA_CTRL_REG_PLANE_LEVEL[i]);
+        }
+    }
+#endif
+
+    return TRUE;
+}
+
+MS_BOOL load_vendor_lut_sio(SIO_DEMURA_BIN_HEADER *phdr)
+{
+    MS_U8  *lut_buf = NULL;
+    MS_U32 tmp;
+    MS_U32 u32lutChkSum = 0;
+
+    UBOOT_TRACE("load_vendor_lut_sio %x,%X\n", phdr->lut_length, phdr->HEADER_LUT_SIZE);
+
+    lut_buf = dmalloc(phdr->HEADER_LUT_SIZE);
+    CHECK_DMALLOC_SPACE(lut_buf, (unsigned int)phdr->HEADER_LUT_SIZE);
+    if (read_spi_flash(lut_buf, SIO_LUT_START, phdr->HEADER_LUT_SIZE) == FALSE)
+    {
+        UBOOT_ERROR("Read ROKU Lut from spi flash failed !\n");
+        dfree(lut_buf);
+        return FALSE;
+    }
+
+    UBOOT_TRACE("=====SIO LUT CRC IN=====\n");
+
+    //calcultion bin header checksum
+    u32lutChkSum = 0;
+    for (tmp = 0; tmp < (phdr->HEADER_LUT_SIZE); tmp += 2)
+    {
+        u32lutChkSum += (((MS_U16)lut_buf[tmp]) << 8) | lut_buf[tmp + 1];
+    }
+    u32lutChkSum = 0xFFFF & u32lutChkSum;
+
+    UBOOT_TRACE("u32lutChkSum=0x%04x, LUT_CHECKSUM=0x%04x\n", u32lutChkSum, phdr->HEADER_LUT_CHECKSUM);
+
+    if (u32lutChkSum != phdr->HEADER_LUT_CHECKSUM)
+    {
+        UBOOT_ERROR("BOE ESWIN LUT CRC FAIL %x %x\n", u32lutChkSum, phdr->HEADER_LUT_CHECKSUM);
+        dfree(lut_buf);
+        return FALSE;
+    }
+    UBOOT_TRACE("=====SIO LUT CRC OK=====\n");
+    phdr->lut_buffer = lut_buf;
+
+    return TRUE;
 }

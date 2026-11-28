@@ -34,6 +34,19 @@
 
 #include "idme.h"
 
+#if defined(UFBL_FEATURE_UNLOCK)
+#include <amzn_unlock.h>
+#endif
+#if defined(UFBL_FEATURE_SECURE_BOOT)
+#include <amzn_secure_boot.h>
+#endif
+#if defined(UFBL_FEATURE_TEMP_UNLOCK)
+#include <amzn_temp_unlock.h>
+#endif
+#if defined(UFBL_FEATURE_ONETIME_UNLOCK)
+#include <amzn_onetime_unlock.h>
+#endif
+
 #if !defined(UFBL_TESTS) && \
 	!defined(UFBL_PLATFORM_IMX) && \
 	!defined(UFBL_PROJ_ABC)
@@ -173,6 +186,56 @@ static int idme_null_func(void)
 	return 0;
 }
 
+/*
+ * Determine if the variable contents are being changed. This will help reduce the amount of
+ * IDME writes during a boot sequence by avoding re-writing the same contents.
+ *
+ * Returns 'true' if the contents are changing or we fail to even perform the memory comparison.
+ * Returns 'false' if the memory comparison shows a match for the entire variables size.
+ */
+static bool idme_variable_changed(const char *name, const char *value, unsigned int length, void *data)
+{
+	struct idme_desc *desc;
+	char *temp, *orig;
+	bool changed = true;
+
+	/* If cannot get descriptor, consider it changed */
+	if (!idme_get_item_desc || !idme_get_var) {
+		return true;
+	}
+
+	/* Need to identify the item's total size */
+	desc = idme_get_item_desc(data, (char *)name);
+	if (!desc) {
+		return true;
+	}
+
+	/* temp will hold the new values, zero-padded to the item length */
+	temp = (char *)calloc(1, desc->size);
+	if (!temp) {
+		return true;
+	}
+	memcpy(temp, value, MIN(desc->size, length));
+
+	/* orig will hold the current IDME item's contents */
+	orig = (char *)malloc(desc->size);
+	if (!orig) {
+		goto exit;
+	}
+
+	if (idme_get_var(name, orig, desc->size, data) != 0) {
+		goto exit;
+	}
+
+	changed = memcmp(temp, orig, desc->size) != 0;
+
+exit:
+	free(temp);
+	free(orig);
+
+	return changed;
+}
+
 int idme_device_tree_initialize(void *fdt)
 {
 	if (idme_init_dev_tree) {
@@ -231,6 +294,10 @@ int idme_update_var_ex(const char *name, const char *value, unsigned int length)
 	}
 
 	if (idme_update_var) {
+		if (!idme_variable_changed(name, value, length, pidme_data)) {
+			dprintf(INFO, "IDME: %s unchanged, skip write\n", name);
+			return 0;
+		}
 		if (idme_update_var(name, value, length, pidme_data)) {
 			dprintf (CRITICAL,
 			"Error IDME: updating field %s failed", name);
@@ -249,12 +316,36 @@ int idme_update_var_ex(const char *name, const char *value, unsigned int length)
 		return -1;
 	}
 }
+
+/**
+* Check if our device is in a 'locked' state. This is a wrapper around
+* platform-specific code, since each platform may store the 'locked' state in a
+* different way.
+*
+* @return 0 if unlocked, 1 if locked.
+*/
+static inline int amzn_target_is_locked_production_device(void) {
+#if defined(UFBL_FEATURE_SECURE_BOOT) && defined(UFBL_FEATURE_UNLOCK)
+	return (AMZN_PRODUCTION_DEVICE == amzn_target_device_type()
+			&& (!amzn_target_is_unlocked())
+#if defined(UFBL_FEATURE_TEMP_UNLOCK)
+			&& (!amzn_target_is_temp_unlocked())
+#endif
+#if defined(UFBL_FEATURE_ONETIME_UNLOCK)
+			&& (!amzn_target_is_onetime_unlocked())
+#endif
+			);
+#else
+	return 0;
+#endif
+}
 /**
 * @brief increments the bootcount
 *
 *Reads the IDME data bootcount from the stored IDME data, increments it by 1 and
 *stores it back. Prints the value of increased value of bootcount in debugging logs
 *This function is not idempotent. Must be called from bootloader only once.
+*Note: This function does nothing in production mode.
 */
 void idme_boot_info(void)
 {
@@ -264,6 +355,10 @@ void idme_boot_info(void)
 	char boot_count_str[9];
 	unsigned int value = 0;
 
+	if (amzn_target_is_locked_production_device()) {
+		dprintf(CRITICAL, "not update idme in prod device \n");
+		return;
+	}
 	memset(boot_count_str, 0, sizeof(boot_count_str));
 
 	/* get the bootcount */
@@ -756,10 +851,11 @@ void idme_fastboot_register(void)
         defined(UFBL_PROJ_ABC) || \
         defined(UFBL_PROJ_ABCT) || \
 	defined(UFBL_PROJ_abc123) || \
-	defined(UFBL_PROJ_ABC) || \
 	defined(UFBL_PROJ_abc123) || \
-	defined(UFBL_PROJ_ABC) || \
-	defined(UFBL_PROJ_ABC) || \
+	defined(UFBL_PROJ_abc123) || \
+	defined(UFBL_PROJ_abc123) || \
+	defined(UFBL_PROJ_abc123) || \
+	defined(UFBL_PROJ_abc123) || \
 	defined(UFBL_PROJ_ABC) || \
 	defined(UFBL_PROJ_ABC)
 	fastboot_register("oem idme", cmd_idme, TRUE, FALSE);

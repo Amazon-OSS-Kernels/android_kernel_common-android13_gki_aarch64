@@ -28,8 +28,9 @@ void mmap_dt_parser(struct fdt_content *fdt_data, void *out, const char *field_t
 void jpd_dt_parser(struct fdt_content *fdt_data, void *out, const char *field_target);
 void gop_dt_parser(struct fdt_content *fdt_data, void *out, const char *field_target);
 void pwm_dt_parser(struct fdt_content *fdt_data, void *out, const char *field_target);
-void cus_panel_dt_parser(struct fdt_content *fdt_data, void *out, const char *field_target);
 void panel_dt_parser(struct fdt_content *fdt_data, void *out, const char *field_target);
+void cus_panel_dt_parser(struct fdt_content *fdt_data, void *out, const char *field_target);
+void cus_demura_dt_parser(struct fdt_content *fdt_data, void *out, const char *field_target);
 #ifdef CONFIG_ENABLE_CUST_IC_UPDATE
 void cust_pmic_dt_parser(struct fdt_content *fdt_data, void *out, const char *field_target);
 void cust_pgamma_dt_parser(struct fdt_content *fdt_data, void *out, const char *field_target);
@@ -42,6 +43,7 @@ void cust_levelshift_sub_dt_parser(struct fdt_content *fdt_data, void *out, cons
 void cust_vcomic_sub_dt_parser(struct fdt_content *fdt_data, void *out, const char *field_target);
 
 void cust_tcon_dt_parser(struct fdt_content *fdt_data, void *out, const char *field_target);
+void cust_oled_dt_parser(struct fdt_content *fdt_data, void *out, const char *field_target);
 #endif
 void panel_spi_bus_info_dt_parser(struct fdt_content *fdt_data, void *out, const char *field_target);
 void ldm_dt_parser(struct fdt_content *fdt_data, void *out, const char *field_target);

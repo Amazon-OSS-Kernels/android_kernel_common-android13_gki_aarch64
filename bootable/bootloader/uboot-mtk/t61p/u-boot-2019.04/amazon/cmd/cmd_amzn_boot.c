@@ -13,12 +13,53 @@
 #define CMD_BUF                 128
 #define GWIN_WIDTH              720
 #define GWIN_HEIGHT             576
-#define GRAPHIC_X               30
-#define GRAPHIC_Y               30
+#define GRAPHIC_X               "30"
+#define GRAPHIC_Y               "30"
 #define BG_GREEN                "0x80008000"
 #define BG_RED                  "0x80800000"
+#define TXT_BLACK               "0x30000000"
+#define TXT_WHITE               "0xFFFFFFFF"
 
 int amzn_diag_fos_transition = 0;
+
+#ifdef CONFIG_TRANS_SCREEN_CUSTOMIZED
+#include <amzn_tv_common.h>
+#define BOARDID_LEN 16
+enum board_revision {
+	PROTO = 48,
+	HVT,
+	EVT,
+	DVT,
+	PVT,
+	INVALID
+};
+int get_board_revision(void)
+{
+	char board_id[BOARDID_LEN + 1] = "\0";
+	const int ret = idme_get_var_external("board_id", board_id, BOARDID_LEN);
+	if (ret || strlen(board_id) != BOARDID_LEN)
+		return INVALID;
+	return board_id[7];
+}
+void trans_screen_factory_customized(char **bg_color, char **disp_txt, char **txt_color, char **graphic_x, char **graphic_y)
+{
+	#define FACTORY_NAME_VAR_SIZE 16
+	char factory_name[FACTORY_NAME_VAR_SIZE] = "\0";
+	idme_get_oem_data_field("fac=", factory_name, FACTORY_NAME_VAR_SIZE);
+	if (strcmp(factory_name, "")) {
+		if (!strcmp(factory_name, "hisense")) {
+			if ((get_board_revision() != PVT) || ((get_board_revision() == PVT) && target_is_production()))
+			{
+				*bg_color = BG_GREEN;
+				*disp_txt = "OK";
+				*txt_color = TXT_WHITE;
+				*graphic_x = GRAPHIC_X;
+				*graphic_y = GRAPHIC_Y;
+			}
+		}
+	}
+}
+#endif
 
 /* The graphics code only works if called later in the init
  * sequence, not in init_idme. */
@@ -28,6 +69,9 @@ int initr_diag_fos_trans_screen(void)
 	char buffer[CMD_BUF]="\0";
 	char *bg_color;
 	char *disp_txt;
+	char *txt_color = TXT_BLACK;
+	char *graphic_x = "290";
+	char *graphic_y = "250";
 
         if (amzn_diag_fos_transition == 0) return 0;
 
@@ -44,6 +88,9 @@ int initr_diag_fos_trans_screen(void)
 		disp_txt = "UNLOCKED";
 		printf("  device is [UNLOCKED]\n");
 	}
+#ifdef CONFIG_TRANS_SCREEN_CUSTOMIZED
+	trans_screen_factory_customized(&bg_color, &disp_txt, &txt_color, &graphic_x, &graphic_y);
+#endif
 
 	memset(buffer, 0 , CMD_BUF);
 	snprintf(buffer, CMD_BUF, "  draw_rect %d %d %d %d %s", 0, 0, GWIN_WIDTH, GWIN_HEIGHT, bg_color);
@@ -51,7 +98,7 @@ int initr_diag_fos_trans_screen(void)
 	run_command(buffer, 0);
 
 	memset(buffer, 0 , CMD_BUF);
-	snprintf(buffer, CMD_BUF, "  draw_string %d %d 0x300000000 0 %s", 290, 250, disp_txt);
+	snprintf(buffer, CMD_BUF, "  draw_string %s %s %s 0 %s", graphic_x, graphic_y, txt_color, disp_txt);
 	printf("%s\n", buffer);
 	run_command(buffer, 0);
 

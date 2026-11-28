@@ -8,28 +8,56 @@
 #include <utility.h>
 #include <unlock_pub_key.h>
 #include <amzn_tv_secure_boot.h>
-#include <program_efuse_rollback_index.h>
 #include <spinlock.h>
+
+#if (CONFIG_ROLLBACK_INDEX_IN_EFUSE == 1)
+#include <program_efuse_rollback_index.h>
+#endif
+#if (CONFIG_ROLLBACK_INDEX_IN_RPMB == 1)
+#include <program_rpmb_rollback_index.h>
+#endif
+
 extern int secure_is_tee_fail(void);
 extern unsigned int CountBitsFromU32(unsigned int val);
 extern unsigned int EFuseBitsToVersion(unsigned int val, unsigned int *Is_Inconsistent);
 //workaround for emmc cmd sequence broken issue
 extern smp_spin_lock_t g_amzn_lock;
 
-int anti_rollback_enabled(void)
+anti_rollback_status_type anti_rollback_enabled(void)
 {
-	/* In case that anti-rollback feature enabling bit is unset */
-	/* where anti-rollback feature is enabled by default */
-	unsigned int enabling_bit = 1;
+	unsigned int enabling_bit = 0;
+	static anti_rollback_status_type anti_rollback_status = AR_NOT_INITED;
 
+#if (CONFIG_ROLLBACK_INDEX_IN_EFUSE == 1)
 	if (get_efuse_rollback_enabling_bit(&enabling_bit) == 0) {
-		if (!enabling_bit) {
-			return 0;
-		}
-	} else
-		printf("reading AR efuse failed\n");
+		anti_rollback_status |= (enabling_bit ? AR_ENABLED_EFUSE : 0);
+	} else {
+		UBOOT_ERROR("Reading AR efuse failed\n");
+		goto ar_failed;
+	}
+#endif
 
-	return 1;
+#if (CONFIG_ROLLBACK_INDEX_IN_RPMB == 1)
+	if (get_rpmb_rollback_enabling_bit(&enabling_bit) == 0) {
+		anti_rollback_status |= (enabling_bit ? AR_ENABLED_RPMB : 0);
+		UBOOT_INFO("[%s] RPMB AR enabling_bit:%d\n", __func__, enabling_bit);
+	} else {
+		UBOOT_ERROR("Reading AR RPMB failed\n");
+		goto ar_failed;
+	}
+#endif
+
+	if (anti_rollback_status == AR_NOT_INITED)
+		anti_rollback_status = AR_DISABLED;
+
+	UBOOT_INFO("[%s] anti_rollback_status:%d\n", __func__, (unsigned)anti_rollback_status);
+	return anti_rollback_status;
+
+ar_failed:
+	/* Reading anti-rollback flag is failed and it's assumed as anti-rollback is enabled */
+	anti_rollback_status = AR_ENABLED_ASSUMED;
+	UBOOT_ERROR("[%s] anti_rollback_status:%d\n", __func__, (unsigned)anti_rollback_status);
+	return anti_rollback_status;
 }
 
 #if defined(UFBL_FEATURE_REPLAY_PROTECTED_UNLOCK)
@@ -46,8 +74,9 @@ int anti_rollback_enabled(void)
 
 int amzn_target_device_type(void)
 {
-	if (anti_rollback_enabled())
+	if ((anti_rollback_enabled() & (AR_ENABLED_EFUSE|AR_ENABLED_RPMB|AR_ENABLED_ASSUMED)) != AR_NOT_INITED) {
 		return AMZN_PRODUCTION_DEVICE;
+	}
 
 	return AMZN_ENGINEERING_DEVICE;
 }
@@ -65,11 +94,6 @@ int amzn_target_is_unlocked(void)
 {
 #if defined(UFBL_FEATURE_UNLOCK)
 	unsigned char signed_code[SIGNED_UNLOCK_CODE_LEN] = { 0 };
-
-#if defined(SBOOT_ABC_BOARD)
-	/* For reference platform ABC, we don't need lock/unlock */
-	return 1;
-#endif
 
 	if (!idme_get_var_external((const char *)"unlock_code", (char *)signed_code, sizeof(signed_code)) &&
 		!amzn_verify_unlock((void*)signed_code, sizeof(signed_code))) {
@@ -182,10 +206,14 @@ const unsigned char *amzn_get_unlock_key(unsigned int *key_len)
 	static const unsigned char unlock_key[] =
 #if (defined(SBOOT_WYOMING_BOARD)||defined(SBOOT_GOLDFINCH_BOARD)||defined(SBOOT_LASSEN_BOARD))
 	{ MT9025_3P_UNLOCK_PUBKEY };
-#elif (defined(SBOOT_ABCEU_BOARD))
-        { MT9025_1P_ABCEU_UNLOCK_PUBKEY };
-#elif (defined(SBOOT_ABC_BOARD))
-        { MT9025_1P_ABC_UNLOCK_PUBKEY };
+#elif (defined(SBOOT_abc123EU_BOARD))
+        { MT9025_1P_abc123EU_UNLOCK_PUBKEY };
+#elif (defined(SBOOT_abc123_BOARD))
+        { MT9025_1P_abc123_UNLOCK_PUBKEY };
+#elif (defined(SBOOT_abc123EU_BOARD))
+        { abc123EU_UNLOCK_PUBKEY };
+#elif (defined(SBOOT_abc123_BOARD))
+        { abc123_UNLOCK_PUBKEY };
 #else
 	{ 0x00 };
 #endif
@@ -465,15 +493,28 @@ int amzn_yk_get_pub_key_list(const amzn_yk_pub_key_t **key_list)
 #elif defined(UFBL_PROJ_WYOMING)
 		{YUBIKEY_PUB_KEY_TAG_WYOMING_WP, g_yubikey_unlock_public_key_wyoming_wp,
 				sizeof(g_yubikey_unlock_public_key_wyoming_wp)},
-#elif defined(UFBL_PROJ_ABC)
-		{YUBIKEY_PUB_KEY_TAG_ABC_GM, g_yubikey_unlock_public_key_ABC_gm,
-				sizeof(g_yubikey_unlock_public_key_ABC_gm)},
-#elif defined(UFBL_PROJ_ABCEU)
-		{YUBIKEY_PUB_KEY_TAG_ABCEU_GM, g_yubikey_unlock_public_key_ABCeu_gm,
-				sizeof(g_yubikey_unlock_public_key_ABCeu_gm)},
-#elif defined(UFBL_PROJ_ABCEU)
-		{YUBIKEY_PUB_KEY_TAG_ABCEU_PV, g_yubikey_unlock_public_key_ABCeu_pv,
-				sizeof(g_yubikey_unlock_public_key_ABCeu_pv)},
+		{YUBIKEY_PUB_KEY_TAG_WYOMING_BP, g_yubikey_unlock_public_key_wyoming_bp,
+				sizeof(g_yubikey_unlock_public_key_wyoming_bp)},
+		{YUBIKEY_PUB_KEY_TAG_WYOMING_HP, g_yubikey_unlock_public_key_wyoming_hp,
+				sizeof(g_yubikey_unlock_public_key_wyoming_hp)},
+#elif defined(UFBL_PROJ_abc123)
+		{YUBIKEY_PUB_KEY_TAG_abc123_GM, g_yubikey_unlock_public_key_abc123_gm,
+				sizeof(g_yubikey_unlock_public_key_abc123_gm)},
+#elif defined(UFBL_PROJ_abc123EU)
+		{YUBIKEY_PUB_KEY_TAG_abc123EU_GM, g_yubikey_unlock_public_key_abc123eu_gm,
+				sizeof(g_yubikey_unlock_public_key_abc123eu_gm)},
+#elif defined(UFBL_PROJ_abc123)
+		{YUBIKEY_PUB_KEY_TAG_abc123_CH, g_yubikey_unlock_public_key_abc123_ch,
+				sizeof(g_yubikey_unlock_public_key_abc123_ch)},
+#elif defined(UFBL_PROJ_abc123EU)
+		{YUBIKEY_PUB_KEY_TAG_abc123EU_PV, g_yubikey_unlock_public_key_abc123eu_pv,
+				sizeof(g_yubikey_unlock_public_key_abc123eu_pv)},
+		{YUBIKEY_PUB_KEY_TAG_abc123EU_PD, g_yubikey_unlock_public_key_abc123eu_pd,
+				sizeof(g_yubikey_unlock_public_key_abc123eu_pd)},
+		{YUBIKEY_PUB_KEY_TAG_abc123EU_QV, g_yubikey_unlock_public_key_abc123eu_qv,
+				sizeof(g_yubikey_unlock_public_key_abc123eu_qv)},
+		{YUBIKEY_PUB_KEY_TAG_abc123EUF_HM, g_yubikey_unlock_public_key_abc123euf_hm,
+				sizeof(g_yubikey_unlock_public_key_abc123euf_hm)},
 #endif
 		{NULL, NULL, 0},
 	};
@@ -484,6 +525,7 @@ int amzn_yk_get_pub_key_list(const amzn_yk_pub_key_t **key_list)
 
 #endif    // UFBL_FEATURE_YUBIKEY_UNLOCK_PUB_KEY_TAG
 
+#if (CONFIG_ROLLBACK_INDEX_IN_EFUSE == 1)
 unsigned int amzn_antirollback_efuse_version(unsigned char *ar_vers)
 {
     struct ar_efuse_version_type *ar_efuse = (struct ar_efuse_version_type *)ar_vers;
@@ -548,3 +590,77 @@ unsigned int amzn_antirollback_efuse_version(unsigned char *ar_vers)
 	}
     return 1;
 }
+#endif
+
+#if (CONFIG_ROLLBACK_INDEX_IN_RPMB == 1)
+unsigned int amzn_antirollback_rpmb_version(unsigned char *ar_vers)
+{
+	#define RPMB_AVB_OFFSET RPMB_OPTEECUST_VERSION
+	uint64_t *version_out;
+	unsigned int i, rollback_index_slot;
+	AvbIOResult avb_io_result;
+	struct ar_rpmb_version_type *ar_rpmb = (struct ar_rpmb_version_type *)ar_vers;
+	AvbIOResult (*read_rpmb_version_fn)(size_t rollback_index_slot, u64 *out_rollback_index);
+
+	for (i = RPMB_H1L_VERSION; i < PMU_ROLLBACK_INDEX_LOCATION+1; i++) {
+		rollback_index_slot = i;
+		switch (i)	{
+			case RPMB_H1L_VERSION:
+				version_out = &ar_rpmb->hash1_version;
+				read_rpmb_version_fn = read_sboot_rollback_index_by_rpmb;
+				break;
+			case RPMB_RL_VERSION:
+				version_out = &ar_rpmb->reeloader_version;
+				read_rpmb_version_fn = read_sboot_rollback_index_by_rpmb;
+				break;
+			case RPMB_TL_VERSION:
+				version_out = &ar_rpmb->teeloader_version;
+				read_rpmb_version_fn = read_sboot_rollback_index_by_rpmb;
+				break;
+			case RPMB_OPTEE_VERSION:
+				version_out = &ar_rpmb->optee_version;
+				read_rpmb_version_fn = read_sboot_rollback_index_by_rpmb;
+				break;
+			case RPMB_ATF_VERSION:
+				version_out = &ar_rpmb->armfw_version;
+				read_rpmb_version_fn = read_sboot_rollback_index_by_rpmb;
+				break;
+			case RPMB_UBOOT_VERSION:
+				version_out = &ar_rpmb->uboot_version;
+				read_rpmb_version_fn = read_sboot_rollback_index_by_rpmb;
+				break;
+			case (RPMB_AVB_OFFSET + VBMETA_ROLLBACK_INDEX_LOCATION):
+				version_out = &ar_rpmb->vbmeta_version;
+				read_rpmb_version_fn = read_avb_rollback_index_by_rpmb;
+				rollback_index_slot = i - RPMB_AVB_OFFSET;
+				break;
+			case (RPMB_AVB_OFFSET + RECOVERY_ROLLBACK_INDEX_LOCATION):
+				version_out = &ar_rpmb->recovery_version;
+				read_rpmb_version_fn = read_avb_rollback_index_by_rpmb;
+				rollback_index_slot = i - RPMB_AVB_OFFSET;
+				break;
+			case (RPMB_AVB_OFFSET + BOOT_ROLLBACK_INDEX_LOCATION):
+				version_out = &ar_rpmb->boot_version;
+				read_rpmb_version_fn = read_avb_rollback_index_by_rpmb;
+				rollback_index_slot = i - RPMB_AVB_OFFSET;
+				break;
+			case PMU_ROLLBACK_INDEX_LOCATION:
+				version_out = &ar_rpmb->pmufw_version;
+				read_rpmb_version_fn = read_avb_rollback_index_by_rpmb;
+				break;
+			default:
+				UBOOT_ERROR("RPMB anti-rollback version at index #%d is not suppored\n", i);
+				return 0;
+		}
+		*version_out = 0;
+		avb_io_result = read_rpmb_version_fn(rollback_index_slot, version_out);
+
+		if (avb_io_result != AVB_IO_RESULT_OK) {
+			UBOOT_ERROR("[%s], i:%d, rollback_index_slot:%d, version_out:%llu, avb_io_result:%d\n", \
+				__func__, i, rollback_index_slot, *version_out, (unsigned )avb_io_result);
+			return 0;
+		}
+	}
+	return 1;
+}
+#endif

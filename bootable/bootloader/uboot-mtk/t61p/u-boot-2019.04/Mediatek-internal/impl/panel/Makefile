@@ -10,6 +10,7 @@ UBOOTINCLUDE += -I$(srctree)/Mediatek-internal/drivers/include/ \
                 -I$(srctree)/Mediatek-internal/impl/gop/ \
                 -I$(srctree)/Mediatek-internal/impl/jpd/ \
                 -I$(srctree)/Mediatek-internal/include/ \
+                -I$(srctree)/Customization/$(CUSTOMER)/standby/include/ \
                 -I$(srctree)/Customization/$(CUSTOMER)/pnl_cust/include/
 
 obj-y += ./panel_impl.o

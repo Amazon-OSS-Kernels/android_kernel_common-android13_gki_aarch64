@@ -31,6 +31,9 @@
 #include <amzn_tv_common.h>
 #include <amzn_tv_secure_boot.h>
 #include <mtk_panel.h>
+#ifdef CONFIG_AMZN_FEATURE_QHB_BOOT
+#include <mtk-pm.h>
+#endif
 
 DECLARE_GLOBAL_DATA_PTR;
 
@@ -352,11 +355,17 @@ static void bootargs_setting(void)
 		add_bootargs("androidboot.secure_cpu", "androidboot.secure_cpu=0", 0);
 
 	if(amzn_target_device_type() == AMZN_PRODUCTION_DEVICE) {
+		anti_rollback_status_type ar_status = anti_rollback_enabled();
+
 		add_bootargs("androidboot.prod", "androidboot.prod=1", 0);
-		add_bootargs("androidboot.arb_efuse_state", "androidboot.arb_efuse_state=1", 0);
+		if (ar_status & AR_ENABLED_EFUSE)
+			add_bootargs("androidboot.arb_efuse_state", "androidboot.arb_efuse_state=1", 0);
+		if (ar_status & AR_ENABLED_RPMB)
+			add_bootargs("androidboot.rpmb_state", "androidboot.rpmb_state=1", 0);
 	} else {
 		add_bootargs("androidboot.prod", "androidboot.prod=0", 0);
 		add_bootargs("androidboot.arb_efuse_state", "androidboot.arb_efuse_state=0", 0);
+		add_bootargs("androidboot.rpmb_state", "androidboot.rpmb_state=0", 0);
 	}
 
 #if defined(UFBL_FEATURE_UNLOCK)
@@ -369,13 +378,17 @@ static void bootargs_setting(void)
 #if (defined(TARGET_AMMO_SUPPORT) && defined(UFBL_FEATURE_IDME))
 	{
 		#define PROD_VAR_SIZE 32
+		#define MAX_OEM_DATA 1024
 		unsigned product_variant_is_valid = 1;
 		char ammo_var[PROD_VAR_SIZE+1] = {0,};
 		char ammo_prop[PROD_VAR_SIZE+sizeof("androidboot.ammo.prod.var=")+2] = {0,};
+		char remote_type_value[PROD_VAR_SIZE+1] = {0,};
+		char remote_type_prop[PROD_VAR_SIZE+sizeof("androidboot.selected_remote=")+2] = {0,};
+		char oem_data[MAX_OEM_DATA] = { 0x00, };
 
 		idme_get_oem_data_field("ammo_var=", ammo_var, PROD_VAR_SIZE);
 		/* following if condition is only for wyoming, goldfinch, lassen */
-		/* and ABC as AMMO is enabled in the middle of development    */
+		/* and abc123 as AMMO is enabled in the middle of development    */
 		if (!(strcmp(ammo_var, ""))) {
 			const char *board_name = env_get("board");
 
@@ -386,14 +399,14 @@ static void bootargs_setting(void)
 				sprintf(ammo_var, "goldfinch-gp");
 			} else if (!(strcmp(board_name, "lassen"))) {
 				sprintf(ammo_var, "lassen-lp");
-			} else if (!(strcmp(board_name, "ABC"))) {
-				sprintf(ammo_var, "ABC-ca");
-			} else if (!(strcmp(board_name, "ABCeu"))) {
-                                sprintf(ammo_var, "ABCeu-pv");
-			} else if (!(strcmp(board_name, "ABCeu"))) {
-				sprintf(ammo_var, "ABCeu-gm");
-			} else if (!(strcmp(board_name, "ABC"))) {
-				sprintf(ammo_var, "ABC-gm");
+			} else if (!(strcmp(board_name, "abc123"))) {
+				sprintf(ammo_var, "abc123-ca");
+			} else if (!(strcmp(board_name, "abc123eu"))) {
+                                sprintf(ammo_var, "abc123eu-pv");
+			} else if (!(strcmp(board_name, "abc123eu"))) {
+				sprintf(ammo_var, "abc123eu-gm");
+			} else if (!(strcmp(board_name, "abc123"))) {
+				sprintf(ammo_var, "abc123-gm");
 			} else {
 				product_variant_is_valid = 0;
 				debug("Invalid board name(%s) to set ammo product variant property\n", board_name);
@@ -403,6 +416,13 @@ static void bootargs_setting(void)
 		if (product_variant_is_valid) {
 			sprintf(ammo_prop, "androidboot.ammo.prod.var=%s ", ammo_var);
 			add_bootargs("androidboot.ammo.prod.var", ammo_prop, 0);
+		}
+
+		idme_get_var_external("oem_data", oem_data, (sizeof(oem_data) - 1));
+		if (strstr(oem_data, "selected_remote")) {
+			idme_get_oem_data_field("selected_remote=",remote_type_value, PROD_VAR_SIZE);
+			sprintf(remote_type_prop, "androidboot.selected_remote=%s ", remote_type_value);
+			add_bootargs("androidboot.selected_remote", remote_type_prop, 0);
 		}
 	}
 #endif
@@ -522,8 +542,15 @@ void autoboot_command(const char *s)
 #ifdef CONFIG_MULTICORES_PLATFORM
 		do_before_boot_kernel_customer();
 #endif
-		if(is_qhb_boot_mode() == 1)
+		if(is_qhb_boot_mode() == 1) {
 			add_bootargs("androidboot.quiescent", "androidboot.quiescent=1", 0);
+#ifdef CONFIG_AMZN_FEATURE_QHB_BOOT
+			// only AC on, to enable the function
+			if (pm_get_boot_reason() == PM_BR_AC) {
+				    add_bootargs("qhb.boot", "qhb.boot=1", 0);
+			}
+#endif
+		}
 
 		snprintf(bootarg, BOOTARGS_VALUE_LEN,
 			"androidboot.panel_oled_support=%d", MApi_check_is_oled());

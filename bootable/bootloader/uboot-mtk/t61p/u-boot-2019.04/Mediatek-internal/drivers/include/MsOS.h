@@ -75,9 +75,9 @@ extern "C"
 #include <linux/interrupt.h>
 #include <linux/irq.h>
 #endif
-#include "UFO.h"
+//#include "UFO.h"
 #include "MsTypes.h"
-#include "MsIRQ.h"
+//#include "MsIRQ.h"
 //-------------------------------------------------------------------------------------------------
 // Defines
 //-------------------------------------------------------------------------------------------------
@@ -168,7 +168,7 @@ extern "C"
 
 //compatible with Nucleus's task_entry
 typedef void ( *TaskEntry ) (MS_VIRT argc, void *argv); ///< Task entry function  argc: pass additional data to task entry; argv: not used by eCos
-typedef void ( *InterruptCb ) (InterruptNum eIntNum);               ///< Interrupt callback function
+//typedef void ( *InterruptCb ) (InterruptNum eIntNum);               ///< Interrupt callback function
 typedef void ( *SignalCb ) (MS_U32 u32Signals);        ///< Signal callback function
 typedef void ( *TimerCb ) (MS_U32 u32StTimer, MS_U32 u32TimerID);  ///< Timer callback function  u32StTimer: not used; u32TimerID: Timer ID
 
@@ -375,7 +375,7 @@ typedef struct
 //#include <linux/interrupt.h>
 
 typedef void ( *TaskEntry ) (MS_VIRT argc, void *argv); ///< Task entry function  argc: pass additional data to task entry; argv: not used by eCos
-typedef void ( *InterruptCb ) (InterruptNum eIntNum);               ///< Interrupt callback function
+//typedef void ( *InterruptCb ) (InterruptNum eIntNum);               ///< Interrupt callback function
 typedef void ( *SignalCb ) (MS_U32 u32Signals);        ///< Signal callback function
 typedef void ( *TimerCb ) (MS_U32 u32StTimer, MS_U32 u32TimerID);  ///< Timer callback function  u32StTimer: not used; u32TimerID: Timer ID
 
@@ -1239,6 +1239,7 @@ MS_BOOL MsOS_RecvFromQueue (MS_S32 s32QueueId, MS_U8 *pu8Message, MS_U32 u32Inte
 //-------------------------------------------------------------------------------------------------
 MS_BOOL MsOS_PeekFromQueue (MS_S32 s32QueueId, MS_U8 *pu8Message, MS_U32 u32IntendedSize, MS_U32 *pu32ActualSize);
 
+/*
 //-------------------------------------------------------------------------------------------------
 /// Attach the interrupt callback function to interrupt #
 /// @ingroup MsOS_Interrupt
@@ -1349,7 +1350,7 @@ MS_BOOL MsOS_RestoreAllInterrupts(MS_U32 u32OldInterrupts);
 /// @ingroup MsOS_Interrupt
 /// @return TRUE : succeed
 //-------------------------------------------------------------------------------------------------
-MS_BOOL MsOS_EnableAllInterrupts(void);
+MS_BOOL MsOS_EnableAllInterrupts(void);*/
 
 
 
@@ -1436,7 +1437,7 @@ typedef struct
     unsigned long   eear;           ///< exception effective address
 } MHAL_SavedRegisters;
 #else
-typedef enum {
+/*typedef enum {
     E_EXCEPTION_DATA_TLBERROR_ACCESS = 1,    // TLB modification exception
     E_EXCEPTION_DATA_TLBMISS_ACCESS,         // TLB miss (Load or IFetch)
     E_EXCEPTION_DATA_TLBMISS_WRITE,          // TLB miss (Store)
@@ -1469,7 +1470,7 @@ typedef enum {
 #define E_INTERRUPT_IRQ         E_INTERRUPT_02
 #define E_INTERRUPT_TICK_TIMER  E_INTERRUPT_07
 #define E_INTERRUPT_MAX         E_INTERRUPT_07
-#define E_EXCEPTION_TRAP        E_EXCEPTION_RESERVED_13
+#define E_EXCEPTION_TRAP        E_EXCEPTION_RESERVED_13*/
 
 typedef struct
 {
@@ -1504,7 +1505,7 @@ typedef void (*mhal_isr_t)(MHAL_SavedRegisters *regs, MS_U32 vector);
 #endif
 #endif
 
-//-------------------------------------------------------------------------------------------------
+/*//-------------------------------------------------------------------------------------------------
 /// Disable the CPU interrupt
 /// @ingroup MsOS_ToBeRemove
 /// @return Interrupt register value before all interrupts disable
@@ -1601,7 +1602,7 @@ MS_BOOL MsOS_CPU_AttachException (MHAL_EXCEPTION_TYPE expt_num, mhal_isr_t isr, 
 /// @param  dat  \b IN: Data
 /// @return TRUE : succeed
 //-------------------------------------------------------------------------------------------------
-MS_BOOL MsOS_CPU_DetachExceptiont (MHAL_EXCEPTION_TYPE expt_num);
+MS_BOOL MsOS_CPU_DetachExceptiont (MHAL_EXCEPTION_TYPE expt_num);*/
 
 //-------------------------------------------------------------------------------------------------
 /// Set EBASE

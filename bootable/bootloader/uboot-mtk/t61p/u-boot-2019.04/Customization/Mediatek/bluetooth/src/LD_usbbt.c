@@ -584,43 +584,52 @@ static void xhci_mtk_disable_non_bt(void)
 }
 
 #define MTK_DTV_XHCI_COMPAT "mediatek,mtk-dtv-xhci"
+#define VBUS_NUM 4
 
 static int xhci_mtk_init(struct gpio_desc **gpios, int *num_gpio)
 {
 	ofnode node;
 	struct gpio_desc *vbus_gpio;
-	int i;
-	int count;
+	struct gpio_desc temp_gpio = {};
+	int i, num = 0, count = 0, skip_count = 0;
+
+	vbus_gpio = kcalloc(VBUS_NUM, sizeof(*vbus_gpio), GFP_KERNEL);
+	if (!vbus_gpio)
+		return -ENOMEM;
 
 	node = ofnode_by_compatible(ofnode_null(), MTK_DTV_XHCI_COMPAT);
 	while (ofnode_valid(node)) {
 		/* Find the xhci node with vbus-gpios */
 		count = ofnode_count_phandle_with_args(node, "vbus-gpios", "#gpio-cells");
-		if (count > 0)
+		if (count <= 0) {
+			node = ofnode_by_compatible(node, MTK_DTV_XHCI_COMPAT);
+			continue;
+		}
+
+		if (count + num > VBUS_NUM) {
+			UBOOT_ERROR("gpio number %d is bigger than allocated size %d\n", count + num, VBUS_NUM);
 			break;
-
-		UBOOT_DEBUG("%s: No vbus-gpio, returns %d\n", ofnode_get_name(node), count);
-		node = ofnode_by_compatible(node, MTK_DTV_XHCI_COMPAT);
-	}
-
-	if (!ofnode_valid(node)) {
-		UBOOT_ERROR("Could not find any xhci device node\n");
-		return -1;
-	}
-
-	vbus_gpio = kcalloc(count, sizeof(*vbus_gpio), GFP_KERNEL);
-	if (!vbus_gpio)
-		return -ENOMEM;
-
-	for (i = 0; i < count; i++) {
-		gpio_request_by_name_nodev(node, "vbus-gpios", i,
-			&vbus_gpio[i], GPIOD_IS_OUT);
+		} else {
+			UBOOT_INFO("allocated %d vbus gpios from %s\n", count, ofnode_get_name(node));
+			for (i = 0; i < count; i++) {
+				/* 	Since some PCB use GPIO0 for both USB0/USB1 as 5V, the USB0 is defined as 0XFFFF(none),
+				so we have to skip this case which may cause gpio_request_by_name_nodev() returns error */
+				if (gpio_request_by_name_nodev(node, "vbus-gpios", i,
+					&temp_gpio, GPIOD_IS_OUT) < 0) {
+						skip_count ++;
+						UBOOT_INFO("skip_count %d\n", skip_count);
+				} else {
+					vbus_gpio[i+num-skip_count] = temp_gpio;
+				}
+			}
+			num += (count - skip_count);
+			skip_count = 0;
+			node = ofnode_by_compatible(node, MTK_DTV_XHCI_COMPAT);
+		}
 	}
 
 	*gpios = vbus_gpio;
-	*num_gpio = count;
-
-	UBOOT_INFO("Allocated %d VBUS GPIOS from %s\n", count, ofnode_get_name(node));
+	*num_gpio = num;
 
 	return 0;
 }
@@ -636,13 +645,12 @@ static void xhci_mtk_set_value(struct gpio_desc *vbus_gpio, int count, int value
 	int i;
 
 	for (i = 0; i < count; i++) {
-		if (dm_gpio_is_valid(&vbus_gpio[i]))
+		if (dm_gpio_is_valid(&vbus_gpio[i])) {
 			dm_gpio_set_value(&vbus_gpio[i], value);
+			UBOOT_INFO("set vbus gpio %d to: %d\n",gpio_get_number(&vbus_gpio[i]),value);
+		}
 	}
-
-	UBOOT_INFO("Set VBUS GPIO to: %d\n", value);
 }
-
 
 static int usb_for_each_root_dev(struct usb_device *dstudev, usb_dev_func_t func, usb_vid_pid *pmtk_dongle)
 {

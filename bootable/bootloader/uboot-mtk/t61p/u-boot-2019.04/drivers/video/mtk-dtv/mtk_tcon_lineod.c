@@ -2073,13 +2073,13 @@ bool _lineod_table_setting_ver2(
                             bool bChannelSeparate, bool bTableSeparate,
                             uint16_t u16TableSize)
 {
-    bool bRet = TRUE;
+	bool bRet = TRUE;
 	int index = 0;
-    uint16_t u16TargetIndex = 0;
-    uint8_t u8TabIndex, u8TableNum;
-    uint16_t *pu16RLut = NULL;
-    uint16_t *pu16GLut = NULL;
-    uint16_t *pu16BLut = NULL;
+	uint16_t u16TargetIndex = 0;
+	uint8_t u8TabIndex, u8TableNum;
+    	uint16_t *pu16RLut = NULL;
+    	uint16_t *pu16GLut = NULL;
+    	uint16_t *pu16BLut = NULL;
 	u16 *read_r_tbl = NULL;
 	u16 *read_g_tbl = NULL;
 	u16 *read_b_tbl = NULL;
@@ -2128,74 +2128,72 @@ bool _lineod_table_setting_ver2(
 
 	UBOOT_DEBUG("u32AdlSize = 0x%08X\n", u32AdlSize);
 	//ST_PCID_12BIT_DRAM_FORMAT's size is equal to 8 Bit
-    u32AdlSize = u32AdlSize * sizeof(ST_PCID_12BIT_DRAM_FORMAT) * PCID_RGB_CHANNEL;
+	u32AdlSize = u32AdlSize * sizeof(ST_PCID_12BIT_DRAM_FORMAT) * PCID_RGB_CHANNEL;
 
-    if (!pstPCID_ADL_CMD)
-    {
-        PNL_MALLOC_MEM(pstPCID_ADL_CMD, u32AdlSize, bRet);
-        if (!bRet)
-        {
-            TCON_ERROR("Autodownload allocate mem fail\n");
-            goto finally;
-        }
-    }
-    memset(pstPCID_ADL_CMD, 0, u32AdlSize);
+	if (!pstPCID_ADL_CMD)
+	{
+		PNL_MALLOC_MEM(pstPCID_ADL_CMD, u32AdlSize, bRet);
+		if (!bRet)
+        	{
+            		TCON_ERROR("Autodownload allocate mem fail\n");
+            		goto finally;
+        	}
+    	}
+    	memset(pstPCID_ADL_CMD, 0, u32AdlSize);
 #endif
 
-    u8TabIndex = 0;
-    while (u8TabIndex < u8TableNum)
-    {
-        if (bChannelSeparate)
-        {
+	u8TabIndex = 0;
+	while (u8TabIndex < u8TableNum)
+    	{
+ 		if (bChannelSeparate)
+		{
+			TCON_DEBUG("LineOD RGB bin format is Seperate\n");
 			switch (pstHeader->u8TableBit) {
 			case LINE_OD_TABLE_UNIT_SIZE_8:
 				while (index < u16TableSize) {
-					u16TargetIndex = sizeof(ST_LINE_OD_SUB_HEADER);
 					pu16RLut[index] = pu8TconTab[index + u16TargetIndex];
-					u16TargetIndex += u16TableSize;
-					pu16GLut[index] = pu8TconTab[index + u16TargetIndex];
-					u16TargetIndex += u16TableSize;
-					pu16BLut[index] = pu8TconTab[index + u16TargetIndex];
-					u16TargetIndex += u16TableSize;
+					pu16GLut[index] = pu8TconTab[index + u16TargetIndex + LINE_OD_TABLE_SIZE_19X19];
+					pu16BLut[index] = pu8TconTab[index + u16TargetIndex + (2 * LINE_OD_TABLE_SIZE_19X19)];
 					index++;
 					udelay(1);
 				}
-			break;
+				u16TargetIndex += 3 * LINE_OD_TABLE_SIZE_19X19;//bin fil;e shift 361 unit
+				break;
 			case LINE_OD_TABLE_UNIT_SIZE_12:
-				memcpy(pu16RLut, (pu8TconTab + u16TargetIndex), sizeof(u16) * u16TableSize); //R
-				u16TargetIndex += u16TableSize;
-				memcpy(pu16GLut, (pu8TconTab + u16TargetIndex), sizeof(u16) * u16TableSize); //G
-				u16TargetIndex += u16TableSize;
-				memcpy(pu16BLut, (pu8TconTab + u16TargetIndex), sizeof(u16) * u16TableSize); //B
-				u16TargetIndex += u16TableSize;
+				memcpy(pu16RLut, (pu8TconTab+u16TargetIndex), sizeof(uint16_t)*u16TableSize); //R
+				u16TargetIndex += u16TableSize*2;
+				memcpy(pu16GLut, (pu8TconTab+u16TargetIndex), sizeof(uint16_t)*u16TableSize); //G
+				u16TargetIndex += u16TableSize*2;
+				memcpy(pu16BLut, (pu8TconTab+u16TargetIndex), sizeof(uint16_t)*u16TableSize); //B
+				u16TargetIndex += u16TableSize*2;
 				break;
 			default:
 				break;
 			}
-        }
-        else
-        {
-            switch (pstHeader->u8TableBit) {
-            case LINE_OD_TABLE_UNIT_SIZE_8:
-                while (index < u16TableSize) {
-                    pu16RLut[index] = pu8TconTab[index + u16TargetIndex];
-                    pu16GLut[index] = pu8TconTab[index + u16TargetIndex];
-                    pu16BLut[index] = pu8TconTab[index + u16TargetIndex];
-                    index++;
-                    udelay(1);
-                }
-                u16TargetIndex += u16TableSize;
-                break;
-		case LINE_OD_TABLE_UNIT_SIZE_12:
-			memcpy(pu16RLut, (pu8TconTab+u16TargetIndex), sizeof(uint16_t) * u16TableSize); //R
-			memcpy(pu16GLut, (pu8TconTab+u16TargetIndex), sizeof(uint16_t) * u16TableSize); //G
-			memcpy(pu16BLut, (pu8TconTab+u16TargetIndex), sizeof(uint16_t) * u16TableSize); //B
-			u16TargetIndex += u16TableSize * 2;
-			break;
-		default:
-			break;
-		}
-        }
+        	}
+        	else
+        	{
+			switch (pstHeader->u8TableBit) {
+			case LINE_OD_TABLE_UNIT_SIZE_8:
+				while (index < u16TableSize) {
+					pu16RLut[index] = pu8TconTab[index + u16TargetIndex];
+					pu16GLut[index] = pu8TconTab[index + u16TargetIndex];
+					pu16BLut[index] = pu8TconTab[index + u16TargetIndex];
+					index++;
+					udelay(1);
+				}
+				u16TargetIndex += u16TableSize;
+				break;
+			case LINE_OD_TABLE_UNIT_SIZE_12:
+				memcpy(pu16RLut, (pu8TconTab+u16TargetIndex), sizeof(uint16_t) * u16TableSize); //R
+				memcpy(pu16GLut, (pu8TconTab+u16TargetIndex), sizeof(uint16_t) * u16TableSize); //G
+				memcpy(pu16BLut, (pu8TconTab+u16TargetIndex), sizeof(uint16_t) * u16TableSize); //B
+				u16TargetIndex += u16TableSize * 2;
+				break;
+			default:
+				break;
+			}
+        	}
 #if (defined(UFO_XC_AUTO_DOWNLOAD) && ENABLE_PCID_AUTODOWNLOAD == TRUE)
 		bRet = _prepare_adl_data_format(pstHeader, pstPCID_ADL_CMD,
 						pu16RLut, pu16GLut, pu16BLut,

@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: (GPL-2.0 OR BSD-3-Clause)
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #define _MDRV_GFLIP_C
@@ -12,7 +12,7 @@
 #include "regGOP.h"
 #include "halGOP.h"
 #include "drvGFLIP.h"
-#include "halCHIP.h"
+//#include "halCHIP.h"
 #if defined(MSOS_TYPE_LINUX)
     #include <sys/ioctl.h>
     #include <unistd.h>

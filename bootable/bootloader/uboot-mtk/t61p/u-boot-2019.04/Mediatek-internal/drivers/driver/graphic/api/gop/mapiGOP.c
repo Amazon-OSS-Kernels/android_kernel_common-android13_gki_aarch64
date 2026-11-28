@@ -1,30 +1,35 @@
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
+/*
+ * Copyright (c) 2023 MediaTek Inc.
+ */
+
 //-------------------------------------------------------------------------------------------------
 //  Include Files
 //-------------------------------------------------------------------------------------------------
 #ifndef MSOS_TYPE_LINUX_KERNEL
 #include <stdio.h>
 #include <string.h>
-#include <sys/types.h>
-#include <signal.h>
+//#include <sys/types.h>
+//#include <signal.h>
 #include <errno.h>
 #else
 #include <linux/slab.h>
 #endif
 #include "utopia.h"
-#include "utopia_dapi.h"
+//#include "utopia_dapi.h"
 #include "util_symbol.h"
 #include "MsTypes.h"
-#include "MsOS.h"
+//#include "MsOS.h"
 #include "MsCommon.h"
-#include "MsVersion.h"
+//#include "MsVersion.h"
 #include "apiGOP.h"
 #include "apiGOP_priv.h"
 #include "drvGOP.h"
 #include "drvGFLIP.h"
 #include "drvGOP_priv.h"
 #include "halGOP.h"
-#include "halCHIP.h"
-#include "apiXC.h"
+//#include "halCHIP.h"
+//#include "apiXC.h"
 
 enum
 {
@@ -78,21 +83,22 @@ static GOP_TYPE_DEF GOPTYPE;
 static MS_U8 _devGFLIPCnt =0;
 #endif
 
-#include "ULog.h"
+//#include "ULog.h"
+#include <debug_impl.h>
 MS_U32 u32GOPDbgLevel_mapi = 0; //set default value to 0
 
 #ifdef CONFIG_GOP_DEBUG_LEVEL
 // Debug Logs, level form low(INFO) to high(FATAL, always show)
 // Function information, ex function entry
-#define GOP_M_INFO(x, args...) if(u32GOPDbgLevel_mapi >= E_GOP_Debug_Level_HIGH) { ULOGI("GOP mAPI", x, ##args); }
+#define GOP_M_INFO(x, args...) if (u32GOPDbgLevel_mapi >= E_GOP_Debug_Level_HIGH) { UBOOT_INFO(x, ##args); }
 // Warning, illegal paramter but can be self fixed in functions
-#define GOP_M_WARN(x, args...) if(u32GOPDbgLevel_mapi >= E_GOP_Debug_Level_HIGH) { ULOGW("GOP mAPI", x, ##args); }
+#define GOP_M_WARN(x, args...) if (u32GOPDbgLevel_mapi >= E_GOP_Debug_Level_HIGH) { UBOOT_INFO(x, ##args); }
 //  Need debug, illegal paramter.
-#define GOP_M_DBUG(x, args...) if(u32GOPDbgLevel_mapi >= E_GOP_Debug_Level_MED) { ULOGD("GOP mAPI", x, ##args); }
+#define GOP_M_DBUG(x, args...) if (u32GOPDbgLevel_mapi >= E_GOP_Debug_Level_MED) { UBOOT_DEBUG(x, ##args); }
 // Error, function will be terminated but system not crash
-#define GOP_M_ERR(x, args...) { ULOGE("GOP mAPI", x, ##args); }
+#define GOP_M_ERR(x, args...) { UBOOT_ERROR(x, ##args); }
 // Critical, system crash. (ex. assert)
-#define GOP_M_FATAL(x, args...) { ULOGF("GOP mAPI", x, ##args); }
+#define GOP_M_FATAL(x, args...) { UBOOT_ERROR(x, ##args); }
 #else
 #define GOP_M_INFO(x, args...)
 // Warning, illegal paramter but can be self fixed in functions
@@ -1564,8 +1570,8 @@ static void _GOP_GetPDByDst(void* pInstance,MS_U8 u8GOP_num, DRV_GOPDstType GopD
     UtopiaInstanceGetPrivate(pInstance, (void*)&psGOPInstPri);
 #endif
     MS_BOOL bHDREnable=FALSE;
-    MS_WINDOW_TYPE stCapWin;
-    memset(&stCapWin, 0, sizeof(MS_WINDOW_TYPE));
+    //MS_WINDOW_TYPE stCapWin;
+    //memset(&stCapWin, 0, sizeof(MS_WINDOW_TYPE));
 
     switch(GopDst)
     {
@@ -1912,7 +1918,7 @@ static MS_U32 GOP_Win_Destroy(void* pInstance,MS_U32 gId)
 
     if ((GOP_WINFB_POOL_NULL!=pwinFB->poolId) && (GOP_FB_Destroy(pInstance,u32fbId) != GWIN_OK))
     {
-        MS_DEBUG_MSG( GOP_M_ERR( "[%s][%d], failed to delete FB %td\n",__FUNCTION__,__LINE__, (ptrdiff_t)u32fbId ) );
+        GOP_M_ERR("[%s][%d], failed to delete FB %td\n", __FUNCTION__, __LINE__, (ptrdiff_t)u32fbId);
 
     }
 
@@ -2760,7 +2766,7 @@ MS_U32 GOP_Win_Destroy_Abnormal(void* pInstance,MS_U32 gId)
 
     if ((GOP_WINFB_POOL_NULL!=pwinFB->poolId) && (GOP_FB_Destroy(pInstance,u32fbId) != GWIN_OK))
     {
-        MS_DEBUG_MSG( GOP_M_INFO( "[%s][%d], failed to delete FB %td\n",__FUNCTION__,__LINE__, (ptrdiff_t)u32fbId ) );
+        GOP_M_INFO("[%s][%d], failed to delete FB %td\n", __FUNCTION__, __LINE__, (ptrdiff_t)u32fbId);
 
     }
 
@@ -4008,7 +4014,7 @@ MS_U32 GOP_GWIN_Switch2Gwin(void* pInstance,MS_U8 winId, void* pSet)
     }
     else
     {
-        MS_DEBUG_MSG(GOP_M_INFO("%s: SetFBFmt is not hooked. Bypass switch...\n", __FUNCTION__));
+        GOP_M_INFO("%s: SetFBFmt is not hooked. Bypass switch...\n", __FUNCTION__);
     }
     return(GOP_API_SUCCESS);
 }
@@ -6973,7 +6979,7 @@ MS_U32 Ioctl_GOP_FBDestroy(void* pInstance,MS_U32* pId)
     if (DRV_MAX_GWIN_FB_SUPPORT <= u32fbId)
     {
         msWarning(ERR_FB_ID_OUT_OF_RANGE);
-        MS_DEBUG_MSG( GOP_M_ERR( "%s(u32fbId:%td....), fbId out of bound\n",__FUNCTION__, (ptrdiff_t)u32fbId) );
+        GOP_M_ERR("%s(u32fbId:%td....), fbId out of bound\n", __FUNCTION__, (ptrdiff_t)u32fbId);
         return GWIN_NO_AVAILABLE;
 
     }
@@ -6988,7 +6994,7 @@ MS_U32 Ioctl_GOP_FBDestroy(void* pInstance,MS_U32* pId)
     if(0 == pwinFB->in_use)
     {
         msWarning(ERR_FB_ID_NOT_ALLOCATED);
-        MS_DEBUG_MSG( GOP_M_ERR("[%s][%d]: u32fbId=%td is not in existence\n",__FUNCTION__,__LINE__, (ptrdiff_t)u32fbId));
+        GOP_M_ERR("[%s][%d]: u32fbId=%td is not in existence\n", __FUNCTION__, __LINE__, (ptrdiff_t)u32fbId);
         return GWIN_NO_AVAILABLE;
 
     }
@@ -7450,13 +7456,13 @@ MS_U32 Ioctl_GOP_PowerState(void* pInstance,MS_U32 u32PowerState, void* pModule)
     {
         switch(u32PowerState)
         {
-            case E_POWER_SUSPEND:
+            case E_GOP_POWER_SUSPEND:
                 GOP_M_INFO("[%s][%d] IoctlGOP STR Suspend Start!!!!!\n",__FUNCTION__,__LINE__);
                 MDrv_GOP_GWIN_PowerState(pInstance, u32PowerState, pModule);
                 GOP_M_INFO("[%s][%d] IoctlGOP STR Suspend End!!!!!\n",__FUNCTION__,__LINE__);
                 u32Return=GOP_API_SUCCESS;
                 break;
-            case E_POWER_RESUME:
+            case E_GOP_POWER_RESUME:
                 GOP_M_INFO("[%s][%d] IoctlGOP Resume Start!!!!!\n",__FUNCTION__,__LINE__);
                 MDrv_GOP_GWIN_PowerState(pInstance, u32PowerState, pModule);
                 GOP_M_INFO("[%s][%d] IoctlGOP STR Resume End!!!!!\n",__FUNCTION__,__LINE__);
@@ -7473,7 +7479,7 @@ MS_U32 Ioctl_GOP_PowerState(void* pInstance,MS_U32 u32PowerState, void* pModule)
 
         switch(u32PowerState)
         {
-            case E_POWER_SUSPEND:
+            case E_GOP_POWER_SUSPEND:
             {
                 for(i = 0; i < u16WinNum ; i++)
                 {
@@ -7486,7 +7492,7 @@ MS_U32 Ioctl_GOP_PowerState(void* pInstance,MS_U32 u32PowerState, void* pModule)
 
             }
                 break;
-            case E_POWER_RESUME:
+            case E_GOP_POWER_RESUME:
             {
                 if (u16ActWin != INVALID_GWIN_ID)
                 {
@@ -7725,6 +7731,7 @@ void Ioctl_GOP_AtExit(void* pInstance)
 }
 #endif
 
+#ifndef CONFIG_GOP_UTOPIA10
 // this func will be call to init by utopia20 framework
 void GOPRegisterToUtopia(void)
 {
@@ -8381,4 +8388,5 @@ MS_U32 GOPClose(void* pInstance)
 
 	return TRUE;
 }
+#endif
 

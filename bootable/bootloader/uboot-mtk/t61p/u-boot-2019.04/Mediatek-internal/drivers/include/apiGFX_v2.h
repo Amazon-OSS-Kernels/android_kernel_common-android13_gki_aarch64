@@ -1,4 +1,9 @@
-#include "UFO.h"
+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause) */
+/*
+ * Copyright (c) 2023 MediaTek Inc.
+ */
+
+//#include "UFO.h"
 
 typedef enum {
     MAPI_CMD_GFX_INIT           =0,
@@ -706,7 +711,7 @@ typedef struct
 typedef struct DLL_PACKED
 {
     EN_GFX_POWERSTATE_VER       eVerType;
-    EN_POWER_MODE               eGFX_PowerStateType;
+    EN_GFX_POWER_MODE           eGFX_PowerStateType;
     void*                       pGFX_PowerState;
     MS_U32                      u32Size;
 }GFX_POWERSTATE_ARGS;

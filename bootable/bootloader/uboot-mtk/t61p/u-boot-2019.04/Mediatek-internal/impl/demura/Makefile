@@ -8,8 +8,10 @@ UBOOTINCLUDE += -I$(srctree)/include \
                 -I$(srctree)/Mediatek-internal/drivers/include \
                 -I$(srctree)/Mediatek-internal/drivers/include/chip/ \
 				-I$(srctree)/Mediatek-internal/drivers/driver/demura/ \
+				-I$(srctree)/Mediatek-internal/drivers/driver/demura/base/ \
 				-I$(srctree)/Mediatek-internal/impl/demura/include/ \
 				-I$(srctree)/Mediatek-internal/impl/panel/include/ \
+				-I$(srctree)/Mediatek-internal/impl/panel/ \
 				-I$(srctree)/Mediatek-internal/impl/system/include/
 
 
