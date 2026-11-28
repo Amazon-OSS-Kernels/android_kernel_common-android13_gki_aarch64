@@ -344,6 +344,7 @@ bool load_tcon_files(struct udevice *dev)
         }
     }
 
+/*
     //load power on bin
     if (!g_tcon_power_on_data_buf)
     {
@@ -358,6 +359,7 @@ bool load_tcon_files(struct udevice *dev)
                     g_tcon_power_on_data_buf[0], g_tcon_power_on_data_buf[1]);
         }
     }
+*/
 
     //load panel gamma bin
     if (priv->tcon_info.bPanelGammaEn)

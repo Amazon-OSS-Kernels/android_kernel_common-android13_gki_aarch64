@@ -459,6 +459,7 @@ typedef struct {
     uint16_t gpio_post_num;
     uint16_t gpio_post_ops;
     uint16_t gpio_post_dly;
+    uint16_t end_dly;
     uint16_t auto_update_from_flash;
     uint16_t read_mode;
     uint16_t write_mode;

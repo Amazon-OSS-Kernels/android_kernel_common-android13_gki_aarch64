@@ -139,4 +139,10 @@ config ENABLE_CUST_IC_UPDATE
 	help
 	  Enable cust ic update.
 
+config AMZN_FEATURE_QHB_BOOT
+    bool "Enable AMZ qhb mode"
+    default n
+    help
+      Enabling this option to open quiescent mode
+
 endmenu		# Mediatek

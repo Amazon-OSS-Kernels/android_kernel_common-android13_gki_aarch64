@@ -559,8 +559,8 @@ typedef enum
 	E_PNL_SUPPORTED_LPLL_Vx1_8bit_16_lane_4K144_360to480MHz_VER005,          //181
 	E_PNL_SUPPORTED_LPLL_Vx1_8bit_16_lane_4K144_360to360MHz_VER005,          //182
 
-	E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202to405MHz_VER005,          //183
-	E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202to202MHz_VER005,          //184
+	E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202p5to405MHz_VER005,          //183
+	E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202p5to202p5MHz_VER005,          //184
 
 	E_PNL_SUPPORTED_LPLL_MINILVDS_2bk_3pair_8bit_300to700MHz_VER005,          //185
 	E_PNL_SUPPORTED_LPLL_MINILVDS_2bk_3pair_8bit_300to300MHz_VER005,          //186
@@ -626,10 +626,69 @@ typedef enum
 	E_PNL_SUPPORTED_LPLL_Vx1_8bit_8_lane_4K1k144_180to240MHz_VER005,          //228
 	E_PNL_SUPPORTED_LPLL_Vx1_8bit_8_lane_4K1k144_180to180MHz_VER005,          //229
 
-	E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202to405MHz_VER005,          //230
-	E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202to202MHz_VER005,          //231
+	E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202p5to405MHz_VER005,          //230
+	E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202p5to202p5MHz_VER005,          //231
 
-	//======version5 end======
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K120_CML_300to600MHz_VER005,          //232
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K120_CML_300to300MHz_VER005,          //233
+
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K144_CML_360to720MHz_VER005,          //234
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K144_CML_360to360MHz_VER005,          //235
+
+	E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_1_381to762MHz_VER005,          //236
+	E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_1_381to381MHz_VER005,          //237
+
+	E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_2_388to776MHz_VER005,          //238
+	E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_2_388to388MHz_VER005,          //239
+
+	E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_3_410p5to821MHz_VER005,          //240
+	E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_3_410p5to410p5MHz_VER005,          //241
+
+	E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K1K165_300to408MHz_VER005,          //242
+	E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K1K165_272to300MHz_VER005,          //243
+
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x1_4K60_CML_300to600MHz_VER005,          //244
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x1_4K60_CML_300to300MHz_VER005,          //245
+
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x2_4K60_CML_300to600MHz_VER005,          //246
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x2_4K60_CML_300to300MHz_VER005,          //247
+
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_450to600MHz_VER005,          //248
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_300to450MHz_VER005,          //249
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_300to300MHz_VER005,          //250
+
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K60_CML_300to600MHz_VER005,          //251
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K60_CML_300to300MHz_VER005,          //252
+
+	E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_360to600MHz_VER005,          //253
+	E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_300to360MHz_VER005,          //254
+	E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_300to300MHz_VER005,          //255
+
+	E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K60_CML_300to600MHz_VER005,          //256
+	E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K60_CML_300to300MHz_VER005,          //257
+
+	E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K120_CML_300to600MHz_VER005,          //258
+	E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K120_CML_300to300MHz_VER005,          //259
+
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K1K144_CML_180to360MHz_VER005,          //260
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K1K144_CML_180to180MHz_VER005,          //261
+
+	E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_270to360MHz_VER005,          //262
+	E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_180to270MHz_VER005,          //263
+	E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_180to180MHz_VER005,          //264
+
+	E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_CML_360to720MHz_VER005,          //265
+	E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_CML_360to360MHz_VER005,          //266
+
+	E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_LVDS_360to720MHz_VER005,          //267
+	E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_LVDS_360to360MHz_VER005,          //268
+
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_360to720MHz_VER005,          //269
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_360to360MHz_VER005,          //270
+
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_CML_360to720MHz_VER005,          //271
+	E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_CML_360to360MHz_VER005,          //272
+	//======version0500 end======
 	E_PNL_SUPPORTED_LPLL_MAX,
 } E_PNL_SUPPORTED_LPLL_TYPE;
 
@@ -2403,7 +2462,7 @@ uint16_t lpll_LoopDiv[PNL_NUM_VER1]=
 
 
 
-//======version2 start======
+//======version0200 start======
 
 
 #define LPLL_REG_NUM_VER0200    (37)
@@ -3751,9 +3810,9 @@ uint16_t lpll_LoopDiv_VER0200[PNL_NUM_VER0200]=
 };
 
 
-//======version2 end======
+//======version0200 end======
 
-//======version3 start======
+//======version0300 start======
 
 #define LPLL_REG_NUM_VER0300    (53)
 #define MODA_REG_NUM_VER0300    (74)
@@ -6884,7 +6943,7 @@ uint16_t lpll_LoopDiv_VER0300[PNL_NUM_VER0300]=
     2,           //E_PNL_SUPPORTED_LPLL_CEDS_TEST _0to600MHz_VER2    NO.20
 };
 
-//======version3 end======
+//======version0300 end======
 
 
 
@@ -8235,10 +8294,10 @@ uint16_t lpll_LoopDiv_VER0203[PNL_NUM_VER0203]=
 };
 
 
-//======version004 start======
+//======version0400 start======
 
 #define LPLL_REG_NUM_VER004    (34)
-#define MODA_REG_NUM_VER004    (10)
+#define MODA_REG_NUM_VER004    (11)
 #define MPLL_REG_NUM_VER004    (8)
 #define PNL_NUM_VER004         (177)
 
@@ -14981,6 +15040,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -14995,6 +15055,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15009,6 +15070,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15023,6 +15085,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15037,6 +15100,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15051,6 +15115,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15065,6 +15130,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15079,6 +15145,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15093,6 +15160,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15107,6 +15175,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15121,6 +15190,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15135,6 +15205,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15149,6 +15220,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15163,6 +15235,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15177,6 +15250,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15191,6 +15265,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15205,6 +15280,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15219,6 +15295,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15233,6 +15310,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15247,6 +15325,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15261,6 +15340,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15275,6 +15355,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15289,6 +15370,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15303,6 +15385,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15317,6 +15400,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15331,6 +15415,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15345,6 +15430,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15359,6 +15445,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15373,6 +15460,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15387,6 +15475,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15401,6 +15490,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15415,6 +15505,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15429,9 +15520,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15443,9 +15535,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15457,9 +15550,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15471,9 +15565,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15485,9 +15580,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15499,9 +15595,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15513,9 +15610,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15527,9 +15625,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15541,9 +15640,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15555,9 +15655,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15569,9 +15670,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15583,9 +15685,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15597,9 +15700,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15611,9 +15715,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15625,9 +15730,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15639,9 +15745,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15653,9 +15760,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15667,9 +15775,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15681,9 +15790,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15695,9 +15805,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15709,9 +15820,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15723,9 +15835,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15737,9 +15850,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15751,9 +15865,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15765,9 +15880,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15779,9 +15895,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x3FFF,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x5,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -15793,6 +15910,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15807,6 +15925,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15821,6 +15940,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15835,6 +15955,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15849,6 +15970,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15863,6 +15985,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15877,6 +16000,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15891,6 +16015,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15905,6 +16030,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15919,6 +16045,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15933,6 +16060,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15947,6 +16075,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15961,6 +16090,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15975,6 +16105,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -15989,6 +16120,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16003,6 +16135,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16017,6 +16150,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16031,6 +16165,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16045,6 +16180,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16059,6 +16195,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16073,6 +16210,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16087,6 +16225,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16101,6 +16240,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16115,6 +16255,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16129,6 +16270,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16143,6 +16285,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16157,6 +16300,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16171,6 +16315,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16185,6 +16330,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16199,6 +16345,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16213,6 +16360,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16227,6 +16375,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16241,6 +16390,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16255,6 +16405,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16269,6 +16420,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16283,6 +16435,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16297,6 +16450,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16311,6 +16465,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16325,6 +16480,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16339,6 +16495,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16353,6 +16510,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16367,6 +16525,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16381,6 +16540,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16395,6 +16555,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16409,6 +16570,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16423,6 +16585,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16437,6 +16600,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16451,6 +16615,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16465,6 +16630,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16479,6 +16645,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16493,6 +16660,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16507,6 +16675,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16521,6 +16690,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16535,6 +16705,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16549,6 +16720,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16563,6 +16735,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16577,6 +16750,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16591,6 +16765,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16605,6 +16780,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16619,6 +16795,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16633,6 +16810,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16647,6 +16825,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16661,6 +16840,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16675,6 +16855,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16689,6 +16870,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16703,6 +16885,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16717,6 +16900,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16731,6 +16915,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16745,6 +16930,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16759,6 +16945,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16773,6 +16960,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16787,6 +16975,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16801,6 +16990,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16815,6 +17005,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16829,6 +17020,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16843,6 +17035,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16857,6 +17050,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16871,6 +17065,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16885,6 +17080,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16899,6 +17095,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -16913,9 +17110,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -16927,9 +17125,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -16941,9 +17140,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -16955,9 +17155,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -16969,9 +17170,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -16983,9 +17185,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -16997,9 +17200,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -17011,9 +17215,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -17025,9 +17230,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -17039,9 +17245,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -17053,9 +17260,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -17067,9 +17275,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -17081,9 +17290,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -17095,9 +17305,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -17109,9 +17320,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -17123,9 +17335,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -17137,9 +17350,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -17151,9 +17365,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -17165,9 +17380,10 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484DF8,0x80,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x48463C,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
@@ -17179,6 +17395,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17193,6 +17410,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17207,6 +17425,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17221,6 +17440,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17235,6 +17455,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17249,6 +17470,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17263,6 +17485,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17277,6 +17500,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17291,6 +17515,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17305,6 +17530,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17319,6 +17545,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17333,6 +17560,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17347,6 +17575,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17361,6 +17590,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17375,6 +17605,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17389,6 +17620,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17403,6 +17635,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17417,6 +17650,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17431,6 +17665,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -17445,6 +17680,7 @@ TBLStruct MODASettingTBL_VER004[PNL_NUM_VER004][MODA_REG_NUM_VER004]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(14,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484DF8,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x48463C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
@@ -19941,16 +20177,14 @@ uint16_t lpll_LoopDiv_VER004[PNL_NUM_VER004]=
     5,           //E_PNL_SUPPORTED_LPLL_Vx1_8bit_8_lane_4K1K144_180to180MHz_VER004    NO.176
 };
 
-//======version004 end======
+//======version0400 end======
 
-//======version4 end======
-
-//======version005 start======
+//======version0500 start======
 
 #define LPLL_REG_NUM_VER005    (36)
-#define MODA_REG_NUM_VER005    (10)
+#define MODA_REG_NUM_VER005    (11)
 #define MPLL_REG_NUM_VER005    (8)
-#define PNL_NUM_VER005         (232)
+#define PNL_NUM_VER005         (273)
 
 TBLStruct LPLLSettingTBL_VER005[PNL_NUM_VER005][LPLL_REG_NUM_VER005]=
 {
@@ -27274,7 +27508,7 @@ TBLStruct LPLLSettingTBL_VER005[PNL_NUM_VER005][LPLL_REG_NUM_VER005]=
         {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202to405MHz_VER005    NO.183
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202p5to405MHz_VER005    NO.183
       //Address,Value,Mask
         {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
         {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
@@ -27314,7 +27548,7 @@ TBLStruct LPLLSettingTBL_VER005[PNL_NUM_VER005][LPLL_REG_NUM_VER005]=
         {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202to202MHz_VER005    NO.184
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202p5to202p5MHz_VER005    NO.184
       //Address,Value,Mask
         {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
         {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
@@ -29154,7 +29388,7 @@ TBLStruct LPLLSettingTBL_VER005[PNL_NUM_VER005][LPLL_REG_NUM_VER005]=
         {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202to405MHz_VER005    NO.230
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202p5to405MHz_VER005    NO.230
       //Address,Value,Mask
         {0x48600C,0x6,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
         {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
@@ -29194,7 +29428,7 @@ TBLStruct LPLLSettingTBL_VER005[PNL_NUM_VER005][LPLL_REG_NUM_VER005]=
         {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202to202MHz_VER005    NO.231
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202p5to202p5MHz_VER005    NO.231
       //Address,Value,Mask
         {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
         {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
@@ -29234,8 +29468,1647 @@ TBLStruct LPLLSettingTBL_VER005[PNL_NUM_VER005][LPLL_REG_NUM_VER005]=
         {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
     },
 
-};
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K120_CML_300to600MHz_VER005    NO.232
+      //Address,Value,Mask
+        {0x48600C,0x4,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x3,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
 
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K120_CML_300to300MHz_VER005    NO.233
+      //Address,Value,Mask
+        {0x48600C,0x4,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x3,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K144_CML_360to720MHz_VER005    NO.234
+      //Address,Value,Mask
+        {0x48600C,0x6,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K144_CML_360to360MHz_VER005    NO.235
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_1_381to762MHz_VER005    NO.236
+      //Address,Value,Mask
+        {0x48600C,0x6,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x0,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_1_381to381MHz_VER005    NO.237
+      //Address,Value,Mask
+        {0x48600C,0x6,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x0,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_2_388to776MHz_VER005    NO.238
+      //Address,Value,Mask
+        {0x48600C,0x6,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x0,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_2_388to388MHz_VER005    NO.239
+      //Address,Value,Mask
+        {0x48600C,0x6,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x0,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_3_410p5to821MHz_VER005    NO.240
+      //Address,Value,Mask
+        {0x48600C,0x6,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x0,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_3_410p5to410p5MHz_VER005    NO.241
+      //Address,Value,Mask
+        {0x48600C,0x6,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x0,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K1K165_300to408MHz_VER005    NO.242
+      //Address,Value,Mask
+        {0x48600C,0x4,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x3,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x0,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K1K165_272to300MHz_VER005    NO.243
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x0,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x1,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x0,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x1_4K60_CML_300to600MHz_VER005    NO.244
+      //Address,Value,Mask
+        {0x48600C,0x4,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x3,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x1_4K60_CML_300to300MHz_VER005    NO.245
+      //Address,Value,Mask
+        {0x48600C,0x4,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x3,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x2_4K60_CML_300to600MHz_VER005    NO.246
+      //Address,Value,Mask
+        {0x48600C,0x4,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x1,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x3,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x1,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x1,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x2_4K60_CML_300to300MHz_VER005    NO.247
+      //Address,Value,Mask
+        {0x48600C,0x4,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x1,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x3,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x1,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x1,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_450to600MHz_VER005    NO.248
+      //Address,Value,Mask
+        {0x48600C,0x4,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x3,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x0,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_300to450MHz_VER005    NO.249
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x1,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x0,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_300to300MHz_VER005    NO.250
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x1,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x0,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K60_CML_300to600MHz_VER005    NO.251
+      //Address,Value,Mask
+        {0x48600C,0x4,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x1,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x3,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x1,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x1,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K60_CML_300to300MHz_VER005    NO.252
+      //Address,Value,Mask
+        {0x48600C,0x4,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x1,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x3,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x1,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x1,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_360to600MHz_VER005    NO.253
+      //Address,Value,Mask
+        {0x48600C,0x4,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x3,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x0,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x1,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x4,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x4,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_300to360MHz_VER005    NO.254
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x1,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x0,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x1,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x4,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x4,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_300to300MHz_VER005    NO.255
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x1,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x0,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x1,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x4,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x4,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K60_CML_300to600MHz_VER005    NO.256
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x0,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x4,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x0,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x1,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K60_CML_300to300MHz_VER005    NO.257
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x0,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x4,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x0,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x1,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K120_CML_300to600MHz_VER005    NO.258
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x0,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x1,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K120_CML_300to300MHz_VER005    NO.259
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x0,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x1,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K1K144_CML_180to360MHz_VER005    NO.260
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x1,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x1,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x1,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K1K144_CML_180to180MHz_VER005    NO.261
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x1,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x1,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x1,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_270to360MHz_VER005    NO.262
+      //Address,Value,Mask
+        {0x48600C,0x4,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x3,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x0,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x1,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x1,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x1,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_180to270MHz_VER005    NO.263
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x1,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x0,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x1,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x1,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x1,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_180to180MHz_VER005    NO.264
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x1,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x0,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x1,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x1,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x1,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_CML_360to720MHz_VER005    NO.265
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x0,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x1,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x7,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x3,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_CML_360to360MHz_VER005    NO.266
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x0,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x1,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x7,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x3,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_LVDS_360to720MHz_VER005    NO.267
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x0,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x1,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x7,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x3,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_LVDS_360to360MHz_VER005    NO.268
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x0,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x1,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x7,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x2,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x3,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_360to720MHz_VER005    NO.269
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_360to360MHz_VER005    NO.270
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_CML_360to720MHz_VER005    NO.271
+      //Address,Value,Mask
+        {0x48600C,0x6,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_CML_360to360MHz_VER005    NO.272
+      //Address,Value,Mask
+        {0x48600C,0x5,Fld(3,2,AC_MSKW10)},//reg_lpll1_ibias_ictrl
+        {0x486054,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_input_div_first
+        {0x486004,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll1_loop_div_first
+        {0x486004,0x2,Fld(5,8,AC_MSKW10)},//reg_lpll1_loop_div_second
+        {0x486008,0x0,Fld(2,0,AC_MSKW10)},//reg_lpll1_scalar_div_first
+        {0x486008,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_scalar_div_second
+        {0x4860D4,0x7,Fld(3,12,AC_MSKW10)},//reg_lpll1_skew_div
+        {0x4860B8,0x0,Fld(3,0,AC_MSKW10)},//reg_lpll1_fifo_div
+        {0x48600C,0x1,Fld(1,11,AC_MSKW10)},//reg_lpll1_fifo_div5_en
+        {0x4860B8,0x1,Fld(1,12,AC_MSKW10)},//reg_lpll1_en_fix_clk
+        {0x4860D4,0x1,Fld(1,5,AC_MSKW10)},//reg_lpll_2ndpll_clk_sel
+        {0x4860AC,0x3,Fld(2,12,AC_MSKW10)},//reg_lpll1_mode_sel
+        {0x4860D0,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_fine_phsel1
+        {0x4860D0,0x0,Fld(4,8,AC_MSKW10)},//reg_lpll1_fine_phsel2
+        {0x48619C,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll1_coarse_phsel1
+        {0x48619C,0x0,Fld(4,4,AC_MSKW10)},//reg_lpll1_coarse_phsel2
+        {0x4860DC,0x0,Fld(1,4,AC_MSKW10)},//reg_lpll1_test[20]
+        {0x486010,0x0,Fld(1,13,AC_MSKW10)},//reg_lpll1_sdiv3p5_en
+        {0x48600C,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_sdiv2p5_en
+        {0x4860B8,0x1,Fld(1,6,AC_MSKW10)},//reg_lpll1_en_fifo
+        {0x4860B8,0x1,Fld(1,4,AC_MSKW10)},//reg_lpll1_en_scalar
+        {0x4860DC,0x0,Fld(1,2,AC_MSKW10)},//reg_lpll1_test[18]
+        {0x4860DC,0x0,Fld(1,0,AC_MSKW10)},//reg_lpll1_test[16]
+        {0x4860DC,0x0,Fld(1,6,AC_MSKW10)},//reg_lpll1_test[22]
+        {0x4860BC,0x2,Fld(2,8,AC_MSKW10)},//reg_lpll1_master_slave_div_first
+        {0x4860BC,0x0,Fld(1,12,AC_MSKW10)},//reg_lpll1_master_slave_div3_en
+        {0x4860BC,0x0,Fld(1,10,AC_MSKW10)},//reg_lpll1_master_slave_div5_en
+        {0x4860CC,0x0,Fld(1,5,AC_MSKW10)},//reg_lpll2_pd
+        {0x4860CC,0x0,Fld(4,9,AC_MSKW10)},//reg_lpll2_ibias_ictrl
+        {0x4860CC,0x1,Fld(1,13,AC_MSKW10)},//reg_lpll2_ibias_ctrl_extra
+        {0x4860C0,0x5,Fld(5,0,AC_MSKW10)},//reg_lpll2_input_div_first
+        {0x4860C4,0x3,Fld(2,0,AC_MSKW10)},//reg_lpll2_loop_div_first
+        {0x4860C4,0x0,Fld(5,8,AC_MSKW10)},//reg_lpll2_loop_div_second
+        {0x4860C8,0x0,Fld(4,0,AC_MSKW10)},//reg_lpll2_post_div
+        {0x4860E0,0x0,Fld(1,9,AC_MSKW10)},//reg_lpll1_scalar2fifo_en
+        {0x4860E0,0x0,Fld(1,8,AC_MSKW10)},//reg_lpll1_scalar2fifo_div2
+    },
+
+};
 TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
 {
     { //E_PNL_SUPPORTED_LPLL_LVDS_1ch_450to600MHz_VER005    NO.0
@@ -29246,6 +31119,7 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
@@ -29260,6 +31134,7 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
@@ -29274,6 +31149,7 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
@@ -29288,6 +31164,7 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
@@ -29302,6 +31179,7 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
@@ -29316,6 +31194,7 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
@@ -29330,6 +31209,7 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
@@ -29344,6 +31224,7 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
@@ -29358,6 +31239,7 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
@@ -29372,6 +31254,7 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
@@ -29386,6 +31269,7 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
@@ -29400,405 +31284,434 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 6x1_4K60_CML_360to600MHz_VER005    NO.12
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_6x1_4K60_CML_360to600MHz_VER005    NO.12
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 6x1_4K60_CML_300to360MHz_VER005    NO.13
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_6x1_4K60_CML_300to360MHz_VER005    NO.13
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 6x1_4K60_CML_300to300MHz_VER005    NO.14
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_6x1_4K60_CML_300to300MHz_VER005    NO.14
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 8x1_4K60_CML_450to600MHz_VER005    NO.15
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_8x1_4K60_CML_450to600MHz_VER005    NO.15
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 8x1_4K60_CML_300to450MHz_VER005    NO.16
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_8x1_4K60_CML_300to450MHz_VER005    NO.16
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 8x1_4K60_CML_300to300MHz_VER005    NO.17
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_8x1_4K60_CML_300to300MHz_VER005    NO.17
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K60_CML_300to600MHz_VER005    NO.18
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K60_CML_300to600MHz_VER005    NO.18
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K60_CML_300to300MHz_VER005    NO.19
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K60_CML_300to300MHz_VER005    NO.19
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K120_CML_360to600MHz_VER005    NO.20
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K120_CML_360to600MHz_VER005    NO.20
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K120_CML_300to360MHz_VER005    NO.21
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K120_CML_300to360MHz_VER005    NO.21
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K120_CML_300to300MHz_VER005    NO.22
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K120_CML_300to300MHz_VER005    NO.22
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 16x1_4K120_CML_450to600MHz_VER005    NO.23
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_16x1_4K120_CML_450to600MHz_VER005    NO.23
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 16x1_4K120_CML_300to450MHz_VER005    NO.24
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_16x1_4K120_CML_300to450MHz_VER005    NO.24
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 16x1_4K120_CML_300to300MHz_VER005    NO.25
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_16x1_4K120_CML_300to300MHz_VER005    NO.25
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K144_CML_360to720MHz_VER005    NO.26
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K144_CML_360to720MHz_VER005    NO.26
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K144_CML_360to360MHz_VER005    NO.27
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K144_CML_360to360MHz_VER005    NO.27
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 16x1_4K144_CML_480to720MHz_VER005    NO.28
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_16x1_4K144_CML_480to720MHz_VER005    NO.28
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 16x1_4K144_CML_360to480MHz_VER005    NO.29
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_16x1_4K144_CML_360to480MHz_VER005    NO.29
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 16x1_4K144_CML_360to360MHz_VER005    NO.30
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_16x1_4K144_CML_360to360MHz_VER005    NO.30
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 12x1_4K60_CML_300to600MHz_VER005    NO.31
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_12x1_4K60_CML_300to600MHz_VER005    NO.31
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 12x1_4K60_CML_300to300MHz_VER005    NO.32
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_12x1_4K60_CML_300to300MHz_VER005    NO.32
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 16x1_4K60_CML_300to600MHz_VER005    NO.33
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_16x1_4K60_CML_300to600MHz_VER005    NO.33
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 16x1_4K60_CML_300to300MHz_VER005    NO.34
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_16x1_4K60_CML_300to300MHz_VER005    NO.34
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 12x1_4K120_CML_300to600MHz_VER005    NO.35
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_12x1_4K120_CML_300to600MHz_VER005    NO.35
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 12x1_4K120_CML_300to300MHz_VER005    NO.36
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_12x1_4K120_CML_300to300MHz_VER005    NO.36
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 16x1_4K120_CML_400to600MHz_VER005    NO.37
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_16x1_4K120_CML_400to600MHz_VER005    NO.37
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 16x1_4K120_CML_300to400MHz_VER005    NO.38
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_16x1_4K120_CML_300to400MHz_VER005    NO.38
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 16x1_4K120_CML_300to300MHz_VER005    NO.39
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_16x1_4K120_CML_300to300MHz_VER005    NO.39
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 6x1_4K60_LVDS_360to600MHz_VER005    NO.40
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_6x1_4K60_LVDS_360to600MHz_VER005    NO.40
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -29806,13 +31719,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 6x1_4K60_LVDS_300to360MHz_VER005    NO.41
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_6x1_4K60_LVDS_300to360MHz_VER005    NO.41
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -29820,13 +31734,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 6x1_4K60_LVDS_300to300MHz_VER005    NO.42
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_6x1_4K60_LVDS_300to300MHz_VER005    NO.42
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -29834,13 +31749,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 8x1_4K60_LVDS_450to600MHz_VER005    NO.43
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_8x1_4K60_LVDS_450to600MHz_VER005    NO.43
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -29848,13 +31764,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 8x1_4K60_LVDS_300to450MHz_VER005    NO.44
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_8x1_4K60_LVDS_300to450MHz_VER005    NO.44
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -29862,13 +31779,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 8x1_4K60_LVDS_300to300MHz_VER005    NO.45
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_8x1_4K60_LVDS_300to300MHz_VER005    NO.45
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -29876,13 +31794,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K60_LVDS_300to600MHz_VER005    NO.46
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K60_LVDS_300to600MHz_VER005    NO.46
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -29890,13 +31809,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K60_LVDS_300to300MHz_VER005    NO.47
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K60_LVDS_300to300MHz_VER005    NO.47
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -29904,13 +31824,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K120_LVDS_360to600MHz_VER005    NO.48
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K120_LVDS_360to600MHz_VER005    NO.48
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -29918,13 +31839,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K120_LVDS_300to360MHz_VER005    NO.49
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K120_LVDS_300to360MHz_VER005    NO.49
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -29932,13 +31854,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K120_LVDS_300to300MHz_VER005    NO.50
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K120_LVDS_300to300MHz_VER005    NO.50
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -29946,13 +31869,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 16x1_4K120_LVDS_450to600MHz_VER005    NO.51
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_16x1_4K120_LVDS_450to600MHz_VER005    NO.51
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -29960,13 +31884,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 16x1_4K120_LVDS_300to450MHz_VER005    NO.52
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_16x1_4K120_LVDS_300to450MHz_VER005    NO.52
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -29974,13 +31899,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 16x1_4K120_LVDS_300to300MHz_VER005    NO.53
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_16x1_4K120_LVDS_300to300MHz_VER005    NO.53
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -29988,13 +31914,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K144_LVDS_360to720MHz_VER005    NO.54
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K144_LVDS_360to720MHz_VER005    NO.54
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30002,13 +31929,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K144_LVDS_360to360MHz_VER005    NO.55
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K144_LVDS_360to360MHz_VER005    NO.55
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30016,13 +31944,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 16x1_4K144_LVDS_480to720MHz_VER005    NO.56
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_16x1_4K144_LVDS_480to720MHz_VER005    NO.56
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30030,13 +31959,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 16x1_4K144_LVDS_360to480MHz_VER005    NO.57
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_16x1_4K144_LVDS_360to480MHz_VER005    NO.57
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30044,13 +31974,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 16x1_4K144_LVDS_360to360MHz_VER005    NO.58
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_16x1_4K144_LVDS_360to360MHz_VER005    NO.58
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30058,13 +31989,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 12x1_4K60_LVDS_300to600MHz_VER005    NO.59
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_12x1_4K60_LVDS_300to600MHz_VER005    NO.59
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30072,13 +32004,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 12x1_4K60_LVDS_300to300MHz_VER005    NO.60
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_12x1_4K60_LVDS_300to300MHz_VER005    NO.60
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30086,13 +32019,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 16x1_4K60_LVDS_300to600MHz_VER005    NO.61
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_16x1_4K60_LVDS_300to600MHz_VER005    NO.61
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30100,13 +32034,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 16x1_4K60_LVDS_300to300MHz_VER005    NO.62
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_16x1_4K60_LVDS_300to300MHz_VER005    NO.62
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30114,13 +32049,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 12x1_4K120_LVDS_300to600MHz_VER005    NO.63
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_12x1_4K120_LVDS_300to600MHz_VER005    NO.63
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30128,13 +32064,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 12x1_4K120_LVDS_300to300MHz_VER005    NO.64
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_12x1_4K120_LVDS_300to300MHz_VER005    NO.64
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30142,13 +32079,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 16x1_4K120_LVDS_400to600MHz_VER005    NO.65
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_16x1_4K120_LVDS_400to600MHz_VER005    NO.65
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30156,13 +32094,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 16x1_4K120_LVDS_300to400MHz_VER005    NO.66
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_16x1_4K120_LVDS_300to400MHz_VER005    NO.66
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30170,13 +32109,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 16x1_4K120_LVDS_300to300MHz_VER005    NO.67
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_16x1_4K120_LVDS_300to300MHz_VER005    NO.67
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30184,13 +32124,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 6x1_4K60_400to600MHz_VER005    NO.68
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_6x1_4K60_400to600MHz_VER005    NO.68
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30198,13 +32139,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 6x1_4K60_300to400MHz_VER005    NO.69
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_6x1_4K60_300to400MHz_VER005    NO.69
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30212,13 +32154,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 6x1_4K60_300to300MHz_VER005    NO.70
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_6x1_4K60_300to300MHz_VER005    NO.70
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30226,13 +32169,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 8x1_4K60_450to600MHz_VER005    NO.71
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_8x1_4K60_450to600MHz_VER005    NO.71
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30240,13 +32184,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 8x1_4K60_300to450MHz_VER005    NO.72
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_8x1_4K60_300to450MHz_VER005    NO.72
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30254,13 +32199,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 8x1_4K60_300to300MHz_VER005    NO.73
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_8x1_4K60_300to300MHz_VER005    NO.73
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30268,13 +32214,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 12x1_4K60_300to600MHz_VER005    NO.74
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_12x1_4K60_300to600MHz_VER005    NO.74
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30282,13 +32229,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 12x1_4K60_300to300MHz_VER005    NO.75
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_12x1_4K60_300to300MHz_VER005    NO.75
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30296,13 +32244,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 16x1_4K60_450to600MHz_VER005    NO.76
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_16x1_4K60_450to600MHz_VER005    NO.76
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30310,13 +32259,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 16x1_4K60_300to450MHz_VER005    NO.77
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_16x1_4K60_300to450MHz_VER005    NO.77
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30324,13 +32274,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 16x1_4K60_300to300MHz_VER005    NO.78
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_16x1_4K60_300to300MHz_VER005    NO.78
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30338,13 +32289,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 12x1_4K120_400to600MHz_VER005    NO.79
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_12x1_4K120_400to600MHz_VER005    NO.79
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30352,13 +32304,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 12x1_4K120_300to400MHz_VER005    NO.80
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_12x1_4K120_300to400MHz_VER005    NO.80
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30366,13 +32319,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 12x1_4K120_300to300MHz_VER005    NO.81
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_12x1_4K120_300to300MHz_VER005    NO.81
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30380,13 +32334,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 12x1_4K144_360to720MHz_VER005    NO.82
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_12x1_4K144_360to720MHz_VER005    NO.82
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30394,13 +32349,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 12x1_4K144_360to360MHz_VER005    NO.83
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_12x1_4K144_360to360MHz_VER005    NO.83
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30408,13 +32364,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 16x1_4K120_300to600MHz_VER005    NO.84
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_16x1_4K120_300to600MHz_VER005    NO.84
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30422,13 +32379,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 16x1_4K120_300to300MHz_VER005    NO.85
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_16x1_4K120_300to300MHz_VER005    NO.85
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30436,13 +32394,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 16x1_4K144_540to720MHz_VER005    NO.86
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_16x1_4K144_540to720MHz_VER005    NO.86
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30450,13 +32409,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 16x1_4K144_360to540MHz_VER005    NO.87
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_16x1_4K144_360to540MHz_VER005    NO.87
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30464,13 +32424,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 16x1_4K144_360to360MHz_VER005    NO.88
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_16x1_4K144_360to360MHz_VER005    NO.88
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30478,13 +32439,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 10bit 12x1_4K60_300to600MHz_VER005    NO.89
+    { //E_PNL_SUPPORTED_LPLL_USI_T_10bit_12x1_4K60_300to600MHz_VER005    NO.89
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30492,13 +32454,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 10bit 12x1_4K60_300to300MHz_VER005    NO.90
+    { //E_PNL_SUPPORTED_LPLL_USI_T_10bit_12x1_4K60_300to300MHz_VER005    NO.90
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30506,13 +32469,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 10bit 16x1_4K60_300to600MHz_VER005    NO.91
+    { //E_PNL_SUPPORTED_LPLL_USI_T_10bit_16x1_4K60_300to600MHz_VER005    NO.91
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30520,13 +32484,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 10bit 16x1_4K60_300to300MHz_VER005    NO.92
+    { //E_PNL_SUPPORTED_LPLL_USI_T_10bit_16x1_4K60_300to300MHz_VER005    NO.92
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30534,13 +32499,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 10bit 12x1_4K120_300to600MHz_VER005    NO.93
+    { //E_PNL_SUPPORTED_LPLL_USI_T_10bit_12x1_4K120_300to600MHz_VER005    NO.93
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30548,13 +32514,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 10bit 12x1_4K120_300to300MHz_VER005    NO.94
+    { //E_PNL_SUPPORTED_LPLL_USI_T_10bit_12x1_4K120_300to300MHz_VER005    NO.94
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30562,13 +32529,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 10bit 16x1_4K120_400to600MHz_VER005    NO.95
+    { //E_PNL_SUPPORTED_LPLL_USI_T_10bit_16x1_4K120_400to600MHz_VER005    NO.95
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30576,13 +32544,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 10bit 16x1_4K120_300to400MHz_VER005    NO.96
+    { //E_PNL_SUPPORTED_LPLL_USI_T_10bit_16x1_4K120_300to400MHz_VER005    NO.96
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30590,13 +32559,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_USI_T 10bit 16x1_4K120_300to300MHz_VER005    NO.97
+    { //E_PNL_SUPPORTED_LPLL_USI_T_10bit_16x1_4K120_300to300MHz_VER005    NO.97
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30604,13 +32574,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_27 8bit 6x1_4K60_400to600MHz_VER005    NO.98
+    { //E_PNL_SUPPORTED_LPLL_CMPI_27_8bit_6x1_4K60_400to600MHz_VER005    NO.98
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30618,13 +32589,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_27 8bit 6x1_4K60_300to400MHz_VER005    NO.99
+    { //E_PNL_SUPPORTED_LPLL_CMPI_27_8bit_6x1_4K60_300to400MHz_VER005    NO.99
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30632,13 +32604,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_27 8bit 6x1_4K60_300to300MHz_VER005    NO.100
+    { //E_PNL_SUPPORTED_LPLL_CMPI_27_8bit_6x1_4K60_300to300MHz_VER005    NO.100
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30646,13 +32619,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_27 8bit 8x1_4K60_450to600MHz_VER005    NO.101
+    { //E_PNL_SUPPORTED_LPLL_CMPI_27_8bit_8x1_4K60_450to600MHz_VER005    NO.101
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30660,13 +32634,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_27 8bit 8x1_4K60_300to450MHz_VER005    NO.102
+    { //E_PNL_SUPPORTED_LPLL_CMPI_27_8bit_8x1_4K60_300to450MHz_VER005    NO.102
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30674,13 +32649,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_27 8bit 8x1_4K60_300to300MHz_VER005    NO.103
+    { //E_PNL_SUPPORTED_LPLL_CMPI_27_8bit_8x1_4K60_300to300MHz_VER005    NO.103
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30688,13 +32664,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_27 8bit 12x1_4K60_300to600MHz_VER005    NO.104
+    { //E_PNL_SUPPORTED_LPLL_CMPI_27_8bit_12x1_4K60_300to600MHz_VER005    NO.104
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30702,13 +32679,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_27 8bit 12x1_4K60_300to300MHz_VER005    NO.105
+    { //E_PNL_SUPPORTED_LPLL_CMPI_27_8bit_12x1_4K60_300to300MHz_VER005    NO.105
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30716,13 +32694,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_27 8bit 12x1_4K120_400to600MHz_VER005    NO.106
+    { //E_PNL_SUPPORTED_LPLL_CMPI_27_8bit_12x1_4K120_400to600MHz_VER005    NO.106
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30730,13 +32709,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_27 8bit 12x1_4K120_300to400MHz_VER005    NO.107
+    { //E_PNL_SUPPORTED_LPLL_CMPI_27_8bit_12x1_4K120_300to400MHz_VER005    NO.107
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30744,13 +32724,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_27 8bit 12x1_4K120_300to300MHz_VER005    NO.108
+    { //E_PNL_SUPPORTED_LPLL_CMPI_27_8bit_12x1_4K120_300to300MHz_VER005    NO.108
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30758,13 +32739,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_27 8bit 12x1_4K144_360to720MHz_VER005    NO.109
+    { //E_PNL_SUPPORTED_LPLL_CMPI_27_8bit_12x1_4K144_360to720MHz_VER005    NO.109
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30772,13 +32754,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_27 8bit 12x1_4K144_360to360MHz_VER005    NO.110
+    { //E_PNL_SUPPORTED_LPLL_CMPI_27_8bit_12x1_4K144_360to360MHz_VER005    NO.110
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30786,13 +32769,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_24 10bit 12x1_4K60_300to600MHz_VER005    NO.111
+    { //E_PNL_SUPPORTED_LPLL_CMPI_24_10bit_12x1_4K60_300to600MHz_VER005    NO.111
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30800,13 +32784,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_24 10bit 12x1_4K60_300to300MHz_VER005    NO.112
+    { //E_PNL_SUPPORTED_LPLL_CMPI_24_10bit_12x1_4K60_300to300MHz_VER005    NO.112
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30814,13 +32799,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_24 10bit 12x1_4K120_300to600MHz_VER005    NO.113
+    { //E_PNL_SUPPORTED_LPLL_CMPI_24_10bit_12x1_4K120_300to600MHz_VER005    NO.113
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30828,13 +32814,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_24 10bit 12x1_4K120_300to300MHz_VER005    NO.114
+    { //E_PNL_SUPPORTED_LPLL_CMPI_24_10bit_12x1_4K120_300to300MHz_VER005    NO.114
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30842,13 +32829,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 6x1_4K60_400to600MHz_VER005    NO.115
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_6x1_4K60_400to600MHz_VER005    NO.115
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30856,13 +32844,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 6x1_4K60_300to400MHz_VER005    NO.116
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_6x1_4K60_300to400MHz_VER005    NO.116
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30870,13 +32859,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 6x1_4K60_300to300MHz_VER005    NO.117
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_6x1_4K60_300to300MHz_VER005    NO.117
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30884,13 +32874,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 6x2_4K60_300to600MHz_VER005    NO.118
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_6x2_4K60_300to600MHz_VER005    NO.118
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30898,13 +32889,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 6x2_4K60_300to300MHz_VER005    NO.119
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_6x2_4K60_300to300MHz_VER005    NO.119
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30912,13 +32904,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 8x1_4K60_450to600MHz_VER005    NO.120
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_8x1_4K60_450to600MHz_VER005    NO.120
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30926,13 +32919,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 8x1_4K60_300to450MHz_VER005    NO.121
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_8x1_4K60_300to450MHz_VER005    NO.121
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30940,13 +32934,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 8x1_4K60_300to300MHz_VER005    NO.122
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_8x1_4K60_300to300MHz_VER005    NO.122
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30954,13 +32949,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 12x1_4K60_300to600MHz_VER005    NO.123
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_12x1_4K60_300to600MHz_VER005    NO.123
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30968,13 +32964,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 12x1_4K60_300to300MHz_VER005    NO.124
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_12x1_4K60_300to300MHz_VER005    NO.124
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30982,13 +32979,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 12x1_4K120_400to600MHz_VER005    NO.125
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_12x1_4K120_400to600MHz_VER005    NO.125
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -30996,13 +32994,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 12x1_4K120_300to400MHz_VER005    NO.126
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_12x1_4K120_300to400MHz_VER005    NO.126
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31010,13 +33009,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 12x1_4K120_300to300MHz_VER005    NO.127
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_12x1_4K120_300to300MHz_VER005    NO.127
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31024,13 +33024,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 12x1_4K144_360to720MHz_VER005    NO.128
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_12x1_4K144_360to720MHz_VER005    NO.128
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31038,13 +33039,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 12x1_4K144_360to360MHz_VER005    NO.129
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_12x1_4K144_360to360MHz_VER005    NO.129
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31052,13 +33054,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 10bit 6x2_4K60_300to600MHz_VER005    NO.130
+    { //E_PNL_SUPPORTED_LPLL_ISP_10bit_6x2_4K60_300to600MHz_VER005    NO.130
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31066,13 +33069,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 10bit 6x2_4K60_300to300MHz_VER005    NO.131
+    { //E_PNL_SUPPORTED_LPLL_ISP_10bit_6x2_4K60_300to300MHz_VER005    NO.131
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31080,13 +33084,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 10bit 12x1_4K60_300to600MHz_VER005    NO.132
+    { //E_PNL_SUPPORTED_LPLL_ISP_10bit_12x1_4K60_300to600MHz_VER005    NO.132
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31094,13 +33099,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 10bit 12x1_4K60_300to300MHz_VER005    NO.133
+    { //E_PNL_SUPPORTED_LPLL_ISP_10bit_12x1_4K60_300to300MHz_VER005    NO.133
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31108,13 +33114,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 10bit 12x1_4K120_300to600MHz_VER005    NO.134
+    { //E_PNL_SUPPORTED_LPLL_ISP_10bit_12x1_4K120_300to600MHz_VER005    NO.134
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31122,13 +33129,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 10bit 12x1_4K120_300to300MHz_VER005    NO.135
+    { //E_PNL_SUPPORTED_LPLL_ISP_10bit_12x1_4K120_300to300MHz_VER005    NO.135
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31136,13 +33144,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 10bit 12x1_4K144_360to720MHz_VER005    NO.136
+    { //E_PNL_SUPPORTED_LPLL_ISP_10bit_12x1_4K144_360to720MHz_VER005    NO.136
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31150,13 +33159,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 10bit 12x1_4K144_360to360MHz_VER005    NO.137
+    { //E_PNL_SUPPORTED_LPLL_ISP_10bit_12x1_4K144_360to360MHz_VER005    NO.137
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31164,13 +33174,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 8bit 6x1_4K60_300to600MHz_VER005    NO.138
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x1_4K60_300to600MHz_VER005    NO.138
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31178,13 +33189,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 8bit 6x1_4K60_300to300MHz_VER005    NO.139
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x1_4K60_300to300MHz_VER005    NO.139
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31192,13 +33204,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 8bit 6x2_4K60_300to600MHz_VER005    NO.140
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x2_4K60_300to600MHz_VER005    NO.140
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31206,13 +33219,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 8bit 6x2_4K60_300to300MHz_VER005    NO.141
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x2_4K60_300to300MHz_VER005    NO.141
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31220,13 +33234,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 8bit 8x1_4K60_450to600MHz_VER005    NO.142
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_450to600MHz_VER005    NO.142
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31234,13 +33249,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 8bit 8x1_4K60_300to450MHz_VER005    NO.143
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_300to450MHz_VER005    NO.143
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31248,13 +33264,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 8bit 8x1_4K60_300to300MHz_VER005    NO.144
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_300to300MHz_VER005    NO.144
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31262,13 +33279,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 8bit 12x1_4K60_300to600MHz_VER005    NO.145
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K60_300to600MHz_VER005    NO.145
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31276,13 +33294,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 8bit 12x1_4K60_300to300MHz_VER005    NO.146
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K60_300to300MHz_VER005    NO.146
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31290,13 +33309,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 8bit 12x1_4K120_300to600MHz_VER005    NO.147
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K120_300to600MHz_VER005    NO.147
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31304,13 +33324,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 8bit 12x1_4K120_300to300MHz_VER005    NO.148
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K120_300to300MHz_VER005    NO.148
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31318,13 +33339,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 8bit 12x1_4K144_360to720MHz_VER005    NO.149
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K144_360to720MHz_VER005    NO.149
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31332,13 +33354,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 8bit 12x1_4K144_360to360MHz_VER005    NO.150
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K144_360to360MHz_VER005    NO.150
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31346,13 +33369,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 10bit 8x1_4K60_360to600MHz_VER005    NO.151
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_360to600MHz_VER005    NO.151
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31360,13 +33384,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 10bit 8x1_4K60_300to360MHz_VER005    NO.152
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_300to360MHz_VER005    NO.152
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31374,13 +33399,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 10bit 8x1_4K60_300to300MHz_VER005    NO.153
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_300to300MHz_VER005    NO.153
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31388,13 +33414,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 10bit 12x1_4K60_300to600MHz_VER005    NO.154
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K60_300to600MHz_VER005    NO.154
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31402,13 +33429,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 10bit 12x1_4K60_300to300MHz_VER005    NO.155
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K60_300to300MHz_VER005    NO.155
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31416,13 +33444,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 10bit 12x1_4K120_300to600MHz_VER005    NO.156
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K120_300to600MHz_VER005    NO.156
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31430,13 +33459,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 10bit 12x1_4K120_300to300MHz_VER005    NO.157
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K120_300to300MHz_VER005    NO.157
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31444,13 +33474,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 10bit 2_lane_2K60_300to600MHz_VER005    NO.158
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_2_lane_2K60_300to600MHz_VER005    NO.158
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31458,13 +33489,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 10bit 2_lane_2K60_300to300MHz_VER005    NO.159
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_2_lane_2K60_300to300MHz_VER005    NO.159
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31472,13 +33504,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 10bit 4_lane_4K30_300to600MHz_VER005    NO.160
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_4_lane_4K30_300to600MHz_VER005    NO.160
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31486,13 +33519,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 10bit 4_lane_4K30_300to300MHz_VER005    NO.161
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_4_lane_4K30_300to300MHz_VER005    NO.161
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31500,13 +33534,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 10bit 8_lane_4K60_300to600MHz_VER005    NO.162
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K60_300to600MHz_VER005    NO.162
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31514,13 +33549,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 10bit 8_lane_4K60_300to300MHz_VER005    NO.163
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K60_300to300MHz_VER005    NO.163
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31528,13 +33564,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 10bit 16_lane_4K120_300to600MHz_VER005    NO.164
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K120_300to600MHz_VER005    NO.164
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31542,13 +33579,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 10bit 16_lane_4K120_300to300MHz_VER005    NO.165
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K120_300to300MHz_VER005    NO.165
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31556,13 +33594,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 10bit 16_lane_4K144_360to720MHz_VER005    NO.166
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K144_360to720MHz_VER005    NO.166
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31570,13 +33609,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 10bit 16_lane_4K144_360to360MHz_VER005    NO.167
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K144_360to360MHz_VER005    NO.167
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31584,13 +33624,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 2_lane_2K60_450to600MHz_VER005    NO.168
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_2_lane_2K60_450to600MHz_VER005    NO.168
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31598,13 +33639,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 2_lane_2K60_300to450MHz_VER005    NO.169
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_2_lane_2K60_300to450MHz_VER005    NO.169
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31612,13 +33654,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 2_lane_2K60_300to300MHz_VER005    NO.170
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_2_lane_2K60_300to300MHz_VER005    NO.170
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31626,13 +33669,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 4_lane_4K30_450to600MHz_VER005    NO.171
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_4_lane_4K30_450to600MHz_VER005    NO.171
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31640,13 +33684,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 4_lane_4K30_300to450MHz_VER005    NO.172
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_4_lane_4K30_300to450MHz_VER005    NO.172
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31654,13 +33699,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 4_lane_4K30_300to300MHz_VER005    NO.173
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_4_lane_4K30_300to300MHz_VER005    NO.173
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31668,13 +33714,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 8_lane_4K60_450to600MHz_VER005    NO.174
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_8_lane_4K60_450to600MHz_VER005    NO.174
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31682,13 +33729,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 8_lane_4K60_300to450MHz_VER005    NO.175
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_8_lane_4K60_300to450MHz_VER005    NO.175
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31696,13 +33744,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 8_lane_4K60_300to300MHz_VER005    NO.176
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_8_lane_4K60_300to300MHz_VER005    NO.176
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31710,13 +33759,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 16_lane_4K120_450to600MHz_VER005    NO.177
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_16_lane_4K120_450to600MHz_VER005    NO.177
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31724,13 +33774,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 16_lane_4K120_300to450MHz_VER005    NO.178
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_16_lane_4K120_300to450MHz_VER005    NO.178
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31738,13 +33789,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 16_lane_4K120_300to300MHz_VER005    NO.179
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_16_lane_4K120_300to300MHz_VER005    NO.179
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31752,13 +33804,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 16_lane_4K144_480to720MHz_VER005    NO.180
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_16_lane_4K144_480to720MHz_VER005    NO.180
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31766,13 +33819,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 16_lane_4K144_360to480MHz_VER005    NO.181
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_16_lane_4K144_360to480MHz_VER005    NO.181
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31780,13 +33834,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 16_lane_4K144_360to360MHz_VER005    NO.182
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_16_lane_4K144_360to360MHz_VER005    NO.182
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31794,13 +33849,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 10bit 8_lane 4K1k144 test_202.5to405MHz_VER005    NO.183
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202p5to405MHz_VER005    NO.183
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31808,13 +33864,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1 10bit 8_lane 4K1k144 test_202.5to202.5MHz_VER005    NO.184
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202p5to202p5MHz_VER005    NO.184
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31822,13 +33879,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_MINILVDS 2bk_3pair 8bit_300to700MHz_VER005    NO.185
+    { //E_PNL_SUPPORTED_LPLL_MINILVDS_2bk_3pair_8bit_300to700MHz_VER005    NO.185
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31836,13 +33894,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_MINILVDS 2bk_3pair 8bit_300to300MHz_VER005    NO.186
+    { //E_PNL_SUPPORTED_LPLL_MINILVDS_2bk_3pair_8bit_300to300MHz_VER005    NO.186
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31850,13 +33909,689 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K1K144_CML_180to360MHz_VER005    NO.187
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K1K144_CML_180to360MHz_VER005    NO.187
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K1K144_CML_180to180MHz_VER005    NO.188
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_12x1_4K1K144_CML_270to360MHz_VER005    NO.189
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_12x1_4K1K144_CML_180to270MHz_VER005    NO.190
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_12x1_4K1K144_CML_180to180MHz_VER005    NO.191
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_16x1_4K1K144_CML_180to360MHz_VER005    NO.192
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_16x1_4K1K144_CML_180to180MHz_VER005    NO.193
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K1K144_LVDS_180to360MHz_VER005    NO.194
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K1K144_LVDS_180to180MHz_VER005    NO.195
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_12x1_4K1K144_LVDS_270to360MHz_VER005    NO.196
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_12x1_4K1K144_LVDS_180to270MHz_VER005    NO.197
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_12x1_4K1K144_LVDS_180to180MHz_VER005    NO.198
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_16x1_4K1K144_LVDS_180to360MHz_VER005    NO.199
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_24_10bit_16x1_4K1K144_LVDS_180to180MHz_VER005    NO.200
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_12x1_4K1K144_180to360MHz_VER005    NO.201
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_12x1_4K1K144_180to180MHz_VER005    NO.202
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_16x1_4K1K144_270to360MHz_VER005    NO.203
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_16x1_4K1K144_180to270MHz_VER005    NO.204
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_USI_T_8bit_16x1_4K1K144_180to180MHz_VER005    NO.205
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_USI_T_10bit_12x1_4K1K144_180to360MHz_VER005    NO.206
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_USI_T_10bit_12x1_4K1K144_180to180MHz_VER005    NO.207
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_USI_T_10bit_16x1_4K1K144_180to360MHz_VER005    NO.208
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_USI_T_10bit_16x1_4K1K144_180to180MHz_VER005    NO.209
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CMPI_24_8bit_12x1_4K1K144_180to360MHz_VER005    NO.210
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CMPI_24_8bit_12x1_4K1K144_180to180MHz_VER005    NO.211
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CMPI_24_10bit_12x1_4K1K144_270to360MHz_VER005    NO.212
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CMPI_24_10bit_12x1_4K1K144_180to270MHz_VER005    NO.213
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CMPI_24_10bit_12x1_4K1K144_180to180MHz_VER005    NO.214
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_12x1_4K1K144_180to360MHz_VER005    NO.215
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_ISP_8bit_12x1_4K1K144_180to180MHz_VER005    NO.216
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_ISP_10bit_12x1_4K1K144_270to360MHz_VER005    NO.217
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_ISP_10bit_12x1_4K1K144_180to270MHz_VER005    NO.218
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_ISP_10bit_12x1_4K1K144_180to180MHz_VER005    NO.219
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K1K144_180to360MHz_VER005    NO.220
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K1K144_180to180MHz_VER005    NO.221
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_270to360MHz_VER005    NO.222
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_180to270MHz_VER005    NO.223
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_180to180MHz_VER005    NO.224
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_180to360MHz_VER005    NO.225
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_180to180MHz_VER005    NO.226
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_8_lane_4K1k144_240to360MHz_VER005    NO.227
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_8_lane_4K1k144_180to240MHz_VER005    NO.228
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_8bit_8_lane_4K1k144_180to180MHz_VER005    NO.229
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202p5to405MHz_VER005    NO.230
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202p5to202p5MHz_VER005    NO.231
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K120_CML_300to600MHz_VER005    NO.232
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31864,13 +34599,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K1K144_CML_180to180MHz_VER005    NO.188
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K120_CML_300to300MHz_VER005    NO.233
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31878,13 +34614,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 12x1_4K1K144_CML_270to360MHz_VER005    NO.189
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K144_CML_360to720MHz_VER005    NO.234
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31892,13 +34629,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 12x1_4K1K144_CML_180to270MHz_VER005    NO.190
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K144_CML_360to360MHz_VER005    NO.235
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -31906,349 +34644,509 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 12x1_4K1K144_CML_180to180MHz_VER005    NO.191
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_1_381to762MHz_VER005    NO.236
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_1_381to381MHz_VER005    NO.237
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_2_388to776MHz_VER005    NO.238
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_2_388to388MHz_VER005    NO.239
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_3_410p5to821MHz_VER005    NO.240
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_3_410p5to410p5MHz_VER005    NO.241
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K1K165_300to408MHz_VER005    NO.242
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K1K165_272to300MHz_VER005    NO.243
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x1_4K60_CML_300to600MHz_VER005    NO.244
       //Address,Value,Mask
         {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 16x1_4K1K144_CML_180to360MHz_VER005    NO.192
-      //Address,Value,Mask
-        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 16x1_4K1K144_CML_180to180MHz_VER005    NO.193
-      //Address,Value,Mask
-        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K1K144_LVDS_180to360MHz_VER005    NO.194
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_EPI_28 8bit 12x1_4K1K144_LVDS_180to180MHz_VER005    NO.195
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 12x1_4K1K144_LVDS_270to360MHz_VER005    NO.196
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 12x1_4K1K144_LVDS_180to270MHz_VER005    NO.197
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 12x1_4K1K144_LVDS_180to180MHz_VER005    NO.198
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 16x1_4K1K144_LVDS_180to360MHz_VER005    NO.199
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_EPI_24 10bit 16x1_4K1K144_LVDS_180to180MHz_VER005    NO.200
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 12x1_4K1K144_180to360MHz_VER005    NO.201
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 12x1_4K1K144_180to180MHz_VER005    NO.202
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 16x1_4K1K144_270to360MHz_VER005    NO.203
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 16x1_4K1K144_180to270MHz_VER005    NO.204
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_USI_T 8bit 16x1_4K1K144_180to180MHz_VER005    NO.205
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_USI_T 10bit 12x1_4K1K144_180to360MHz_VER005    NO.206
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_USI_T 10bit 12x1_4K1K144_180to180MHz_VER005    NO.207
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_USI_T 10bit 16x1_4K1K144_180to360MHz_VER005    NO.208
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_USI_T 10bit 16x1_4K1K144_180to180MHz_VER005    NO.209
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_CMPI_24 8bit 12x1_4K1K144_180to360MHz_VER005    NO.210
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_24 8bit 12x1_4K1K144_180to180MHz_VER005    NO.211
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x1_4K60_CML_300to300MHz_VER005    NO.245
       //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_24 10bit 12x1_4K1K144_270to360MHz_VER005    NO.212
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x2_4K60_CML_300to600MHz_VER005    NO.246
       //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_24 10bit 12x1_4K1K144_180to270MHz_VER005    NO.213
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x2_4K60_CML_300to300MHz_VER005    NO.247
       //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CMPI_24 10bit 12x1_4K1K144_180to180MHz_VER005    NO.214
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_450to600MHz_VER005    NO.248
       //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_300to450MHz_VER005    NO.249
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_300to300MHz_VER005    NO.250
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K60_CML_300to600MHz_VER005    NO.251
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K60_CML_300to300MHz_VER005    NO.252
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_360to600MHz_VER005    NO.253
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_300to360MHz_VER005    NO.254
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_300to300MHz_VER005    NO.255
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K60_CML_300to600MHz_VER005    NO.256
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K60_CML_300to300MHz_VER005    NO.257
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K120_CML_300to600MHz_VER005    NO.258
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K120_CML_300to300MHz_VER005    NO.259
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K1K144_CML_180to360MHz_VER005    NO.260
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K1K144_CML_180to180MHz_VER005    NO.261
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_270to360MHz_VER005    NO.262
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_180to270MHz_VER005    NO.263
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_180to180MHz_VER005    NO.264
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_CML_360to720MHz_VER005    NO.265
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_CML_360to360MHz_VER005    NO.266
+      //Address,Value,Mask
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x2,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_LVDS_360to720MHz_VER005    NO.267
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 12x1_4K1K144_180to360MHz_VER005    NO.215
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_LVDS_360to360MHz_VER005    NO.268
+      //Address,Value,Mask
+        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
+        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
+        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
+        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_360to720MHz_VER005    NO.269
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -32256,83 +35154,14 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_ISP 8bit 12x1_4K1K144_180to180MHz_VER005    NO.216
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_ISP 10bit 12x1_4K1K144_270to360MHz_VER005    NO.217
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_ISP 10bit 12x1_4K1K144_180to270MHz_VER005    NO.218
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_ISP 10bit 12x1_4K1K144_180to180MHz_VER005    NO.219
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_CHPI 8bit 12x1_4K1K144_180to360MHz_VER005    NO.220
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 8bit 12x1_4K1K144_180to180MHz_VER005    NO.221
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_360to360MHz_VER005    NO.270
       //Address,Value,Mask
         {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
         {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
@@ -32340,154 +35169,44 @@ TBLStruct MODASettingTBL_VER005[PNL_NUM_VER005][MODA_REG_NUM_VER005]=
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
         {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
         {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
         {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 10bit 12x1_4K1K144_270to360MHz_VER005    NO.222
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_CML_360to720MHz_VER005    NO.271
       //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
-    { //E_PNL_SUPPORTED_LPLL_CHPI 10bit 12x1_4K1K144_180to270MHz_VER005    NO.223
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_CML_360to360MHz_VER005    NO.272
       //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
+        {0x484600,0x1,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
+        {0x484600,0x1,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
         {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
         {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
         {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_CHPI 10bit 12x1_4K1K144_180to180MHz_VER005    NO.224
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x3,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x1,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x8000,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_Vx1 10bit 8_lane 4K1k144_180to360MHz_VER005    NO.225
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
         {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_Vx1 10bit 8_lane 4K1k144_180to180MHz_VER005    NO.226
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 8_lane 4K1k144_240to360MHz_VER005    NO.227
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 8_lane 4K1k144_180to240MHz_VER005    NO.228
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_Vx1 8bit 8_lane 4K1k144_180to180MHz_VER005    NO.229
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_Vx1 10bit 8_lane 4K1k144 test_202.5to405MHz_VER005    NO.230
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
-        {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
-    },
-
-    { //E_PNL_SUPPORTED_LPLL_Vx1 10bit 8_lane 4K1k144 test_202.5to202.5MHz_VER005    NO.231
-      //Address,Value,Mask
-        {0x484600,0x0,Fld(1,13,AC_MSKW10)},//reg_gcr_en_cml
-        {0x484600,0x0,Fld(2,14,AC_MSKW10)},//reg_gcr_vcm_sel
-        {0x484620,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_vby1_ch19_00
-        {0x484604,0x1,Fld(1,8,AC_MSKW10)},//reg_gcr_en_reg
-        {0x484604,0x0,Fld(1,0,AC_MSKW10)},//reg_pd_mod
-        {0x484760,0x0,Fld(1,15,AC_MSKW10)},//reg_hw_rint_en
-        {0x484618,0x0,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
-        {0x484C38,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
-        {0x484C3C,0x0,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
+        {0x484760,0x400,Fld(15,0,AC_MSKW10)},//reg_hw_rint_th
+        {0x484618,0xFFFF,Fld(16,0,AC_MSKW10)},//reg_gcr_en_rint_ch19_00
+        {0x484C38,0x500,Fld(16,0,AC_MSKW10)},//reg_test_mod[15:0]
+        {0x484C3C,0x10,Fld(16,0,AC_MSKW10)},//reg_test_mod[31:16]
         {0x484604,0x0,Fld(1,1,AC_MSKW10)},//reg_pd_xtalrx
     },
 
 };
-
 TBLStruct MPLLSettingTBL_VER005[PNL_NUM_VER005][MPLL_REG_NUM_VER005]=
 {
     { //E_PNL_SUPPORTED_LPLL_LVDS_1ch_450to600MHz_VER005    NO.0
@@ -34686,7 +37405,7 @@ TBLStruct MPLLSettingTBL_VER005[PNL_NUM_VER005][MPLL_REG_NUM_VER005]=
         {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202to405MHz_VER005    NO.183
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202p5to405MHz_VER005    NO.183
       //Address,Value,Mask
         {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
         {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
@@ -34698,7 +37417,7 @@ TBLStruct MPLLSettingTBL_VER005[PNL_NUM_VER005][MPLL_REG_NUM_VER005]=
         {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202to202MHz_VER005    NO.184
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202p5to202p5MHz_VER005    NO.184
       //Address,Value,Mask
         {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
         {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
@@ -35250,7 +37969,7 @@ TBLStruct MPLLSettingTBL_VER005[PNL_NUM_VER005][MPLL_REG_NUM_VER005]=
         {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202to405MHz_VER005    NO.230
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202p5to405MHz_VER005    NO.230
       //Address,Value,Mask
         {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
         {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
@@ -35262,7 +37981,499 @@ TBLStruct MPLLSettingTBL_VER005[PNL_NUM_VER005][MPLL_REG_NUM_VER005]=
         {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
     },
 
-    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202to202MHz_VER005    NO.231
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202p5to202p5MHz_VER005    NO.231
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K120_CML_300to600MHz_VER005    NO.232
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K120_CML_300to300MHz_VER005    NO.233
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K144_CML_360to720MHz_VER005    NO.234
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K144_CML_360to360MHz_VER005    NO.235
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_1_381to762MHz_VER005    NO.236
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_1_381to381MHz_VER005    NO.237
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_2_388to776MHz_VER005    NO.238
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_2_388to388MHz_VER005    NO.239
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_3_410p5to821MHz_VER005    NO.240
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_3_410p5to410p5MHz_VER005    NO.241
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K1K165_300to408MHz_VER005    NO.242
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K1K165_272to300MHz_VER005    NO.243
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x1_4K60_CML_300to600MHz_VER005    NO.244
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x1_4K60_CML_300to300MHz_VER005    NO.245
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x2_4K60_CML_300to600MHz_VER005    NO.246
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x2_4K60_CML_300to300MHz_VER005    NO.247
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_450to600MHz_VER005    NO.248
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_300to450MHz_VER005    NO.249
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_300to300MHz_VER005    NO.250
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K60_CML_300to600MHz_VER005    NO.251
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K60_CML_300to300MHz_VER005    NO.252
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_360to600MHz_VER005    NO.253
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_300to360MHz_VER005    NO.254
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_300to300MHz_VER005    NO.255
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K60_CML_300to600MHz_VER005    NO.256
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K60_CML_300to300MHz_VER005    NO.257
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K120_CML_300to600MHz_VER005    NO.258
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K120_CML_300to300MHz_VER005    NO.259
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K1K144_CML_180to360MHz_VER005    NO.260
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K1K144_CML_180to180MHz_VER005    NO.261
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_270to360MHz_VER005    NO.262
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_180to270MHz_VER005    NO.263
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_180to180MHz_VER005    NO.264
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_CML_360to720MHz_VER005    NO.265
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_CML_360to360MHz_VER005    NO.266
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_LVDS_360to720MHz_VER005    NO.267
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_LVDS_360to360MHz_VER005    NO.268
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_360to720MHz_VER005    NO.269
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_360to360MHz_VER005    NO.270
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_CML_360to720MHz_VER005    NO.271
+      //Address,Value,Mask
+        {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
+        {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
+        {0x4861B4,0x1,Fld(2,6,AC_MSKW10)},//reg_gcr_mpll_loop_div_first
+        {0x4861B4,0x36,Fld(8,8,AC_MSKW10)},//reg_gcr_mpll_loop_div_second
+        {0x4861BC,0x4,Fld(3,0,AC_MSKW10)},//reg_gcr_mpll_output_div
+        {0x4861B8,0x431,Fld(16,0,AC_MSKW10)},//reg_mpll_test
+        {0x4861A8,0x0,Fld(1,2,AC_MSKW10)},//reg_mpll_vco_bypass
+        {0x4861A8,0x0,Fld(1,1,AC_MSKW10)},//reg_mpll_cp_hbw
+    },
+
+    { //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_CML_360to360MHz_VER005    NO.272
       //Address,Value,Mask
         {0x4861BC,0x0,Fld(4,12,AC_MSKW10)},//reg_gcr_mpll_ictrl
         {0x4861B4,0x1,Fld(2,0,AC_MSKW10)},//reg_gcr_mpll_input_div
@@ -35460,8 +38671,8 @@ uint16_t lpll_LoopGain_VER005[PNL_NUM_VER005]=
     16,           //E_PNL_SUPPORTED_LPLL_Vx1_8bit_16_lane_4K144_480to720MHz_VER005    NO.180
     32,           //E_PNL_SUPPORTED_LPLL_Vx1_8bit_16_lane_4K144_360to480MHz_VER005    NO.181
     32,           //E_PNL_SUPPORTED_LPLL_Vx1_8bit_16_lane_4K144_360to360MHz_VER005    NO.182
-    8,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202to405MHz_VER005    NO.183
-    8,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202to202MHz_VER005    NO.184
+    8,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202p5to405MHz_VER005    NO.183
+    8,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202p5to202p5MHz_VER005    NO.184
     6,           //E_PNL_SUPPORTED_LPLL_MINILVDS_2bk_3pair_8bit_300to700MHz_VER005    NO.185
     6,           //E_PNL_SUPPORTED_LPLL_MINILVDS_2bk_3pair_8bit_300to300MHz_VER005    NO.186
     12,           //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K1K144_CML_180to360MHz_VER005    NO.187
@@ -35507,8 +38718,49 @@ uint16_t lpll_LoopGain_VER005[PNL_NUM_VER005]=
     8,           //E_PNL_SUPPORTED_LPLL_Vx1_8bit_8_lane_4K1k144_240to360MHz_VER005    NO.227
     16,           //E_PNL_SUPPORTED_LPLL_Vx1_8bit_8_lane_4K1k144_180to240MHz_VER005    NO.228
     16,           //E_PNL_SUPPORTED_LPLL_Vx1_8bit_8_lane_4K1k144_180to180MHz_VER005    NO.229
-    8,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202to405MHz_VER005    NO.230
-    8,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202to202MHz_VER005    NO.231
+    8,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202p5to405MHz_VER005    NO.230
+    8,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202p5to202p5MHz_VER005    NO.231
+    12,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K120_CML_300to600MHz_VER005    NO.232
+    12,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K120_CML_300to300MHz_VER005    NO.233
+    16,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K144_CML_360to720MHz_VER005    NO.234
+    16,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K144_CML_360to360MHz_VER005    NO.235
+    16,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_1_381to762MHz_VER005    NO.236
+    16,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_1_381to381MHz_VER005    NO.237
+    16,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_2_388to776MHz_VER005    NO.238
+    16,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_2_388to388MHz_VER005    NO.239
+    16,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_3_410p5to821MHz_VER005    NO.240
+    16,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_3_410p5to410p5MHz_VER005    NO.241
+    12,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K1K165_300to408MHz_VER005    NO.242
+    32,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K1K165_272to300MHz_VER005    NO.243
+    12,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x1_4K60_CML_300to600MHz_VER005    NO.244
+    12,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x1_4K60_CML_300to300MHz_VER005    NO.245
+    12,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x2_4K60_CML_300to600MHz_VER005    NO.246
+    12,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x2_4K60_CML_300to300MHz_VER005    NO.247
+    16,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_450to600MHz_VER005    NO.248
+    32,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_300to450MHz_VER005    NO.249
+    32,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_300to300MHz_VER005    NO.250
+    12,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K60_CML_300to600MHz_VER005    NO.251
+    12,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K60_CML_300to300MHz_VER005    NO.252
+    64,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_360to600MHz_VER005    NO.253
+    128,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_300to360MHz_VER005    NO.254
+    128,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_300to300MHz_VER005    NO.255
+    64,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K60_CML_300to600MHz_VER005    NO.256
+    64,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K60_CML_300to300MHz_VER005    NO.257
+    64,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K120_CML_300to600MHz_VER005    NO.258
+    64,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K120_CML_300to300MHz_VER005    NO.259
+    8,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K1K144_CML_180to360MHz_VER005    NO.260
+    8,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K1K144_CML_180to180MHz_VER005    NO.261
+    48,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_270to360MHz_VER005    NO.262
+    32,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_180to270MHz_VER005    NO.263
+    32,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_180to180MHz_VER005    NO.264
+    24,           //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_CML_360to720MHz_VER005    NO.265
+    24,           //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_CML_360to360MHz_VER005    NO.266
+    24,           //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_LVDS_360to720MHz_VER005    NO.267
+    24,           //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_LVDS_360to360MHz_VER005    NO.268
+    16,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_360to720MHz_VER005    NO.269
+    16,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_360to360MHz_VER005    NO.270
+    16,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_CML_360to720MHz_VER005    NO.271
+    16,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_CML_360to360MHz_VER005    NO.272
 };
 uint16_t lpll_LoopDiv_VER005[PNL_NUM_VER005]=
 {
@@ -35695,8 +38947,8 @@ uint16_t lpll_LoopDiv_VER005[PNL_NUM_VER005]=
     5,           //E_PNL_SUPPORTED_LPLL_Vx1_8bit_16_lane_4K144_480to720MHz_VER005    NO.180
     15,           //E_PNL_SUPPORTED_LPLL_Vx1_8bit_16_lane_4K144_360to480MHz_VER005    NO.181
     15,           //E_PNL_SUPPORTED_LPLL_Vx1_8bit_16_lane_4K144_360to360MHz_VER005    NO.182
-    5,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202to405MHz_VER005    NO.183
-    5,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202to202MHz_VER005    NO.184
+    5,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202p5to405MHz_VER005    NO.183
+    5,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test1_202p5to202p5MHz_VER005    NO.184
     2,           //E_PNL_SUPPORTED_LPLL_MINILVDS_2bk_3pair_8bit_300to700MHz_VER005    NO.185
     2,           //E_PNL_SUPPORTED_LPLL_MINILVDS_2bk_3pair_8bit_300to300MHz_VER005    NO.186
     7,           //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K1K144_CML_180to360MHz_VER005    NO.187
@@ -35742,9 +38994,50 @@ uint16_t lpll_LoopDiv_VER005[PNL_NUM_VER005]=
     5,           //E_PNL_SUPPORTED_LPLL_Vx1_8bit_8_lane_4K1k144_240to360MHz_VER005    NO.227
     15,           //E_PNL_SUPPORTED_LPLL_Vx1_8bit_8_lane_4K1k144_180to240MHz_VER005    NO.228
     15,           //E_PNL_SUPPORTED_LPLL_Vx1_8bit_8_lane_4K1k144_180to180MHz_VER005    NO.229
-    5,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202to405MHz_VER005    NO.230
-    5,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202to202MHz_VER005    NO.231
+    5,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202p5to405MHz_VER005    NO.230
+    5,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_8_lane_4K1k144_test2_202p5to202p5MHz_VER005    NO.231
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K120_CML_300to600MHz_VER005    NO.232
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K120_CML_300to300MHz_VER005    NO.233
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K144_CML_360to720MHz_VER005    NO.234
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K144_CML_360to360MHz_VER005    NO.235
+    5,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_1_381to762MHz_VER005    NO.236
+    5,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_1_381to381MHz_VER005    NO.237
+    5,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_2_388to776MHz_VER005    NO.238
+    5,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_2_388to388MHz_VER005    NO.239
+    5,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_3_410p5to821MHz_VER005    NO.240
+    5,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K165_3_410p5to410p5MHz_VER005    NO.241
+    5,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K1K165_300to408MHz_VER005    NO.242
+    15,           //E_PNL_SUPPORTED_LPLL_Vx1_10bit_16_lane_4K1K165_272to300MHz_VER005    NO.243
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x1_4K60_CML_300to600MHz_VER005    NO.244
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x1_4K60_CML_300to300MHz_VER005    NO.245
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x2_4K60_CML_300to600MHz_VER005    NO.246
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x2_4K60_CML_300to300MHz_VER005    NO.247
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_450to600MHz_VER005    NO.248
+    15,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_300to450MHz_VER005    NO.249
+    15,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_300to300MHz_VER005    NO.250
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K60_CML_300to600MHz_VER005    NO.251
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K60_CML_300to300MHz_VER005    NO.252
+    25,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_360to600MHz_VER005    NO.253
+    75,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_300to360MHz_VER005    NO.254
+    75,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_300to300MHz_VER005    NO.255
+    25,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K60_CML_300to600MHz_VER005    NO.256
+    25,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K60_CML_300to300MHz_VER005    NO.257
+    25,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K120_CML_300to600MHz_VER005    NO.258
+    25,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K120_CML_300to300MHz_VER005    NO.259
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K1K144_CML_180to360MHz_VER005    NO.260
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K1K144_CML_180to180MHz_VER005    NO.261
+    25,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_270to360MHz_VER005    NO.262
+    25,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_180to270MHz_VER005    NO.263
+    25,           //E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_180to180MHz_VER005    NO.264
+    7,           //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_CML_360to720MHz_VER005    NO.265
+    7,           //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_CML_360to360MHz_VER005    NO.266
+    7,           //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_LVDS_360to720MHz_VER005    NO.267
+    7,           //E_PNL_SUPPORTED_LPLL_EPI_28_8bit_12x1_4K150_LVDS_360to360MHz_VER005    NO.268
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_360to720MHz_VER005    NO.269
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_360to360MHz_VER005    NO.270
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_CML_360to720MHz_VER005    NO.271
+    5,           //E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_CML_360to360MHz_VER005    NO.272
 };
 
-//======version5 end======
+//======version0500 end======
 #endif //_LPLL_TBL_H_

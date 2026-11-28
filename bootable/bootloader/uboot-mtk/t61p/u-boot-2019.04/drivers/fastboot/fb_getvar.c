@@ -585,13 +585,13 @@ static void getvar_product_variant(char *var_parameter, char *response)
 	char ammo_var[PROD_VAR_SIZE+1] = {0,};
 
 	idme_get_oem_data_field("ammo_var=", ammo_var, PROD_VAR_SIZE);
-	/* following if condition is only for abc123, abc123, abc123 */
+	/* following if condition is only for wyoming, abc123, abc123 */
 	/* and abc123 as AMMO is enabled in the middle of development    */
 	if (!(strcmp(ammo_var, ""))) {
 		const char *board_name = env_get("board");
 
-		if (!(strcmp(board_name, "abc123")))
-			sprintf(ammo_var, "abc123-wp");
+		if (!(strcmp(board_name, "wyoming")))
+			sprintf(ammo_var, "wyoming-wp");
 		else if (!(strcmp(board_name, "abc123")))
 			sprintf(ammo_var, "abc123-gp");
 		else if (!(strcmp(board_name, "abc123")))

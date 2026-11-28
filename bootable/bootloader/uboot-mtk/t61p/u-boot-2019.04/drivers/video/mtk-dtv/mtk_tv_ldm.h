@@ -167,7 +167,7 @@
 #define MPLL_CLK	(864)
 #define LPLL_SPAN_FACTOR	(131072)
 #define LPLL_CAL_PARAM	(16)
-#define MAX_LDM_SPI_BYTES	(500UL)
+#define MAX_LDM_SPI_BYTES	(6000L)
 #define IS_OUT_8K4K(width,height) (((width <= 8000)&&(width >= 7500))&&((height <= 4500)&&(height >= 4000)))
 #define IS_OUT_4K2K(width,height) (((width <= 4000)&&(width >= 3750))&&((height <= 2250)&&(height >= 2000)))
 #define IS_OUT_2K1K(width,height) (((width <= 2000)&&(width >= 1875))&&((height <= 1125)&&(height >= 1000)))
@@ -178,6 +178,7 @@
 #define LDM_VERSION "MX_LDM_VERSION"
 #define LDM_MAKER "LDM_CUS_IP_PATH_uBoot"
 #define LED_MSPI_EN "LED_MSPI_EN"
+#define MTK_DRM_DTS_LD_CHANGE_VSYNCLIKE_PADMUXMODE "Change_Vsynclike_PadmuxMode"
 
 #define LDM_DMA_INFO "ldm-dma-info"
 #define LDM_VSYNC_WIDTH "VsyncWidth"
@@ -202,6 +203,11 @@
 #define LDM_LED_DEVICE_INFO "ldm-led-device-info"
 #define LDM_LEDDEVICE_TYPE "LedDevice_Type"
 #define LDM_DEVICE_NUM "Device_Num"
+
+#define LDM_DUTY_HEADER_BYTE "DutyHeaderByte"
+#define LDM_DUTY_HEADER "DutyHeader"
+#define LDM_DUTY_PERDATE_BYTE "DutyPerDataByte"
+#define LDM_DUTY_CHECKSUM_BYTE "DutyCheckSumByte"
 
 #define LDM_DEVICE_AS3824_INFO "ldm-led-device-as3824-info"
 #define LDM_DEVICE_AS3824_RSENSE "Rsense"
@@ -247,6 +253,17 @@
 #define LDM_DEVICE_MBI6353_CFG_1 "MBI6353_CFG_1"
 #define LDM_DEVICE_MBI6353_PWM_Duty_Init "MBI6353_PWM_Duty_Init"
 
+#define LDM_DEVICE_CUSTOMER_INFO "ldm-led-device-CUSTOMER-info"
+#define LDM_DEVICE_PACKET_NUM "Packet_Num"
+
+#define LDM_DEVICE_DELAY_AFTER_BL_ON "Ldm_delay_before_send"
+#define LDM_DEVICE_DELAY_VSYNC_PULSE "Ldm_delay_vsync_pulse"
+#define LDM_DEVICE_DELAY_VSYNC_BETWEEN_CS "Ldm_delay_vsync_between_cs"
+#define LDM_DEVICE_LDM_DELAY_BETWEEN_PACKET "Ldm_delay_between_packet"
+
+#define LDM_DEVICE_LENTH_OF_EVERY_PACKET "Lenth_Of_Every_Packet"
+#define LDM_DEVICE_DATA_OF_ALL_PACKET "Data_Of_All_Packet"
+
 #define Reg_0x01_to_0x0B_NUM       0x0B
 #define Reg_0x1D_to_0x1F_NUM       0x03
 #define Reg_0x0E_to_0x15_NUM       0x08
@@ -254,10 +271,15 @@
 #define VDAC_BYTE_NUM        2
 #define PLL_MULTI_BYTE_NUM       2
 
-#define LDM_NUM_1	(1UL)
-#define LDM_NUM_2	(2UL)
-#define LDM_NUM_4	(4UL)
-#define LDM_NUM_6	(6UL)
+#define LDM_NUM_1	    1
+#define LDM_NUM_2	    2
+#define LDM_NUM_3	    3
+#define LDM_NUM_4	    4
+#define LDM_NUM_5	    5
+#define LDM_NUM_6	    6
+#define LDM_NUM_7	    7
+#define LDM_NUM_8	    8
+#define LDM_NUM_9	    9
 #define LDM_NUM_10	(10UL)
 #define LDM_NUM_16	(16UL)
 #define LDM_NUM_256	(256UL)
@@ -276,7 +298,14 @@ enum EN_M_LDM_VERSION {
 	E_M_LDM_VERSION_2,
 	E_M_LDM_VERSION_3,
 	E_M_LDM_VERSION_4,
-	E_M_LDM_VERSION_5
+	E_M_LDM_VERSION_5,
+	E_M_LDM_VERSION_6
+};
+
+enum VSYNC_LIKE_GPIO {
+	E_LOW = 0,
+	E_HIGH = 1,
+	E_TOGGLE,
 };
 
 typedef struct
@@ -351,19 +380,39 @@ typedef struct
 typedef struct
 {
 	uint8_t  u8LedDevice_Type;
-	u32 u32device_num[MSPI_MAX_NUM];
+	uint32_t u32device_num[MSPI_MAX_NUM];
+	uint8_t u8DutyHeaderByte;
+	uint32_t u32DutyHeader[MSPI_MAX_NUM];
+	uint8_t u8DutyPerDataByte;
+	uint8_t u8DutyCheckSumByte;
 }mtk_ldm_device_info;
+
+#define Customer_PacketNum_MAX	0xA
+
+
+typedef struct
+{
+	uint16_t u16PacketNum;
+	uint16_t u16BL_ON_DelayTime;
+	uint16_t u16Vsync_Pulse_DelayTime;
+	uint16_t u16Vsync_CS_DelayTime;
+	uint16_t u16PacketDelayTime;
+	uint16_t u16PacketLen_array;
+	uint16_t u16PacketData_array;
+}mtk_ldm_Device_customer;
 
 struct mtk_ldm_priv {
 	uint32_t u32LDMSupport;
 	u8 u8ldm_version;
 	bool bLDMCusPathuBoot;
 	bool bled_mspi_en;
+	bool bChange_Vsynclike_PadmuxMode;
+	struct gpio_desc vsync_like_gpio;
 
 	mtk_ldm_mspi_info st_mtk_ldm_mspi_info;
 	mtk_ldm_dma_info st_mtk_ldm_dma_info;
 	mtk_ldm_device_info st_mtk_ldm_device_info;
-	
+	mtk_ldm_Device_customer st_ldm_Device_customer;
 	mtk_ldm_Device_AS3824 st_ldm_Device_AS3824;
 	mtk_ldm_Device_NT50585 st_ldm_Device_NT50585;
 	mtk_ldm_Device_IW7039 st_ldm_Device_IW7039;
@@ -393,6 +442,7 @@ enum EN_LD_DEVICE_TYPE {
 	E_LD_DEVICE_MCU,
 	E_LD_DEVICE_CUS,
 	E_LD_DEVICE_MBI6353,
+	E_LD_DEVICE_BCON,
 };
 
 #endif

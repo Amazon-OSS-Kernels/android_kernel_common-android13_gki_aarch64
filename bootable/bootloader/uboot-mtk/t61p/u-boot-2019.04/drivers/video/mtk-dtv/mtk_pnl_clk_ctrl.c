@@ -143,7 +143,7 @@ static void _get_table_info(struct udevice *dev,struct mtk_lpll_table_info* tbl_
 		break;
 	case BOOT_PNL_VERSION0500:
 		tbl_info->table_start = E_PNL_SUPPORTED_LPLL_LVDS_1ch_450to600MHz_VER005;
-		tbl_info->table_end = E_PNL_SUPPORTED_LPLL_MINILVDS_2bk_3pair_8bit_300to300MHz_VER005;
+		tbl_info->table_end = E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K150_CML_360to360MHz_VER005;
 		tbl_info->panel_num = PNL_NUM_VER005;
 		tbl_info->lpll_reg_num = LPLL_REG_NUM_VER005;
 		tbl_info->mpll_reg_num = MPLL_REG_NUM_VER005;
@@ -241,6 +241,163 @@ static uint64_t _get_top_clk(struct mtk_panel_priv *priv)
 	debug("[%s] dclk=%llu, factor=%u, div=%u, top_clock=%llu\n", __func__, priv->typ_dclk, u8Factor, u8Div, u64Odclk);
 
 	return u64Odclk;
+}
+
+E_PNL_SUPPORTED_LPLL_TYPE
+_chpi_8bit_12pair_4kcml_lpll_case_sel_v005(en_output_timing out_timing, u64 ldHz)
+{
+	E_PNL_SUPPORTED_LPLL_TYPE idx = E_PNL_SUPPORTED_LPLL_MAX;
+
+	UBOOT_DEBUG("[%s][%d] out_timing = %d\n", __func__, __LINE__, out_timing);
+
+	switch (out_timing) {
+	case E_4K2K_60HZ:
+	case E_4K1K_120HZ:
+		if (ldHz < 300 * MHZ)
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K60_CML_300to300MHz_VER005;
+		else
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K60_CML_300to600MHz_VER005;
+		break;
+	case E_4K1K_144HZ:
+		if (ldHz < 180 * MHZ)
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K1K144_CML_180to180MHz_VER005;
+		else
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_8bit_12x1_4K1K144_CML_180to360MHz_VER005;
+		break;
+	default:
+		UBOOT_ERROR("[%s][%d] not support out_timing\n", __func__, __LINE__);
+		break;
+	}
+	return idx;
+}
+
+E_PNL_SUPPORTED_LPLL_TYPE
+_chpi_8bit_6pair_cml_lpll_case_sel_v005(en_output_timing out_timing, u64 ldHz)
+{
+	E_PNL_SUPPORTED_LPLL_TYPE idx = E_PNL_SUPPORTED_LPLL_MAX;
+
+	UBOOT_DEBUG("[%s][%d] out_timing = %d\n", __func__, __LINE__, out_timing);
+
+	switch (out_timing) {
+	case E_4K2K_60HZ:
+	case E_4K1K_120HZ:
+		if (ldHz < 300 * MHZ)
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x1_4K60_CML_300to300MHz_VER005;
+		else
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x1_4K60_CML_300to600MHz_VER005;
+		break;
+	default:
+		UBOOT_ERROR("[%s][%d] not support out_timing\n", __func__, __LINE__);
+		break;
+	}
+	return idx;
+}
+
+E_PNL_SUPPORTED_LPLL_TYPE
+_chpi_8bit_6x2pair_cml_lpll_case_sel_v005(en_output_timing out_timing, u64 ldHz)
+{
+	E_PNL_SUPPORTED_LPLL_TYPE idx = E_PNL_SUPPORTED_LPLL_MAX;
+
+	UBOOT_DEBUG("[%s][%d] out_timing = %d\n", __func__, __LINE__, out_timing);
+
+	switch (out_timing) {
+	case E_4K2K_60HZ:
+	case E_4K1K_120HZ:
+		if (ldHz < 300 * MHZ)
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x2_4K60_CML_300to300MHz_VER005;
+		else
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_8bit_6x2_4K60_CML_300to600MHz_VER005;
+		break;
+	default:
+		UBOOT_ERROR("[%s][%d] not support out_timing\n", __func__, __LINE__);
+		break;
+	}
+	return idx;
+}
+
+E_PNL_SUPPORTED_LPLL_TYPE
+_chpi_8bit_8pair_cml_lpll_case_sel_v005(en_output_timing out_timing, u64 ldHz)
+{
+	E_PNL_SUPPORTED_LPLL_TYPE idx = E_PNL_SUPPORTED_LPLL_MAX;
+
+	UBOOT_DEBUG("[%s][%d] out_timing = %d\n", __func__, __LINE__, out_timing);
+
+	switch (out_timing) {
+	case E_4K2K_60HZ:
+	case E_4K1K_120HZ:
+		if (ldHz < 300 * MHZ)
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_300to300MHz_VER005;
+		else if ((ldHz >= 300 * MHZ) && (ldHz < 450 * MHZ))
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_300to450MHz_VER005;
+		else
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_8bit_8x1_4K60_CML_450to600MHz_VER005;
+		break;
+	default:
+		UBOOT_ERROR("[%s][%d] not support out_timing\n", __func__, __LINE__);
+		break;
+	}
+	return idx;
+}
+
+E_PNL_SUPPORTED_LPLL_TYPE
+_chpi_10bit_8pair_cml_lpll_case_sel_v005(en_output_timing out_timing, u64 ldHz)
+{
+	E_PNL_SUPPORTED_LPLL_TYPE idx = E_PNL_SUPPORTED_LPLL_MAX;
+
+	UBOOT_DEBUG("[%s][%d] out_timing = %d\n", __func__, __LINE__, out_timing);
+
+	switch (out_timing) {
+	case E_4K2K_60HZ:
+	case E_4K1K_120HZ:
+		if (ldHz < 300 * MHZ)
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_300to300MHz_VER005;
+		else if ((ldHz >= 300 * MHZ) && (ldHz < 360 * MHZ))
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_300to360MHz_VER005;
+		else
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_10bit_8x1_4K60_CML_360to600MHz_VER005;
+		break;
+	default:
+		UBOOT_ERROR("[%s][%d] not support out_timing\n", __func__, __LINE__);
+		break;
+	}
+	return idx;
+}
+
+E_PNL_SUPPORTED_LPLL_TYPE
+_chpi_10bit_12pair_cml_lpll_case_sel_v005(en_output_timing out_timing, u64 ldHz)
+{
+	E_PNL_SUPPORTED_LPLL_TYPE idx = E_PNL_SUPPORTED_LPLL_MAX;
+
+	UBOOT_DEBUG("[%s][%d] out_timing = %d\n", __func__, __LINE__, out_timing);
+
+	switch (out_timing) {
+	case E_4K2K_60HZ:
+	case E_4K1K_120HZ:
+		if (ldHz < 300 * MHZ)
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K60_CML_300to300MHz_VER005;
+		else
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K60_CML_300to600MHz_VER005;
+		break;
+	case E_4K2K_120HZ:
+	case E_4K1K_240HZ:
+		if (ldHz < 300 * MHZ)
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K120_CML_300to300MHz_VER005;
+		else
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K120_CML_300to600MHz_VER005;
+		break;
+	case E_4K1K_144HZ:
+		if (ldHz < 180 * MHZ)
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_180to180MHz_VER005;
+		else if ((ldHz >= 180 * MHZ) && (ldHz < 270 * MHZ))
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_180to270MHz_VER005;
+		else
+			idx = E_PNL_SUPPORTED_LPLL_CHPI_10bit_12x1_4K1K144_CML_270to360MHz_VER005;
+		break;
+	default:
+		UBOOT_ERROR("[%s][%d] not support out_timing\n", __func__, __LINE__);
+		break;
+	}
+	return idx;
 }
 
 static E_PNL_SUPPORTED_LPLL_TYPE __get_ver5_link_idx(struct mtk_panel_priv *priv)
@@ -1018,6 +1175,24 @@ static E_PNL_SUPPORTED_LPLL_TYPE __get_ver5_link_idx(struct mtk_panel_priv *priv
 			printf("[%s][%d] Not Support timming\n", __func__, __LINE__);
 			break;
 		}
+		break;
+	case E_LINK_CHPI_8BIT_12PAIR_4KCML:
+		idx = _chpi_8bit_12pair_4kcml_lpll_case_sel_v005(priv->out_timing, ldHz);
+		break;
+	case E_LINK_CHPI_8BIT_6PAIR_CML:
+		idx = _chpi_8bit_6pair_cml_lpll_case_sel_v005(priv->out_timing, ldHz);
+		break;
+	case E_LINK_CHPI_8BIT_6X2PAIR_CML:
+		idx = _chpi_8bit_6x2pair_cml_lpll_case_sel_v005(priv->out_timing, ldHz);
+		break;
+	case E_LINK_CHPI_8BIT_8PAIR_CML:
+		idx = _chpi_8bit_8pair_cml_lpll_case_sel_v005(priv->out_timing, ldHz);
+		break;
+	case E_LINK_CHPI_10BIT_8PAIR_CML:
+		idx = _chpi_10bit_8pair_cml_lpll_case_sel_v005(priv->out_timing, ldHz);
+		break;
+	case E_LINK_CHPI_10BIT_12PAIR_CML:
+		idx = _chpi_10bit_12pair_cml_lpll_case_sel_v005(priv->out_timing, ldHz);
 		break;
 	default:
 		printf("[%s][%d] Link type Not Support\n", __func__, __LINE__);

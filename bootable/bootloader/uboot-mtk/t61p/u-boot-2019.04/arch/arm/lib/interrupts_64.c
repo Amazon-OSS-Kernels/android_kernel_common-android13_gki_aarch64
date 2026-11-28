@@ -219,8 +219,6 @@ void do_ipi(void)
 {
 #if defined(CONFIG_MULTICORES_PLATFORM)
 	unsigned char cpuid = get_cpu_id();
-
-	UBOOT_DEBUG("cpu=%d got IPI and need to schedule\n", cpuid);
 	g_scheduler.need_schedule[cpuid] = 1;
 #endif
 }
@@ -240,11 +238,6 @@ void do_irq(struct pt_regs *pt_regs, unsigned int esr)
 	else if (INITD == INTID_IPI_0)
 		do_ipi();
 	else {
-#if defined(CONFIG_MULTICORES_PLATFORM)
-		UBOOT_DEBUG("cpuid:%d got INITID:%d!\n", cpuid, INITD);
-#else
-		UBOOT_DEBUG(" Got unknown INITID:%d!\n", INITD);
-#endif
 		/* irq stuff */
 	}
 
